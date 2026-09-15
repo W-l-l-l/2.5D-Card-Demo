@@ -1,0 +1,36 @@
+{
+    "version": 1,
+    "name": "InputAction_System",
+    "maps": [
+        {
+            "name": "Player",
+            "id": "4dfae621-0e97-421f-a27a-656c72f5c191",
+            "actions": [
+                {
+                    "name": "Interaction",
+                    "type": "Button",
+                    "id": "f1b1c50a-a6c2-4480-929c-e4fec56d2c8f",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "6c8961db-f3c4-465a-ad3a-1c34689c0652",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interaction",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98c48b8f4b6f47b43aa34991165c9727, type: 3}
+  m_Name: Buff_Poison
+  m_EditorClassIdentifier: 
+  statusId: 2
+  buffName: 中毒
+  description: 每层每次结算造成 目标最大生命 × 1% 的伤害，持续 3 次行动，最多 5 层。
+  icon: {fileID: -809361918, guid: be55291aae08d434db3da3b59db3ab4a, type: 3}

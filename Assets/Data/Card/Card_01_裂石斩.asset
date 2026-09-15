@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32c5734c92f71d7449f0dd51d2f43d71, type: 3}
+  m_Name: "Card_01_\u88C2\u77F3\u65A9"
+  m_EditorClassIdentifier: 
+  id: 1
+  cardName: "\u88C2\u77F3\u65A9"
+  description: "\u91D1\u7CFB\u57FA\u7840\u653B\u51FB\u724C\uFF0C\u5355\u6BB5\u4F24\u5BB3\uFF0C\u65E0\u9644\u52A0\u6548\u679C\u3002"
+  cardArt: {fileID: 1815423734, guid: a9ca9a41598dd2e44b125928045c518f, type: 3}
+  frameSprite: {fileID: -2005423916, guid: 0e76710c5bf12bc4889fc4a5551002d4, type: 3}
+  cardMainType: 0
+  skillSubType: 0
+  elementType: 1
+  cardQuality: 0
+  baseMultiplier: 1.6
+  hitCount: 1
+  exitTag: 0
+  effects:
+  - effectType: 1
+    target: 1
+    magnitude: 0
+    scaling: 0
+    buff: {fileID: 0}
+    stackCount: 1
+    durationOverride: 0
+    pollutionSlot: 0
+    pollutionCardId: 0
+    proliferateCardId: 0
+    condition: 
+    conditionalMultiplier: 1
+  isDemo: 1
