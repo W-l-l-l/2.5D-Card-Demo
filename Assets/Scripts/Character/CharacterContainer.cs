@@ -5,23 +5,26 @@ public class CharacterContainer : MonoBehaviour
 {
     [SerializeField] private float radius;
 
-    [SerializeField] private List<Character> characters = new List<Character>();
+    public List<Character> characters = new List<Character>();
+
+    [SerializeField] private TurnOrderItemContainer turnOrderItemContainer;
+
+    [SerializeField] private GameObject characterPrefab;
 
     private void Awake()
     {
     }
     private void Start()
     {
-        ApplyItemPosition();
+        AddCharacter();
     }
-    private void GetAllChildren()
+    public void AddCharacter()
     {
-        characters.Clear();
-        for (int i = 0; i < transform.childCount; i++)
-        {
-            Character character = transform.GetChild(i).GetComponent<Character>();
-            characters.Add(character);
-        }
+        GameObject newCharacter = Instantiate(characterPrefab, transform.position, Quaternion.identity, transform);
+        Character character = newCharacter.GetComponent<Character>();
+        turnOrderItemContainer?.AddTurnOrderItem(character);
+
+        ApplyItemPosition();
     }
     public void ApplyItemPosition()
     {
@@ -35,6 +38,15 @@ public class CharacterContainer : MonoBehaviour
             {
                 characters[i].tween.SetTargetPosition(targetPositions[i]);
             }
+        }
+    }
+    private void GetAllChildren()
+    {
+        characters.Clear();
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            Character character = transform.GetChild(i).GetComponent<Character>();
+            characters.Add(character);
         }
     }
     private Vector2[] CalculateCharacterPosition()

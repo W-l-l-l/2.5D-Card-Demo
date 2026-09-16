@@ -14,23 +14,34 @@ public class TooltipCanvas : MonoBehaviour
     }
     public void ShowSingleBuff(BuffSO buffSO)
     {
-        tooltips[0].gameObject.SetActive(true);
+        Clear();
+        //tooltips[0].gameObject.SetActive(true);
         tooltips[1].UpdateTooltip(buffSO.buffName, buffSO.description, buffSO.icon);
         tooltips[1].gameObject.SetActive(true);
     }
-    public void Refresh(CardItemSO card)
+    public void Refresh_TurnOrder(Character character)
+    {
+        int effectCount = character.buff.effects.Count;
+        List<EffectDef> effects = character.buff.effects;
+        for (int i = 0; i < effectCount; i++)
+        {
+            tooltips[i].UpdateTooltip(effects[i].buffSO);
+            tooltips[i].SetVisible(true);
+        }
+    }
+    public void Refresh_Card(CardItemSO card)
     {
         hadBuffIndex = 0;
         CardItemSO cardData = cardItem.view.cardData;
 
-        int count_Effect = cardData.effects.Count;
-        for (int i=0;i<count_Effect; i++)
+        int effectCount = cardData.effects.Count;
+        for (int i=0;i<effectCount; i++)
         {
-            if (cardData.effects[i].buff == null)
+            if (cardData.effects[i].buffSO == null)
                 continue;
 
-            BuffSO buff = cardData.effects[i].buff;
-            tooltips[hadBuffIndex].UpdateTooltip(buff.buffName, buff.description);
+            BuffSO buff = cardData.effects[i].buffSO;
+            tooltips[hadBuffIndex].UpdateTooltip(buff);
             tooltips[hadBuffIndex].gameObject.SetActive(true);
             hadBuffIndex++;
         }

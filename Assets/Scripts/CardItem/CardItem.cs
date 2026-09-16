@@ -48,7 +48,7 @@ public class CardItem : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler
             tooltipCanvas.Clear();
             return;
         }
-        tooltipCanvas.Refresh(view.cardData);
+        tooltipCanvas.Refresh_Card(view.cardData);
     }
     public void UnshowTooltip()
     {

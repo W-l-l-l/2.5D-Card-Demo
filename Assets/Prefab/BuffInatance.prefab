@@ -351,17 +351,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BuffInatance
   tween: {fileID: 4865837397809569714}
   view: {fileID: 7792909107524758746}
-  tooltipCanvas: {fileID: 0}
   buffLibrary: {fileID: 11400000, guid: f39d0ace5b39447cb47a0288853bc122, type: 2}
-  status:
-    Id: 1
-    Stacks: 1
-    RemainingActions: -1
-    SourceUnitId: -1
-    AppliedThisAction: 0
-    PoolValue: 0
-    OverrideMagnitude: 0
-    OverrideDuration: 0
 --- !u!114 &4865837397809569714
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -393,7 +383,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuffInatance_View
   buffInatance: {fileID: 8401094579174419335}
-  buffSO: {fileID: 0}
   BuffBackground: {fileID: 4032076759694495797}
   IconImage: {fileID: 3572322705133614734}
   StackText: {fileID: 5379797197043633859}

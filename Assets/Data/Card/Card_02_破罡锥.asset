@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 2
   cardName: "\u7834\u7F61\u9525"
-  description: "\u91D1\u7CFB\u7CBE\u826F\u653B\u51FB\u724C\uFF0C\u5355\u6BB5\u4F24\u5BB3\uFF0C\u547D\u4E2D\u540E\u53E0 1 \u5C42\u6D41\u8840\u3002"
-  effectText: "\u5BF9\u654C\u65B9\u9020\u6210 1 \u6B21\u4F24\u5BB3\uFF1B\u547D\u4E2D\u540E\u53E0 1 \u5C42\u3010\u6D41\u8840\u3011\u3002"
+  description: "\u91D1\u7CFB\u7CBE\u826F\u653B\u51FB\u724C\uFF0C\u5355\u6BB5\u4F24\u5BB3\uFF0C\u547D\u4E2D\u540E\u53E0
+    1 \u5C42\u6D41\u8840\u3002"
   cardArt: {fileID: 1815423734, guid: a9ca9a41598dd2e44b125928045c518f, type: 3}
   frameSprite: {fileID: -2005423916, guid: 0e76710c5bf12bc4889fc4a5551002d4, type: 3}
   cardMainType: 0
@@ -26,28 +26,13 @@ MonoBehaviour:
   hitCount: 1
   exitTag: 2
   effects:
-  - effectType: 1
-    target: 1
-    magnitude: 0
-    scaling: 0
-    buff: {fileID: 0}
+  - applier: {fileID: 0}
+    receiver: {fileID: 0}
+    buffSO: {fileID: 11400000, guid: b8cb844b91d54afca3f291e6aeae6ed9, type: 2}
     stackCount: 1
-    durationOverride: 0
-    pollutionSlot: 0
-    pollutionCardId: 0
-    proliferateCardId: 0
-    condition: 
-    conditionalMultiplier: 1
-  - effectType: 4
-    target: 1
-    magnitude: 0
-    scaling: 0
-    buff: {fileID: 11400000, guid: 5cd16fb613c34913bbdbfdfd099cfda9, type: 2}
+    effectValue: 0
+  - applier: {fileID: 0}
+    receiver: {fileID: 0}
+    buffSO: {fileID: 11400000, guid: 02872fad236c4896acfc5baf835fd527, type: 2}
     stackCount: 1
-    durationOverride: 0
-    pollutionSlot: 0
-    pollutionCardId: 0
-    proliferateCardId: 0
-    condition: 
-    conditionalMultiplier: 1
-  isDemo: 1
+    effectValue: 0

@@ -9,6 +9,10 @@ public class Tooltip : MonoBehaviour
     [SerializeField] private TextMeshProUGUI tooltipDesc;
 
     [SerializeField] private Sprite defaultIcon;
+    public void UpdateTooltip(BuffSO buffSO)
+    {
+        UpdateTooltip(buffSO.buffName,buffSO.description,buffSO.icon);
+    }
     public void UpdateTooltip(string name,string desc)
     {
         if (tooltipName == null || tooltipDesc == null)
@@ -25,10 +29,6 @@ public class Tooltip : MonoBehaviour
         tooltipIcon.sprite = Icon;
     }
 
-    /// <summary>
-    /// 槽位显隐。由 TooltipCanvas 统一控制 —— 没有内容的槽位直接藏掉，
-    /// 避免面板上留下一排空背景框。
-    /// </summary>
     public void SetVisible(bool visible)
     {
         if (gameObject.activeSelf != visible)

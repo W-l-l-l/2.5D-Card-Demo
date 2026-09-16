@@ -3,44 +3,39 @@ using UnityEngine.EventSystems;
 
 public class BuffInatance : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
-    public BuffInatance_Tween tween;
-    public BuffInatance_View view;
+    [SerializeField] private BuffInatance_Tween tween;
+    [SerializeField] private BuffInatance_View view;
+
+    [SerializeField] private BuffLibrary buffLibrary;
 
     [SerializeField] private TooltipCanvas tooltipCanvas;
 
-    public BuffLibrary buffLibrary;
-    public StatusRuntime status;
+    private Character character;
 
-    private void Awake()
-    {
-        tooltipCanvas = transform.parent.parent.GetComponentInChildren<TooltipCanvas>();
-    }
-    private void Start()
-    {
-        view.RefreshAllView();
-    }
+    public BuffInatance_Tween Tween => tween;
+
+    public EffectDef effect;
+
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (tooltipCanvas != null && status.Id != StatusId.None)
-        {
-            tooltipCanvas.ShowSingleBuff(buffLibrary.Get(status.Id));
-        }
+        tooltipCanvas.ShowSingleBuff(effect.buffSO);
+        tween.SetTargetScale(1.2f);
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (tooltipCanvas != null)
-        {
-            tooltipCanvas.Clear();
-        }
+        tooltipCanvas.Refresh_TurnOrder(character);
+        tween.SetTargetScale(1f);
     }
-    public void UnshowBuffInatance()
+    public void Init(EffectDef effect,Character character)
     {
-        gameObject.SetActive(false);
+        this.character = character;
+        this.effect = effect;
+        Refresh(effect);
     }
-    public void ShowBuffInastance()
+    public void Refresh(EffectDef effect)
     {
+        view.Refresh(effect);
         gameObject.SetActive(true);
-        view.RefreshAllView();
     }
 }

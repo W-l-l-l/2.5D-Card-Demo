@@ -1,6 +1,5 @@
-using System.Collections.Generic;
+锘縰sing System.Collections.Generic;
 using UnityEngine;
-using static UnityEngine.Rendering.GPUSort;
 
 public class TurnOrderItemContainer : MonoBehaviour
 {
@@ -12,13 +11,23 @@ public class TurnOrderItemContainer : MonoBehaviour
 
     [SerializeField] private GameObject TurnOrderItemPrefab;
 
-    [Header("放大程度")]
+    [Header("鏀惧ぇ绋嬪害")]
     [SerializeField] private float maxScale;
     [SerializeField] private float minScale;
 
+    [SerializeField] private CharacterContainer playerContainer;
+
     private void Start()
     {
+    }
+    public void AddTurnOrderItem(Character character)
+    {
+        GameObject newTurnOrderItem_GameObject = Instantiate(TurnOrderItemPrefab,transform.position,Quaternion.identity,transform);
+        TurnOrderItem newTurnOrderItem = newTurnOrderItem_GameObject.GetComponent<TurnOrderItem>();
+        newTurnOrderItem.Init(character);
+
         ApplyItemPosition();
+
     }
     public void SomeItemBeChoosen(int index)
     {
@@ -29,7 +38,7 @@ public class TurnOrderItemContainer : MonoBehaviour
             {
                 turnOrderItem.tween.SetTargetScale(maxScale);
                 turnOrderItem.transform.SetAsLastSibling();
-                //turnOrderItem.ShowTooltip();
+                turnOrderItem.ShowTooltip();
                 continue;
             }
             if (Mathf.Abs(i - index) == 1)
@@ -47,7 +56,7 @@ public class TurnOrderItemContainer : MonoBehaviour
         {
             trunOrder.ApplyScaleByIndex();
             trunOrder.transform.SetSiblingIndex(trunOrder.index);
-            //trunOrder.UnshowTooltip();
+            trunOrder.UnShowTooltip();
         }
     }
     public void GetAllChildren()
@@ -56,10 +65,15 @@ public class TurnOrderItemContainer : MonoBehaviour
         for (int i = 0; i < transform.childCount; i++)
         {
             TurnOrderItem item = transform.GetChild(i).GetComponent<TurnOrderItem>();
+
+            if (item == null)
+                continue;
+
             turnOrders.Add(item);
             item.Index = i;
         }
     }
+
     public void ApplyItemPosition()
     {
         GetAllChildren();
