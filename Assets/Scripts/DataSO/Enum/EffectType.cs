@@ -1,0 +1,29 @@
+﻿public enum EffectType
+{
+    // ===== 数值类效果 =====
+    Damage,             // 造成伤害
+    Heal,               // 治疗（恢复生命）
+    ShieldAdd,          // 添加护盾
+    ShieldRemove,       // 移除护盾
+
+    // ===== 角色状态(Buff/Debuff) 相关 =====
+    ApplyStatus,        // 施加状态（挂Buff/Debuff到角色身上，StatusRuntime）
+    RemoveStatus,       // 移除指定状态
+    ClearAllStatus,     // 清除全部状态
+
+    // ===== 卡牌操作类（作用在卡组/手牌） =====
+    DrawCard,           // 抽牌
+    DiscardCard,        // 弃牌
+    AddCardToHand,      // 直接将卡牌加入手牌
+    ExileCard,          // 放逐卡牌
+    DestroyCard,        // 销毁卡牌
+
+    // ===== 卡牌自身状态（挂在CardRuntime上，不是角色Buff） =====
+    ApplyCardStatus,    // 给单张卡牌施加状态
+    RemoveCardStatus,   // 移除卡牌身上状态
+
+    // ===== 特殊机制 =====
+    ModifyMultiplier,   // 修改临时倍率（角色/卡牌）
+    ModifyCost,         // 修改卡牌费用
+    TriggerOtherEffect  // 触发另一个效果（联动、回响类）
+}

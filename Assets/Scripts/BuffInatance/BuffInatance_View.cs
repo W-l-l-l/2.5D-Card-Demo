@@ -12,9 +12,9 @@ public class BuffInatance_View : MonoBehaviour
     [SerializeField] private Image IconImage;
     [SerializeField] private TextMeshProUGUI StackText;
 
-    public void Refresh(EffectDef effect)
+    public void Refresh(StatusRuntime effect)
     {
         IconImage.sprite = effect.buffSO.icon;
-        StackText.text = effect.stackCount.ToString();
+        StackText.text = effect.Stacks.ToString();
     }
 }

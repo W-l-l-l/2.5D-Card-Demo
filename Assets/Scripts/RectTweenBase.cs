@@ -13,15 +13,14 @@ public class RectTweenBase : MonoBehaviour
     [SerializeField] protected float arriveThreshold = 0.1f;
     [SerializeField] protected float scaledThreshold = 0.01f;
     [SerializeField] protected float alphaThreshold = 0.01f;
-
     public bool IsArrived { get; protected set; }
     protected IEnumerator moveCo;
     protected IEnumerator scaleCo;
     protected IEnumerator alphaCo;
     protected IEnumerator alphaPingPongCo;
+    protected IEnumerator scalePingPongCo;
 
     [SerializeField] protected CanvasGroup canvasGroup;
-
     private void Awake()
     {
         rect = GetComponent<RectTransform>();
@@ -55,6 +54,7 @@ public class RectTweenBase : MonoBehaviour
     #region 缩放动画
     public void SetTargetScale(float scale)
     {
+        StopScalePingPong();
         targetScale = scale;
         if (scaleCo != null) StopCoroutine(scaleCo);
         scaleCo = ChangeToTargetScaleCo();
@@ -71,6 +71,53 @@ public class RectTweenBase : MonoBehaviour
         rect.localScale = new Vector3(targetScale, targetScale, 1f);
         scaleCo = null;
         CheckAllArrived();
+    }
+
+    public void ScaleUpAndDown(float s1, float s2)
+    {
+        StopScalePingPong();
+        if (scaleCo != null)
+        {
+            StopCoroutine(scaleCo);
+            scaleCo = null;
+        }
+        float minS = Mathf.Max(s1, 0f);
+        float maxS = Mathf.Max(s2, 0f);
+        scalePingPongCo = ScalePingPongCo(minS, maxS);
+        StartCoroutine(scalePingPongCo);
+    }
+
+    public void StopScalePingPong()
+    {
+        if (scalePingPongCo != null)
+        {
+            StopCoroutine(scalePingPongCo);
+            scalePingPongCo = null;
+        }
+    }
+
+    private IEnumerator ScalePingPongCo(float minScale, float maxScale)
+    {
+        while (true)
+        {
+            // 放大到maxScale
+            while (Mathf.Abs(rect.localScale.x - maxScale) > scaledThreshold)
+            {
+                float s = Mathf.Lerp(rect.localScale.x, maxScale, scaleSpeed * Time.deltaTime);
+                rect.localScale = new Vector3(s, s, 1f);
+                yield return null;
+            }
+            rect.localScale = new Vector3(maxScale, maxScale, 1f);
+
+            // 缩小到minScale
+            while (Mathf.Abs(rect.localScale.x - minScale) > scaledThreshold)
+            {
+                float s = Mathf.Lerp(rect.localScale.x, minScale, scaleSpeed * Time.deltaTime);
+                rect.localScale = new Vector3(s, s, 1f);
+                yield return null;
+            }
+            rect.localScale = new Vector3(minScale, minScale, 1f);
+        }
     }
     #endregion
     #region 透明度动画
@@ -97,7 +144,6 @@ public class RectTweenBase : MonoBehaviour
     public void AlphaUpAndDown(float a1, float a2)
     {
         StopAlphaPingPong();
-        // 先停止普通单次alpha动画
         if (alphaCo != null)
         {
             StopCoroutine(alphaCo);
@@ -106,7 +152,6 @@ public class RectTweenBase : MonoBehaviour
         alphaPingPongCo = AlphaPingPongCo(Mathf.Clamp01(a1), Mathf.Clamp01(a2));
         StartCoroutine(alphaPingPongCo);
     }
-
     public void StopAlphaPingPong()
     {
         if (alphaPingPongCo != null)
@@ -115,7 +160,6 @@ public class RectTweenBase : MonoBehaviour
             alphaPingPongCo = null;
         }
     }
-
     private IEnumerator AlphaPingPongCo(float minAlpha, float maxAlpha)
     {
         while (true)
@@ -126,7 +170,6 @@ public class RectTweenBase : MonoBehaviour
                 yield return null;
             }
             canvasGroup.alpha = maxAlpha;
-
             while (Mathf.Abs(canvasGroup.alpha - minAlpha) > alphaThreshold)
             {
                 canvasGroup.alpha = Mathf.Lerp(canvasGroup.alpha, minAlpha, alphaSpeed * Time.deltaTime);
@@ -136,7 +179,6 @@ public class RectTweenBase : MonoBehaviour
         }
     }
     #endregion
-
     protected void CheckAllArrived()
     {
         bool posDone = moveCo == null;
@@ -147,14 +189,13 @@ public class RectTweenBase : MonoBehaviour
     public void TeleportToTarget()
     {
         StopAlphaPingPong();
+        StopScalePingPong();
         if (moveCo != null) StopCoroutine(moveCo);
         if (scaleCo != null) StopCoroutine(scaleCo);
         if (alphaCo != null) StopCoroutine(alphaCo);
-
         moveCo = null;
         scaleCo = null;
         alphaCo = null;
-
         rect.anchoredPosition = targetPos;
         rect.localScale = new Vector3(targetScale, targetScale, 1f);
         canvasGroup.alpha = targetAlpha;

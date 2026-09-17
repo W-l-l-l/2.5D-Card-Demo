@@ -11,7 +11,7 @@ public class Tooltip : MonoBehaviour
     [SerializeField] private Sprite defaultIcon;
     public void UpdateTooltip(BuffSO buffSO)
     {
-        UpdateTooltip(buffSO.buffName,buffSO.description,buffSO.icon);
+        UpdateTooltip(buffSO.statusName,buffSO.description,buffSO.icon);
     }
     public void UpdateTooltip(string name,string desc)
     {

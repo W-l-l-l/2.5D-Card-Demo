@@ -17,9 +17,9 @@ public class Character : MonoBehaviour
         container = GetComponentInParent<CharacterContainer>();
         anim = GetComponentInChildren<Animator>();
     }
-    public void AddBuff(Character applier, BuffSO buffSO, int stackCount, float effectValue)
+    public void AddBuff(Character applier, BuffSO buffSO, int stackCount)
     {
-        buff.AddEffect(applier,this, buffSO, stackCount, effectValue);
+        buff.AddStatus( buffSO, applier, stackCount);
     }
     public void BeChoosen()
     {
@@ -28,5 +28,13 @@ public class Character : MonoBehaviour
     public void UnBeChoosen()
     {
         tween.SetTargetAlpha(1f);
+    }
+    public void TakeDamage(float damage)
+    {
+
+    }
+    public void HealHp(float heal)
+    {
+
     }
 }

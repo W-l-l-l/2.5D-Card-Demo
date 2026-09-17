@@ -6,15 +6,13 @@ public class BuffInatance : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     [SerializeField] private BuffInatance_Tween tween;
     [SerializeField] private BuffInatance_View view;
 
-    [SerializeField] private BuffLibrary buffLibrary;
-
     [SerializeField] private TooltipCanvas tooltipCanvas;
 
     private Character character;
 
     public BuffInatance_Tween Tween => tween;
 
-    public EffectDef effect;
+    public StatusRuntime effect;
 
     public void OnPointerEnter(PointerEventData eventData)
     {
@@ -27,13 +25,13 @@ public class BuffInatance : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         tooltipCanvas.Refresh_TurnOrder(character);
         tween.SetTargetScale(1f);
     }
-    public void Init(EffectDef effect,Character character)
+    public void Init(StatusRuntime effect,Character character)
     {
         this.character = character;
         this.effect = effect;
         Refresh(effect);
     }
-    public void Refresh(EffectDef effect)
+    public void Refresh(StatusRuntime effect)
     {
         view.Refresh(effect);
         gameObject.SetActive(true);

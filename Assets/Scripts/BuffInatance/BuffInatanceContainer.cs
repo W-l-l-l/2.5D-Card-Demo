@@ -26,7 +26,7 @@ public class BuffInatanceContainer : MonoBehaviour
         int effectCount = character.buff.effects.Count;
         for (int i = 0; i < effectCount; i++)
         {
-            EffectDef effect = character.buff.effects[i];
+            StatusRuntime effect = character.buff.effects[i];
             slots[i].Init(effect,character);
         }
     }

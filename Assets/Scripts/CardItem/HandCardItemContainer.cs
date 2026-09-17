@@ -13,9 +13,15 @@ public class HandCardItemContainer : MonoBehaviour
     [SerializeField] private GameObject cardItemPrefab;
     [SerializeField] private CardItemSO defaultCardItemSO;
 
+    [SerializeField] public Canvas canvas;
+
+    public Character character;
+
     [Header("放大程度")]
     [SerializeField] private float maxScale;
     [SerializeField] private float minScale;
+
+    public bool isDragging;
 
     private void Awake()
     {
@@ -26,15 +32,24 @@ public class HandCardItemContainer : MonoBehaviour
         width = rect.rect.width;
         height = rect.rect.height;
 
-        GetCardsFromChildren();
+        GetAllChildren();
         ApplyCardPositions();
     }
     private void Update()
     {
 
     }
+
+    public void TurnCardByCharacter(Character character)
+    {
+
+    }
     public void SomeItemBeChoosen(int index)
     {
+        if(isDragging == true)
+        {
+            return;
+        }
         for (int i = 0; i < cards.Count; i++)
         {
             CardItem cardItem = cards[i];
@@ -63,7 +78,7 @@ public class HandCardItemContainer : MonoBehaviour
             cardItem.UnshowTooltip();
         }
     }
-    public void GetCardsFromChildren()
+    public void GetAllChildren()
     {
         cards.Clear();
         for (int i = 0; i < transform.childCount; i++)
@@ -72,7 +87,6 @@ public class HandCardItemContainer : MonoBehaviour
             if (child.TryGetComponent(out CardItem card))
             {
                 cards.Add(card);
-                card.index = i;
                 card.view.RefreshAllView();
             }
         }
@@ -87,6 +101,7 @@ public class HandCardItemContainer : MonoBehaviour
             if (cards[i] != null)
             {
                 cards[i].tween.SetTargetPosition(targetPositions[i]);
+                cards[i].Init(targetPositions[i], i);
             }
         }
     }
@@ -110,9 +125,9 @@ public class HandCardItemContainer : MonoBehaviour
     }
     public void AddCard(CardItemSO cardSO)
     {
-        CardItem cardItem = Instantiate(cardItemPrefab, transform.position, Quaternion.identity, transform).GetComponent<CardItem>();
+        CardItem cardItem = Instantiate(cardItemPrefab, Vector2.zero, Quaternion.identity, transform).GetComponent<CardItem>();
         cardItem.view.BindCard(cardSO);
-        GetCardsFromChildren();
+        GetAllChildren();
         ApplyCardPositions();
     }
     public void RemoveCard(CardItem card)

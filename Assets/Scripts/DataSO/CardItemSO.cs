@@ -29,26 +29,29 @@ public class CardItemSO : ScriptableObject
     [Tooltip("攻击 / 技能 / 负面")]
     public CardMainType cardMainType;
 
-    [Tooltip("技能牌子类：增益辅助 / 风险代价。攻击牌与负面牌留 None")]
-    public SkillSubType skillSubType;
-
-    [Tooltip("五行；负面牌留 Empty")]
+    [Tooltip("五行")]
     public ElementType elementType;
 
-    [Tooltip("品质；负面牌留 Common 即可（负面牌无色无品质，界面上不显示品质框）")]
+    [Tooltip("品质")]
     public CardQuality cardQuality;
 
-    [Header("数值（《卡牌属性文档》§2）")]
+    [Header("消耗")]
+    [Tooltip("卡牌费用")]
+    public int baseCost;
+
+    [Header("数值")]
     [Tooltip("基础倍率 = 最终倍率，直接代入伤害公式；品质倍率只是设计标尺，不二次相乘")]
     public float baseMultiplier = 1f;
 
     [Tooltip("段数。多段卡逐段独立结算（12 叠浪三连 0.7×3、18 火雨流星 1.1×2）")]
     [Min(1)] public int hitCount = 1;
 
-    [Tooltip("离场词条。负面牌禁止选 Void（虚无）")]
+    [Tooltip("离场词条")]
     public CardExitTag exitTag;
 
-    [Header("效果（按列表顺序结算）")]
-    [Tooltip("一张卡 = 一串效果。攻击牌的附负、技能牌的增益/代价、负面牌的惩罚都填这里")]
-    public List<EffectDef> effects = new List<EffectDef>();
+    public TargetType cardTarget;
+
+    [Header("卡牌效果列表，一张卡牌可配置多条连续执行效果")]
+    public List<CardEffectData> effectDatas;
 }
+

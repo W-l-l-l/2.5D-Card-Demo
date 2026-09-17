@@ -1,5 +1,7 @@
 ﻿#region 卡牌相关枚举
 
+using UnityEngine;
+
 public enum CardMainType
 {
     Attack,     //攻击牌
@@ -33,13 +35,25 @@ public enum CardExitTag
     Flow         //流动：行动结束未打出，进入弃牌区循环
 }
 
-public enum SkillSubType
+[System.Serializable]
+public class CardEffectData
 {
-    None,        //非技能牌（攻击牌 / 负面牌）
-    BuffAssist,  //增益辅助（无代价）
-    RiskCost     //风险代价（双刃剑，自损换收益）
+    public EffectType effectType;
+
+    [Tooltip("基础数值：伤害、治疗、护盾、抽牌数量等")]
+    public float value;
+
+    [Tooltip("【仅 ApplyStatus】要施加的状态配置")]
+    public BuffSO giveBuff;
+    public int AddBuffStackCount;
+
+    [Space]
+    [Tooltip("【仅 RemoveStatus】要移除的状态ID")]
+    public StatusId removeStatusId;
+    public int removeBuffStackCount;
+
+    // 后续可以继续加：卡牌状态SO、触发的效果索引等
 }
 
+
 #endregion
-
-

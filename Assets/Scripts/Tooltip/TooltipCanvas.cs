@@ -16,13 +16,13 @@ public class TooltipCanvas : MonoBehaviour
     {
         Clear();
         //tooltips[0].gameObject.SetActive(true);
-        tooltips[1].UpdateTooltip(buffSO.buffName, buffSO.description, buffSO.icon);
+        tooltips[1].UpdateTooltip(buffSO.statusName, buffSO.description, buffSO.icon);
         tooltips[1].gameObject.SetActive(true);
     }
     public void Refresh_TurnOrder(Character character)
     {
         int effectCount = character.buff.effects.Count;
-        List<EffectDef> effects = character.buff.effects;
+        List<StatusRuntime> effects = character.buff.effects;
         for (int i = 0; i < effectCount; i++)
         {
             tooltips[i].UpdateTooltip(effects[i].buffSO);
@@ -31,20 +31,20 @@ public class TooltipCanvas : MonoBehaviour
     }
     public void Refresh_Card(CardItemSO card)
     {
-        hadBuffIndex = 0;
-        CardItemSO cardData = cardItem.view.cardData;
+        //hadBuffIndex = 0;
+        //CardItemSO cardData = cardItem.view.cardData;
 
-        int effectCount = cardData.effects.Count;
-        for (int i=0;i<effectCount; i++)
-        {
-            if (cardData.effects[i].buffSO == null)
-                continue;
+        //int effectCount = cardData.effects.Count;
+        //for (int i=0;i<effectCount; i++)
+        //{
+        //    if (cardData.effects[i].buffSO == null)
+        //        continue;
 
-            BuffSO buff = cardData.effects[i].buffSO;
-            tooltips[hadBuffIndex].UpdateTooltip(buff);
-            tooltips[hadBuffIndex].gameObject.SetActive(true);
-            hadBuffIndex++;
-        }
+        //    BuffSO buff = cardData.effects[i].buffSO;
+        //    tooltips[hadBuffIndex].UpdateTooltip(buff);
+        //    tooltips[hadBuffIndex].gameObject.SetActive(true);
+        //    hadBuffIndex++;
+        //}
     }
 
     public void Clear()

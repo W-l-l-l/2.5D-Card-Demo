@@ -1,0 +1,30 @@
+﻿public enum StatusId
+{
+    None,
+    //附负
+    Burn,
+    Poison,
+    Bleed,
+    ArmorBreak,
+    Slow,
+    Weaken,
+    GuCorrosion,
+    ColdStagnation,
+    //增减伤池
+    IncreaseDamage,
+    DecreaseDamage,
+    //自保
+    Shield,
+    Thorns,
+    //属性增减
+    AttackUp,
+    AttackDown,
+    DefenseUp,
+    DefenseDown,
+    SpeedUp,
+    SpeedDown,
+    CritRateUp,
+    CritRateDown,
+    CritDamageUp,
+    CritDamageDown,
+}
