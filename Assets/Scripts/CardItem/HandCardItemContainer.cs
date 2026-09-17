@@ -12,10 +12,13 @@ public class HandCardItemContainer : MonoBehaviour
 
     [SerializeField] private GameObject cardItemPrefab;
     [SerializeField] private CardItemSO defaultCardItemSO;
+    [SerializeField] private TurnOrderItemContainer turnOrderItemContainer;
+    public CharacterContainer playerCharacter;
+    public CharacterContainer enemyCharacter;
 
     [SerializeField] public Canvas canvas;
 
-    public Character character;
+    public Character owner;
 
     [Header("放大程度")]
     [SerializeField] private float maxScale;
@@ -32,14 +35,33 @@ public class HandCardItemContainer : MonoBehaviour
         width = rect.rect.width;
         height = rect.rect.height;
 
-        GetAllChildren();
         ApplyCardPositions();
+
+        GetCharacter();
+        owner.cardBag.DrawCards(5);
+        ShowHandCards(owner.cardBag.GetHandCard());
     }
     private void Update()
     {
 
     }
-
+    public void GetCharacter()
+    {
+        TurnOrderItem turnOrderItem = turnOrderItemContainer.GetFirstTurnOrder();
+        GetCharacter(turnOrderItem);
+    }
+    public void GetCharacter(TurnOrderItem turnOrderItem)
+    {
+        owner = turnOrderItem.character;
+    }
+    public void ShowHandCards(List<CardRuntime> handPile)
+    {
+        ClearHandCard();
+        for (int i=0;i<handPile.Count; i++)
+        {
+            AddCard(handPile[i]);
+        }
+    }
     public void TurnCardByCharacter(Character character)
     {
 
@@ -53,6 +75,8 @@ public class HandCardItemContainer : MonoBehaviour
         for (int i = 0; i < cards.Count; i++)
         {
             CardItem cardItem = cards[i];
+            if (cardItem == null) continue;
+            if (cardItem.tween == null) continue;
             if(i == index)
             {
                 cardItem.tween.SetTargetScale(maxScale);
@@ -73,6 +97,8 @@ public class HandCardItemContainer : MonoBehaviour
     {
         foreach(CardItem cardItem in cards)
         {
+            if (cardItem == null) continue;
+            if (cardItem.tween == null) continue;
             cardItem.tween.SetTargetScale(1f);
             cardItem.transform.SetSiblingIndex(cardItem.index);
             cardItem.UnshowTooltip();
@@ -86,14 +112,18 @@ public class HandCardItemContainer : MonoBehaviour
             Transform child = transform.GetChild(i);
             if (child.TryGetComponent(out CardItem card))
             {
-                cards.Add(card);
-                card.view.RefreshAllView();
+                if(card.isExiting == false)
+                {
+                    cards.Add(card);
+                }
             }
         }
 
     }
     public void ApplyCardPositions()
     {
+        GetAllChildren();
+
         Vector2[] targetPositions = CalculateAllCardPositions();
 
         for (int i = 0; i < targetPositions.Length; i++)
@@ -101,7 +131,7 @@ public class HandCardItemContainer : MonoBehaviour
             if (cards[i] != null)
             {
                 cards[i].tween.SetTargetPosition(targetPositions[i]);
-                cards[i].Init(targetPositions[i], i);
+                cards[i].Refresh(targetPositions[i],i);
             }
         }
     }
@@ -123,19 +153,38 @@ public class HandCardItemContainer : MonoBehaviour
 
         return targetPositions;
     }
-    public void AddCard(CardItemSO cardSO)
+    public void AddCard(CardRuntime cardRuntime)
     {
         CardItem cardItem = Instantiate(cardItemPrefab, Vector2.zero, Quaternion.identity, transform).GetComponent<CardItem>();
-        cardItem.view.BindCard(cardSO);
-        GetAllChildren();
+        cardItem.Init(cardRuntime);
         ApplyCardPositions();
     }
     public void RemoveCard(CardItem card)
     {
-        if (cards.Contains(card))
+        if (cards.Remove(card))
         {
-            cards.Remove(card);
+            card.ExitHand();
+            owner.cardBag.DiscardCard(card.cardRuntime);
+            Destroy(card.gameObject, 0.3f);
             ApplyCardPositions();
         }
     }
+    public void RemoveCard(int index)
+    {
+        if (index < 0 || index >= cards.Count) return;
+        CardItem card = cards[index];
+        RemoveCard(card);
+    }
+    public void ClearHandCard()
+    {
+        for (int i = cards.Count - 1; i >= 0; i--)
+        {
+            CardItem card = cards[i];
+            cards.RemoveAt(i);
+            Destroy(card.gameObject);
+        }
+        cards.Clear();
+        ApplyCardPositions();
+    }
+
 }

@@ -1,15 +1,15 @@
-using System.Collections.Generic;
-
+ï»¿
+[System.Serializable]
 public class CardRuntime
 {
     public CardItemSO cardItemSO;
 
-    // ¿¨ÅÆ¶¯Ì¬×´Ì¬
-    public bool IsSealed { get; set; }   //·âÓ¡£ºÎŞ·¨´ò³ö
-    public bool IsLocked { get; set; }  //Ëø¶¨£º²»ÄÜÆúÅÆ¡¢²»ÄÜ±»ÒÆ³ı
-    public bool IsPlayable { get; private set; } //×ÛºÏÅĞ¶¨£ºµ±Ç°ÄÜ²»ÄÜ´ò³ö
+    // å¡ç‰ŒåŠ¨æ€çŠ¶æ€
+    public bool IsSealed { get; set; }   //å°å°ï¼šæ— æ³•æ‰“å‡º
+    public bool IsLocked { get; set; }  //é”å®šï¼šä¸èƒ½å¼ƒç‰Œã€ä¸èƒ½è¢«ç§»é™¤
+    public bool IsPlayable { get; private set; } //ç»¼åˆåˆ¤å®šï¼šå½“å‰èƒ½ä¸èƒ½æ‰“å‡º
 
-    // ÔËĞĞÊ±ÁÙÊ±ĞŞ¸ÄµÄ·ÑÓÃ£¨ÁÙÊ±Ôö¼õ·Ñ£¬²»ĞŞ¸ÄÔ­Ê¼CardItemSO.baseCost£©
+    // è¿è¡Œæ—¶ä¸´æ—¶ä¿®æ”¹çš„è´¹ç”¨ï¼ˆä¸´æ—¶å¢å‡è´¹ï¼Œä¸ä¿®æ”¹åŸå§‹CardItemSO.baseCostï¼‰
     public int RuntimeCost { get; private set; }
 
     public CardRuntime(CardItemSO cardDef)
@@ -22,8 +22,8 @@ public class CardRuntime
     }
 
     /// <summary>
-    /// Ë¢ĞÂÊÇ·ñ¿É´ò³öµÄÅĞ¶¨
-    /// ÅĞ¶¨Ìõ¼ş£ºÎ´·âÓ¡ + ·ÑÓÃÂú×ã£¨Íâ²¿´«Èëµ±Ç°½ÇÉ«ÓµÓĞµÄ·ÑÓÃ£©
+    /// åˆ·æ–°æ˜¯å¦å¯æ‰“å‡ºçš„åˆ¤å®š
+    /// åˆ¤å®šæ¡ä»¶ï¼šæœªå°å° + è´¹ç”¨æ»¡è¶³ï¼ˆå¤–éƒ¨ä¼ å…¥å½“å‰è§’è‰²æ‹¥æœ‰çš„è´¹ç”¨ï¼‰
     /// </summary>
     public void RefreshPlayable(int currentEnergy)
     {
@@ -36,17 +36,17 @@ public class CardRuntime
     }
 
     /// <summary>
-    /// ĞŞ¸ÄÁÙÊ±·ÑÓÃ£¨ModifyCostĞ§¹ûÓÃ£©
+    /// ä¿®æ”¹ä¸´æ—¶è´¹ç”¨ï¼ˆModifyCostæ•ˆæœç”¨ï¼‰
     /// </summary>
     public void SetRuntimeCost(int newCost)
     {
         RuntimeCost = newCost;
-        //·ÑÓÃ¸Ä¶¯ºóÁ¢¿ÌÖØĞÂÅĞ¶¨ÄÜ·ñ´ò³ö
+        //è´¹ç”¨æ”¹åŠ¨åç«‹åˆ»é‡æ–°åˆ¤å®šèƒ½å¦æ‰“å‡º
         RefreshPlayable(0);
     }
 
     /// <summary>
-    /// ÖØÖÃÁÙÊ±·ÑÓÃ£¬»Ö¸´Îª¿¨ÅÆ»ù´¡·ÑÓÃ
+    /// é‡ç½®ä¸´æ—¶è´¹ç”¨ï¼Œæ¢å¤ä¸ºå¡ç‰ŒåŸºç¡€è´¹ç”¨
     /// </summary>
     public void ResetRuntimeCost()
     {
@@ -55,8 +55,8 @@ public class CardRuntime
 }
 public enum CardZone
 {
-    Deck,       //ÅÆ¿â
-    Hand,       //ÊÖÅÆ
-    Discard,    //ÆúÅÆÇø
-    Exile       //·ÅÖğÇø
+    Deck,       //ç‰Œåº“
+    Hand,       //æ‰‹ç‰Œ
+    Discard,    //å¼ƒç‰ŒåŒº
+    Exile       //æ”¾é€åŒº
 }

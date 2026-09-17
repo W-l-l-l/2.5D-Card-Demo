@@ -13,6 +13,15 @@ MonoBehaviour:
   m_Name: Buff_Weaken
   m_EditorClassIdentifier: 
   statusId: 6
-  buffName: 虚弱
+  statusName: 虚弱
   description: 攻击力 -20%，持续 2 次行动，最多 2 层，削弱输出能力。
   icon: {fileID: -1351563598, guid: be55291aae08d434db3da3b59db3ab4a, type: 3}
+  isPermanent: 0
+  defaultStackDecay: 1
+  maxStack: 2
+  tickOnTurnStart: 0
+  tickOnTurnEnd: 0
+  tickOnBeAttack: 0
+  reduceStackAfterTick: 0
+  baseEffectMultiplier: 0.20
+  effectType: 14

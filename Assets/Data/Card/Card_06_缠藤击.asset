@@ -15,39 +15,26 @@ MonoBehaviour:
   id: 6
   cardName: "\u7F20\u85E4\u51FB"
   description: "\u6728\u7CFB\u666E\u901A\u653B\u51FB\u724C\uFF0C\u5355\u6BB5\u4F24\u5BB3\uFF0C\u547D\u4E2D\u540E\u53E0 1 \u5C42\u86CA\u8680\u3002"
-  effectText: "\u5BF9\u654C\u65B9\u9020\u6210 1 \u6B21\u4F24\u5BB3\uFF1B\u547D\u4E2D\u540E\u53E0 1 \u5C42\u3010\u86CA\u8680\u3011\u3002"
   cardArt: {fileID: 1815423734, guid: a9ca9a41598dd2e44b125928045c518f, type: 3}
   frameSprite: {fileID: -2005423916, guid: 0e76710c5bf12bc4889fc4a5551002d4, type: 3}
   cardMainType: 0
-  skillSubType: 0
   elementType: 2
   cardQuality: 0
+  baseCost: 1
   baseMultiplier: 1.5
   hitCount: 1
   exitTag: 0
-  effects:
-  - effectType: 1
-    target: 1
-    magnitude: 0
-    scaling: 0
-    buff: {fileID: 0}
-    stackCount: 1
-    durationOverride: 0
-    pollutionSlot: 0
-    pollutionCardId: 0
-    proliferateCardId: 0
-    condition: 
-    conditionalMultiplier: 1
+  cardTarget: 2
+  effectDatas:
+  - effectType: 0
+    value: 0
+    giveBuff: {fileID: 0}
+    AddBuffStackCount: 0
+    removeStatusId: 0
+    removeBuffStackCount: 0
   - effectType: 4
-    target: 1
-    magnitude: 0
-    scaling: 0
-    buff: {fileID: 11400000, guid: deb13e48100147cdb7143ff8cffbd957, type: 2}
-    stackCount: 1
-    durationOverride: 0
-    pollutionSlot: 0
-    pollutionCardId: 0
-    proliferateCardId: 0
-    condition: 
-    conditionalMultiplier: 1
-  isDemo: 1
+    value: 0
+    giveBuff: {fileID: 11400000, guid: deb13e48100147cdb7143ff8cffbd957, type: 2}
+    AddBuffStackCount: 1
+    removeStatusId: 0
+    removeBuffStackCount: 0

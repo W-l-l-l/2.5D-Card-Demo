@@ -13,6 +13,15 @@ MonoBehaviour:
   m_Name: Buff_Poison
   m_EditorClassIdentifier: 
   statusId: 2
-  buffName: 中毒
+  statusName: 中毒
   description: 每层每次结算造成 目标最大生命 × 1% 的伤害，持续 3 次行动，最多 5 层。
   icon: {fileID: -809361918, guid: be55291aae08d434db3da3b59db3ab4a, type: 3}
+  isPermanent: 0
+  defaultStackDecay: 1
+  maxStack: 5
+  tickOnTurnStart: 1
+  tickOnTurnEnd: 0
+  tickOnBeAttack: 0
+  reduceStackAfterTick: 0
+  baseEffectMultiplier: 0.01
+  effectType: 0

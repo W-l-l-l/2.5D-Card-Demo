@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 
 public class MyMouse : MonoBehaviour
@@ -21,17 +21,17 @@ public class MyMouse : MonoBehaviour
     {
         if (GameInputManager.Instance == null)
         {
-            Debug.LogError("GameInputManager.Instance Îª¿Õ£¡ÇëÈ·ÈÏ³¡¾°¹ÒÔØGameInputManager", this);
+            Debug.LogError("GameInputManager.Instance ä¸ºç©ºï¼è¯·ç¡®è®¤åœºæ™¯æŒ‚è½½GameInputManager", this);
             return;
         }
         if (rect == null)
         {
-            Debug.LogError("rect Î´¸³Öµ", this);
+            Debug.LogError("rect æœªèµ‹å€¼", this);
             return;
         }
         if (canvas == null)
         {
-            Debug.LogError("canvas Î´¸³Öµ", this);
+            Debug.LogError("canvas æœªèµ‹å€¼", this);
             return;
         }
 
@@ -43,7 +43,7 @@ public class MyMouse : MonoBehaviour
             canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera,
             out Vector2 localPos
         );
-        // localPos ÊÇMouse_CanvasÏÂµÄ±¾µØ×ø±ê£¬Ö±½Ó¸øMouseÎïÌåµÄanchoredPosition
+        // localPos æ˜¯Mouse_Canvasä¸‹çš„æœ¬åœ°åæ ‡ï¼Œç›´æ¥ç»™Mouseç‰©ä½“çš„anchoredPosition
         GetComponent<RectTransform>().anchoredPosition = localPos;
     }
 }

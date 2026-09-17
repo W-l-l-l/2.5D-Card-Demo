@@ -20,6 +20,10 @@ public class TurnOrderItemContainer : MonoBehaviour
     private void Start()
     {
     }
+    public TurnOrderItem GetFirstTurnOrder()
+    {
+        return turnOrders[0];
+    }
     public void AddTurnOrderItem(Character character)
     {
         GameObject newTurnOrderItem_GameObject = Instantiate(TurnOrderItemPrefab,transform.position,Quaternion.identity,transform);

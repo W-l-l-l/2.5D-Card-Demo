@@ -47,7 +47,7 @@ public class CardItemSO : ScriptableObject
     [Min(1)] public int hitCount = 1;
 
     [Tooltip("离场词条")]
-    public CardExitTag exitTag;
+    public CardExitTag cardExitTag;
 
     public TargetType cardTarget;
 

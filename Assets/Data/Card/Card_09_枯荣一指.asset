@@ -15,39 +15,26 @@ MonoBehaviour:
   id: 9
   cardName: "\u67AF\u8363\u4E00\u6307"
   description: "\u6728\u7CFB\u7CBE\u826F\u653B\u51FB\u724C\uFF0C\u5355\u6BB5\u4F24\u5BB3\uFF0C\u7ED3\u7B97\u540E\u81EA\u8EAB\u56DE\u590D\u6700\u5927\u751F\u547D 5%\u3002"
-  effectText: "\u5BF9\u654C\u65B9\u9020\u6210 1 \u6B21\u4F24\u5BB3\uFF1B\u7ED3\u7B97\u540E\u81EA\u8EAB\u56DE\u590D\u6700\u5927\u751F\u547D \u00D7 5%\u3002"
   cardArt: {fileID: 1815423734, guid: a9ca9a41598dd2e44b125928045c518f, type: 3}
   frameSprite: {fileID: -2005423916, guid: 0e76710c5bf12bc4889fc4a5551002d4, type: 3}
   cardMainType: 0
-  skillSubType: 0
   elementType: 2
   cardQuality: 1
+  baseCost: 2
   baseMultiplier: 1.8
   hitCount: 1
   exitTag: 3
-  effects:
+  cardTarget: 2
+  effectDatas:
+  - effectType: 0
+    value: 0
+    giveBuff: {fileID: 0}
+    AddBuffStackCount: 0
+    removeStatusId: 0
+    removeBuffStackCount: 0
   - effectType: 1
-    target: 1
-    magnitude: 0
-    scaling: 0
-    buff: {fileID: 0}
-    stackCount: 1
-    durationOverride: 0
-    pollutionSlot: 0
-    pollutionCardId: 0
-    proliferateCardId: 0
-    condition: 
-    conditionalMultiplier: 1
-  - effectType: 8
-    target: 0
-    magnitude: 0.05
-    scaling: 3
-    buff: {fileID: 0}
-    stackCount: 1
-    durationOverride: 0
-    pollutionSlot: 0
-    pollutionCardId: 0
-    proliferateCardId: 0
-    condition: 
-    conditionalMultiplier: 1
-  isDemo: 1
+    value: 0.05
+    giveBuff: {fileID: 0}
+    AddBuffStackCount: 0
+    removeStatusId: 0
+    removeBuffStackCount: 0

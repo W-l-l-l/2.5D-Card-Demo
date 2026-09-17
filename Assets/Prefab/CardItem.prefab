@@ -64,6 +64,7 @@ MonoBehaviour:
   index: 0
   tooltips: {fileID: 8554903519325946562}
   originalPos: {x: 0, y: 0}
+  cardItemSO: {fileID: 0}
   smallScale: 0.6
   bigScale: 1.4
   dividerY: 280
@@ -91,6 +92,7 @@ MonoBehaviour:
   canvasGroup: {fileID: 0}
   cardItem: {fileID: 9053196761522739715}
   offset_Y: 120
+  dragging_MoveSpeed: 14
 --- !u!114 &8046932116983683773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104,7 +106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardItem_View
   cardItem: {fileID: 9053196761522739715}
-  cardData: {fileID: 11400000, guid: 82b727d349f6403a90b6ab99b09465ee, type: 2}
+  cardItemSO: {fileID: 0}
   CardBackground: {fileID: 6202973170042880231}
   CardHighlight: {fileID: 628772022640490093}
   CardDisabledMask: {fileID: 8905902990558855992}

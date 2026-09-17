@@ -13,6 +13,15 @@ MonoBehaviour:
   m_Name: Buff_DefenseUp
   m_EditorClassIdentifier: 
   statusId: 15
-  buffName: 防御增幅
+  statusName: 防御增幅
   description: 防御力 +20%，持续 2 次自身行动。
   icon: {fileID: -944711722, guid: be55291aae08d434db3da3b59db3ab4a, type: 3}
+  isPermanent: 0
+  defaultStackDecay: 1
+  maxStack: 2
+  tickOnTurnStart: 0
+  tickOnTurnEnd: 0
+  tickOnBeAttack: 0
+  reduceStackAfterTick: 0
+  baseEffectMultiplier: 0.20
+  effectType: 14

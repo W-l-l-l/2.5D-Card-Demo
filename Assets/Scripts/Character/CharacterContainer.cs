@@ -1,11 +1,14 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 public class CharacterContainer : MonoBehaviour
 {
+    public RectTransform rect;
+
     [SerializeField] private float radius;
 
     public List<Character> characters = new List<Character>();
+    public List<RectTransform> rectTransform = new List<RectTransform>();
 
     [SerializeField] private TurnOrderItemContainer turnOrderItemContainer;
 
@@ -13,6 +16,7 @@ public class CharacterContainer : MonoBehaviour
 
     private void Awake()
     {
+        rect = GetComponent<RectTransform>();
     }
     private void Start()
     {
@@ -46,6 +50,7 @@ public class CharacterContainer : MonoBehaviour
         for (int i = 0; i < transform.childCount; i++)
         {
             Character character = transform.GetChild(i).GetComponent<Character>();
+            rectTransform.Add(character.rect);
             characters.Add(character);
         }
     }

@@ -39,11 +39,29 @@ public class RectTweenBase : MonoBehaviour
         moveCo = MoveToTargetPositionCo(pos);
         StartCoroutine(moveCo);
     }
+    public void SetTargetPosition(Vector2 pos,float speed)
+    {
+        targetPos = pos;
+        if (moveCo != null) StopCoroutine(moveCo);
+        moveCo = MoveToTargetPositionCo(pos,speed);
+        StartCoroutine(moveCo);
+    }
     protected IEnumerator MoveToTargetPositionCo(Vector2 pos)
     {
         while (Vector2.Distance(rect.anchoredPosition, pos) > arriveThreshold)
         {
             rect.anchoredPosition = Vector2.Lerp(rect.anchoredPosition, pos, moveSpeed * Time.deltaTime);
+            yield return null;
+        }
+        rect.anchoredPosition = pos;
+        moveCo = null;
+        CheckAllArrived();
+    }
+    protected IEnumerator MoveToTargetPositionCo(Vector2 pos,float speed)
+    {
+        while (Vector2.Distance(rect.anchoredPosition, pos) > arriveThreshold)
+        {
+            rect.anchoredPosition = Vector2.Lerp(rect.anchoredPosition, pos, speed * Time.deltaTime);
             yield return null;
         }
         rect.anchoredPosition = pos;

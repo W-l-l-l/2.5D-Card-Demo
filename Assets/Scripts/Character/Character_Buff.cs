@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
 public class Character_Buff : MonoBehaviour
@@ -9,56 +9,50 @@ public class Character_Buff : MonoBehaviour
 
     public void AddStatus(BuffSO buffSO, Character applier, int stackCount)
     {
-        // ²éÕÒÊÇ·ñÒÑ¾­´æÔÚÍ¬ÀàĞÍ×´Ì¬
+        // æŸ¥æ‰¾æ˜¯å¦å·²ç»å­˜åœ¨åŒç±»å‹çŠ¶æ€
         int index = effects.FindIndex(s => s.buffSO.statusId == buffSO.statusId);
         if (index >= 0)
         {
-            //ÕÒµ½ÁË
+            //æ‰¾åˆ°äº†
             effects[index].AddStack(stackCount);
         }
         else
         {
-            // receiver¹Ì¶¨ÊÇowner£¬²»ĞèÒªÍâ²¿´«Èë
+            // receiverå›ºå®šæ˜¯ownerï¼Œä¸éœ€è¦å¤–éƒ¨ä¼ å…¥
             StatusRuntime newStatus = new StatusRuntime(buffSO, applier, owner, stackCount);
             effects.Add(newStatus);
         }
     }
-    /// <summary>
-    /// ÒÆ³ıÖ¸¶¨StatusIdµÄÈ«²¿×´Ì¬
-    /// </summary>
     public void RemoveStatus(StatusId statusId)
     {
         effects.RemoveAll(s => s.buffSO.statusId == statusId);
     }
 
-    /// <summary>
-    /// Çå³ı½ÇÉ«ÉíÉÏËùÓĞ×´Ì¬
-    /// </summary>
     public void ClearAllStatus()
     {
         effects.Clear();
     }
 
     /// <summary>
-    /// »ØºÏÇı¶¯£¬Ö´ĞĞ×´Ì¬½áËã
-    /// isTurnStart=true£º»ØºÏ¿ªÊ¼½áËã£»false=»ØºÏ½áÊø½áËã
+    /// å›åˆé©±åŠ¨ï¼Œæ‰§è¡ŒçŠ¶æ€ç»“ç®—
+    /// isTurnStart=trueï¼šå›åˆå¼€å§‹ç»“ç®—ï¼›false=å›åˆç»“æŸç»“ç®—
     /// </summary>
     public void TickAllStatus(bool isTurnStart)
     {
-        // µ¹Ğò±éÀú£¬·ÀÖ¹É¾³ıÔªËØµ¼ÖÂË÷Òı´íÂÒ
+        // å€’åºéå†ï¼Œé˜²æ­¢åˆ é™¤å…ƒç´ å¯¼è‡´ç´¢å¼•é”™ä¹±
         for (int i = effects.Count - 1; i >= 0; i--)
         {
             var status = effects[i];
             BuffSO def = status.buffSO;
 
-            // ÅĞ¶ÏÊÇ·ñµ±Ç°Ê±»ú´¥·¢½áËã
+            // åˆ¤æ–­æ˜¯å¦å½“å‰æ—¶æœºè§¦å‘ç»“ç®—
             bool shouldTick = isTurnStart ? def.tickOnTurnStart : def.tickOnTurnEnd;
 
             if (shouldTick)
             {
                 ExecuteStatusEffect(status);
 
-                // ½áËãºóË¥¼õ²ãÊı
+                // ç»“ç®—åè¡°å‡å±‚æ•°
                 if (def.reduceStackAfterTick)
                 {
                     status.RemoveStack(1);
@@ -70,7 +64,7 @@ public class Character_Buff : MonoBehaviour
                 }
             }
 
-            // ¿Û³ı³ÖĞø»ØºÏ£¬µ½ÆÚÒÆ³ı
+            // æ‰£é™¤æŒç»­å›åˆï¼Œåˆ°æœŸç§»é™¤
             bool isExpired = status.DecreaseTurn();
             if (isExpired)
             {
@@ -80,7 +74,7 @@ public class Character_Buff : MonoBehaviour
     }
 
     /// <summary>
-    /// Ö´ĞĞµ¥Ìõ×´Ì¬Ğ§¹û£¨×ÆÉÕ¡¢ÖĞ¶¾µÈ£©
+    /// æ‰§è¡Œå•æ¡çŠ¶æ€æ•ˆæœï¼ˆç¼çƒ§ã€ä¸­æ¯’ç­‰ï¼‰
     /// </summary>
     private void ExecuteStatusEffect(StatusRuntime status)
     {
@@ -94,7 +88,7 @@ public class Character_Buff : MonoBehaviour
             case EffectType.Heal:
                 owner.HealHp(totalValue);
                 break;
-                // ÆäËûĞ§¹ûÔÚÕâÀïÀ©Õ¹
+                // å…¶ä»–æ•ˆæœåœ¨è¿™é‡Œæ‰©å±•
         }
     }
 

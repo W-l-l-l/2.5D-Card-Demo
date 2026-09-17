@@ -2,12 +2,15 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class CardItem : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,IPointerDownHandler
+public class CardItem : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,IPointerDownHandler,IPointerUpHandler
 {
     private RectTransform rect;
 
     private HandCardItemContainer handContainer;
     private TooltipCanvas tooltipCanvas;
+
+    private CharacterContainer playerCharacter;
+    private CharacterContainer enemyCharacter;
 
     public CardItem_Tween tween;
     public CardItem_View view;
@@ -18,9 +21,11 @@ public class CardItem : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
 
     public Vector2 originalPos;
 
-    [SerializeField] private List<StatusRuntime> effects;
+    public CardRuntime cardRuntime;
+    public CardItemSO cardItemSO;
 
     private bool isDragging;
+    public bool isExiting;
 
     [Header("跟随时动画")]
     [Range(0.1f,1f)]
@@ -50,6 +55,12 @@ public class CardItem : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
             FollowMouse();
         }
     }
+    public void ExitHand()
+    {
+        //离场动画
+        isExiting = true;
+        Destroy(gameObject);
+    }
     private void FollowMouse()
     {
         Vector2 screenMouse = GameInputManager.Instance.MouseScreenPos;
@@ -62,7 +73,7 @@ public class CardItem : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
             handContainer.canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : handContainer.canvas.worldCamera,
             out Vector2 localMousePos
         );
-        tween.SetTargetPosition(localMousePos);
+        tween.SetTargetPosition(localMousePos,tween.dragging_MoveSpeed);
 
         if(localMousePos.y < dividerY)
             tween.SetTargetScale(bigScale);
@@ -71,19 +82,25 @@ public class CardItem : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
 
     }
 
-    public void Init(Vector2 Pos,int index)
+    public void Init(CardRuntime cardRuntime, int index = 0)
     {
-        //this.index = index;
-        //originalPos = Pos;
+        this.index = index;
 
-        //effects = view.cardData.effects;
-        //for (int i = 0; i < effects.Count; i++)
-        //{
-        //    effects[i].ChangeApplier(handContainer.character);
-        //}
+        this.cardRuntime = cardRuntime;
+        cardItemSO = cardRuntime.cardItemSO;
+        view.BindCard(cardRuntime);
+
+        playerCharacter = handContainer.playerCharacter;
+        enemyCharacter = handContainer.enemyCharacter;
+    }
+    public void Refresh(Vector2 Pos, int index)
+    {
+        originalPos = Pos;
+        this.index = index;
     }
     public void OnPointerEnter(PointerEventData eventData)
     {
+        if(isExiting) return;
         if (handContainer.isDragging == false)
         {
             if (handContainer != null) handContainer.SomeItemBeChoosen(index);
@@ -94,6 +111,7 @@ public class CardItem : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
 
     public void OnPointerExit(PointerEventData eventData)
     {
+        if(isExiting) return;
         if (handContainer.isDragging == false)
         {
             if (handContainer != null) handContainer.ResetAllCard();
@@ -108,12 +126,12 @@ public class CardItem : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
 
         if (tooltipCanvas == null) return;
 
-        if (view == null || view.cardData == null)
+        if (view == null || view.cardItemSO == null)
         {
             tooltipCanvas.Clear();
             return;
         }
-        tooltipCanvas.Refresh_Card(view.cardData);
+        tooltipCanvas.Refresh_Card(view.cardItemSO);
     }
     public void UnshowTooltip()
     {
@@ -123,6 +141,7 @@ public class CardItem : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
 
     public void OnPointerDown(PointerEventData eventData)
     {
+        if (isExiting) return;
         if(eventData.button == PointerEventData.InputButton.Left)
         {
             if (handContainer.isDragging == false)
@@ -137,12 +156,81 @@ public class CardItem : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
         {
             if(handContainer.isDragging == true)
             {
-                isDragging = false;
-                handContainer.isDragging = false;
-                tween.SetTargetScale(1f);
-                tween.SetTargetPosition(originalPos);
+                BackToHand();
             }
         }
 
+    }
+    private void BackToHand()
+    {
+        isDragging = false;
+        handContainer.isDragging = false;
+        tween.SetTargetScale(1f);
+        tween.SetTargetPosition(originalPos);
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        if (isExiting) return;
+
+        TargetType targetType = cardItemSO.cardTarget;
+
+        switch (targetType)
+        {
+            case TargetType.SingleAlly:
+                {
+                    for (int i = 0; i < playerCharacter.rectTransform.Count; i++)
+                    {
+                        if(UIRectHelper.IsRectOverlap(rect, playerCharacter.rectTransform[i]) == true)
+                        {
+                            handContainer.RemoveCard(this);
+                            if (handContainer != null) handContainer.ResetAllCard();
+                            isDragging = false;
+                            handContainer.isDragging = false;
+
+                        }
+                    }
+                    break;
+                }
+            case TargetType.AllAllies:
+                {
+                    if(UIRectHelper.IsRectOverlap(rect,playerCharacter.rect)== true)
+                    {
+                        handContainer.RemoveCard(this);
+                        if (handContainer != null) handContainer.ResetAllCard();
+                        isDragging = false;
+                        handContainer.isDragging = false;
+
+                    }
+                    break;
+                }
+            case TargetType.SingleEnemy:
+                {
+                    for (int i = 0; i < enemyCharacter.rectTransform.Count; i++)
+                    {
+                        if (UIRectHelper.IsRectOverlap(rect, enemyCharacter.rectTransform[i]) == true)
+                        {
+                            handContainer.RemoveCard(this);
+                            if (handContainer != null) handContainer.ResetAllCard();
+                            isDragging = false;
+                            handContainer.isDragging = false;
+
+                        }
+                    }
+                    break;
+                }
+            case TargetType.AllEnemies:
+                {
+                    if(UIRectHelper.ReferenceEquals(rect,enemyCharacter.rect) == true)
+                    {
+                        handContainer.RemoveCard(this);
+                        if (handContainer != null) handContainer.ResetAllCard();
+                        isDragging = false;
+                        handContainer.isDragging = false;
+
+                    }
+                    break;
+                }
+        }
     }
 }

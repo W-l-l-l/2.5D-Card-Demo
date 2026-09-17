@@ -3,10 +3,13 @@ using UnityEngine;
 
 public class CardItem_Tween : RectTweenBase
 {
-    [SerializeField] private CardItem cardItem;    
+    [SerializeField] private CardItem cardItem;
 
     [Header("鼠标进入时动画")]
     [SerializeField] private float offset_Y;
+
+    [Header("拖拽时动画")]
+    public float dragging_MoveSpeed;
 
     public void Card_BeChoosen_Tween()
     {

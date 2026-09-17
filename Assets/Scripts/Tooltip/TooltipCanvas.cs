@@ -29,22 +29,23 @@ public class TooltipCanvas : MonoBehaviour
             tooltips[i].SetVisible(true);
         }
     }
-    public void Refresh_Card(CardItemSO card)
+    public void Refresh_Card(CardItemSO cardItemSO)
     {
-        //hadBuffIndex = 0;
-        //CardItemSO cardData = cardItem.view.cardData;
+        hadBuffIndex = 0;
+        CardItemSO cardData = cardItem.cardItemSO;
+        List<CardEffectData> cardEffectData = cardItemSO.effectDatas;
 
-        //int effectCount = cardData.effects.Count;
-        //for (int i=0;i<effectCount; i++)
-        //{
-        //    if (cardData.effects[i].buffSO == null)
-        //        continue;
+        int effectCount = cardEffectData.Count;
+        for (int i = 0; i < effectCount; i++)
+        {
+            if (cardEffectData[i].effectType != EffectType.ApplyStatus)
+                continue;
 
-        //    BuffSO buff = cardData.effects[i].buffSO;
-        //    tooltips[hadBuffIndex].UpdateTooltip(buff);
-        //    tooltips[hadBuffIndex].gameObject.SetActive(true);
-        //    hadBuffIndex++;
-        //}
+            BuffSO buff = cardEffectData[i].giveBuff;
+            tooltips[hadBuffIndex].UpdateTooltip(buff);
+            tooltips[hadBuffIndex].gameObject.SetActive(true);
+            hadBuffIndex++;
+        }
     }
 
     public void Clear()

@@ -13,6 +13,16 @@ MonoBehaviour:
   m_Name: Buff_ArmorBreak
   m_EditorClassIdentifier: 
   statusId: 4
-  buffName: 破防
-  description: 防御力 -25%，持续 2 次行动，最多 2 层，后续攻击伤害提升。
+  statusName: "\u7834\u9632"
+  description: "\u9632\u5FA1\u529B -25%\uFF0C\u6301\u7EED 2 \u6B21\u884C\u52A8\uFF0C\u6700\u591A
+    2 \u5C42\uFF0C\u540E\u7EED\u653B\u51FB\u4F24\u5BB3\u63D0\u5347\u3002"
   icon: {fileID: -1111427956, guid: be55291aae08d434db3da3b59db3ab4a, type: 3}
+  isPermanent: 0
+  defaultStackDecay: 1
+  maxStack: 2
+  tickOnTurnStart: 0
+  tickOnTurnEnd: 1
+  tickOnBeAttack: 0
+  reduceStackAfterTick: 1
+  baseEffectMultiplier: 0.25
+  effectType: 14

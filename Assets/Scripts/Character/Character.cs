@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class Character : MonoBehaviour
 {
@@ -6,16 +6,28 @@ public class Character : MonoBehaviour
 
     public Character_Tween tween;
     public Character_Buff buff;
+    public Character_CardBag cardBag;
+    public Character_Stats stats;
+    public Character_Health health;
 
     private Animator anim;
+    public RectTransform rect {  get; private set; }
 
     public string CharacterName;
     public Sprite Avatar;
 
+    public CardDeckSO cardDeckSO;
+    public Stat_SetupSO statSetupSO;
+
     private void Awake()
     {
+        rect = GetComponent<RectTransform>();
         container = GetComponentInParent<CharacterContainer>();
         anim = GetComponentInChildren<Animator>();
+    }
+    private void Start()
+    {
+        stats.Setup_Stats(statSetupSO);
     }
     public void AddBuff(Character applier, BuffSO buffSO, int stackCount)
     {

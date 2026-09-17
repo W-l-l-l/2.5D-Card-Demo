@@ -5,47 +5,53 @@ using TMPro;
 public class CardItem_View : MonoBehaviour
 {
     [SerializeField] private CardItem cardItem;
-
-    public CardItemSO cardData;
+    // 持有卡牌运行时实例
+    private CardRuntime cardRuntime;
+    public CardItemSO cardItemSO;
 
     [Header("UI节点引用，和Hierarchy一一对应")]
     public Image CardBackground;
     public GameObject CardHighlight;
     public GameObject CardDisabledMask;
-
     public Image CardArtImage;
     public Image ElementIconImage;
-
     public Image CardFrame;
-
     public TextMeshProUGUI CardNameText;
     public TextMeshProUGUI CardDescText;
     public TextMeshProUGUI CardCostText;
     public TextMeshProUGUI CardIndexText;
-
     public Transform CardVfxRoot;
 
-    public void BindCard(CardItemSO cardSo)
+    /// <summary>
+    /// 绑定卡牌运行时实例
+    /// </summary>
+    public void BindCard(CardRuntime runtime)
     {
-        cardData = cardSo;
+        this.cardRuntime = runtime;
+        cardItemSO = cardRuntime.cardItemSO;
         RefreshAllView();
     }
+
     public void RefreshAllView()
     {
-        if (cardData == null) return;
+        if (cardRuntime == null) return;
+        CardItemSO so = cardRuntime.cardItemSO;
+        if (so == null) return;
 
-        CardArtImage.sprite = cardData.cardArt;
-        CardFrame.sprite = cardData.frameSprite;
-        CardNameText.text = cardData.cardName;
-        CardDescText.text = cardData.description;
-        CardCostText.text = cardData.baseMultiplier.ToString("F1");
+        // 静态美术/文本，从SO读取
+        CardArtImage.sprite = so.cardArt;
+        CardFrame.sprite = so.frameSprite;
+        CardNameText.text = so.cardName;
+        CardDescText.text = so.description;
+        CardCostText.text = so.baseMultiplier.ToString("F1");
         CardIndexText.text = (cardItem.index + 1).ToString();
 
         //元素图标加载逻辑在这里
-        //ElementIconImage.sprite = GetElementSprite(CardData.elementType);
+        //ElementIconImage.sprite = GetElementSprite(so.elementType);
 
         SetHighlight(false);
-        SetDisable(false);
+        // 根据Runtime动态状态，设置禁用遮罩
+        SetDisable(!cardRuntime.IsPlayable);
     }
 
     public void SetHighlight(bool isHighlight)
@@ -60,10 +66,6 @@ public class CardItem_View : MonoBehaviour
 
     public void UnBind()
     {
-        cardData = null;
-    }
-    public CardItemSO getCardItemSO()
-    {
-        return cardData; 
+        cardRuntime = null;
     }
 }
