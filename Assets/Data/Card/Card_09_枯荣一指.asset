@@ -23,18 +23,18 @@ MonoBehaviour:
   baseCost: 2
   baseMultiplier: 1.8
   hitCount: 1
-  exitTag: 3
+  cardExitTag: 3
   cardTarget: 2
   effectDatas:
   - effectType: 0
     value: 0
-    giveBuff: {fileID: 0}
+    buffSO: {fileID: 0}
     AddBuffStackCount: 0
     removeStatusId: 0
     removeBuffStackCount: 0
   - effectType: 1
     value: 0.05
-    giveBuff: {fileID: 0}
+    buffSO: {fileID: 0}
     AddBuffStackCount: 0
     removeStatusId: 0
     removeBuffStackCount: 0

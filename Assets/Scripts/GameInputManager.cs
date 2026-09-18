@@ -2,7 +2,7 @@
 
 public class GameInputManager : MonoBehaviour
 {
-    public static GameInputManager Instance;
+    public static GameInputManager instance;
 
     private InputAction_System input;
 
@@ -10,12 +10,12 @@ public class GameInputManager : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
+        if (instance != null && instance != this)
         {
             Destroy(gameObject);
             return;
         }
-        Instance = this;
+        instance = this;
 
         input = new InputAction_System();
     }

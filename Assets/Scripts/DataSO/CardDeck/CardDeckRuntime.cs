@@ -78,6 +78,16 @@ public class CardDeckRuntime
         TriggerCardExit(card);
     }
 
+    public void HandToDiscard()
+    {
+        // 先拷贝手牌快照，再循环弃牌，避免边遍历边删除导致索引错乱
+        List<CardRuntime> tempHand = new List<CardRuntime>(handPile);
+        foreach (var card in tempHand)
+        {
+            DiscardCard(card);
+        }
+    }
+
     /// <summary>
     /// 放逐卡牌（手牌→放逐堆）
     /// </summary>

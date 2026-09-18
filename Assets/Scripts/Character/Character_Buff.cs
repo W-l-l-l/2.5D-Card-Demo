@@ -9,16 +9,13 @@ public class Character_Buff : MonoBehaviour
 
     public void AddStatus(BuffSO buffSO, Character applier, int stackCount)
     {
-        // 查找是否已经存在同类型状态
         int index = effects.FindIndex(s => s.buffSO.statusId == buffSO.statusId);
         if (index >= 0)
         {
-            //找到了
             effects[index].AddStack(stackCount);
         }
         else
         {
-            // receiver固定是owner，不需要外部传入
             StatusRuntime newStatus = new StatusRuntime(buffSO, applier, owner, stackCount);
             effects.Add(newStatus);
         }

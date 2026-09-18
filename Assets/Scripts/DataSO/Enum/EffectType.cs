@@ -1,13 +1,19 @@
 ﻿public enum EffectType
 {
     // ===== 数值类效果 =====
-    Damage,             // 造成伤害
-    Heal,               // 治疗（恢复生命）
-    ShieldAdd,          // 添加护盾
-    ShieldRemove,       // 移除护盾
+    DamageToTarget,             // 造成伤害
+    DamageToSelf,
+    HealToTarget,               // 治疗（恢复生命）
+    HealToSelf,
+    ShieldAddToTarget,          // 添加护盾
+    ShieldAddToSelf,
+    ShieldRemoveToTarget,       // 移除护盾
+    ShieldRemoveToSelf,
+
 
     // ===== 角色状态(Buff/Debuff) 相关 =====
-    ApplyStatus,        // 施加状态（挂Buff/Debuff到角色身上，StatusRuntime）
+    ApplyStatusToTarget,        // 施加状态（挂Buff/Debuff到角色身上，StatusRuntime）
+    ApplyStatusToSelf,
     RemoveStatus,       // 移除指定状态
     ClearAllStatus,     // 清除全部状态
 

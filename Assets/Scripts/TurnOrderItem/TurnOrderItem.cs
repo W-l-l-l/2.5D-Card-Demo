@@ -8,11 +8,11 @@ public class TurnOrderItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
     [SerializeField] private BuffInatanceContainer buffInatanceContainer;
 
-    private TurnOrderItemContainer container;
+    public TurnOrderItemContainer container;
 
     [SerializeField] private TooltipCanvas tooltipCanvas;
 
-    public Character character;
+    public Character owner;
 
     public int index = 1;
     public int Index
@@ -36,20 +36,25 @@ public class TurnOrderItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     }
     public void Init(Character character)
     {
-        this.character = character;
+        this.owner = character;
         buffInatanceContainer.Init(character);
         view.Init(character);
     }
+    public void Refresh()
+    {
+        view.Refresh();
+        buffInatanceContainer.Refresh();
+    }
     public void OnPointerEnter(PointerEventData eventData)
     {
-        container.SomeItemBeChoosen(index);
-        character.BeChoosen();
+        container.SomeItemBeChoosen(owner);
+        owner.BeChoosen();
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        container.ResetAllCard();
-        character.UnBeChoosen();
+        container.ResetAllTurnOrderItem();
+        owner.UnBeChoosen();
     }
     public void ApplyScaleByIndex()
     {
@@ -57,7 +62,7 @@ public class TurnOrderItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     }
     public void ShowTooltip()
     {
-        tooltipCanvas.Refresh_TurnOrder(character);
+        tooltipCanvas.Refresh_TurnOrder(owner);
     }
     public void UnShowTooltip()
     {

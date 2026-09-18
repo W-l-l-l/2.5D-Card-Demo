@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public class TurnOrderItem_View : MonoBehaviour
 {
     [SerializeField] private TurnOrderItem item;
-    private Character character;
+    private Character owner;
 
     [SerializeField] private Image frameImage;
     [SerializeField] private Image avatarImage;
@@ -18,12 +18,13 @@ public class TurnOrderItem_View : MonoBehaviour
     }
     public void Init(Character character)
     {
-        this.character = character;
+        this.owner = character;
         Refresh();
     }
-    private void Refresh()
+    public void Refresh()
     {
-        avatarImage.sprite = character.Avatar;
-        nameText.text = character.CharacterName;
+        avatarImage.sprite = owner.Avatar;
+        nameText.text = owner.CharacterName;
+        initiativeNumText.text = item.container.characterOrderDic[owner].ToString();
     }
 }

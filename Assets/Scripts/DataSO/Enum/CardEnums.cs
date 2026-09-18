@@ -29,10 +29,10 @@ public enum CardQuality
 
 public enum CardExitTag
 {
-    None,        //无词条：打出进弃牌；不打出留在手牌
+    None,        //无词条：打出进弃牌
     Consume,     //消耗：打出本局永久移除
     Void,        //虚无：行动结束未打出，自动消耗离场（负面牌禁用）
-    Flow         //流动：行动结束未打出，进入弃牌区循环
+    Stay         //保留
 }
 
 [System.Serializable]
@@ -44,7 +44,7 @@ public class CardEffectData
     public float value;
 
     [Tooltip("【仅 ApplyStatus】要施加的状态配置")]
-    public BuffSO giveBuff;
+    public BuffSO buffSO;
     public int AddBuffStackCount;
 
     [Space]

@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32c5734c92f71d7449f0dd51d2f43d71, type: 3}
+  m_Name: "Card_14_\u955C\u82B1\u6C34\u6708"
+  m_EditorClassIdentifier: 
+  id: 14
+  cardName: "\u955C\u82B1\u6C34\u6708"
+  description: "\u6C34\u7CFB\u7CBE\u826F\u653B\u51FB\u724C\uFF0C\u5355\u6BB5\u4F24\u5BB3\uFF0C\u7ED3\u7B97\u540E\u81EA\u8EAB\u83B7\u5F97\u672C\u6B21\u5B9E\u9645\u9020\u6210\u4F24\u5BB3 30% \u7684\u62A4\u76FE\u3002"
+  cardArt: {fileID: 1815423734, guid: a9ca9a41598dd2e44b125928045c518f, type: 3}
+  frameSprite: {fileID: -2005423916, guid: 0e76710c5bf12bc4889fc4a5551002d4, type: 3}
+  cardMainType: 0
+  elementType: 3
+  cardQuality: 1
+  baseCost: 2
+  baseMultiplier: 1.9
+  hitCount: 1
+  cardExitTag: 3
+  cardTarget: 2
+  effectDatas:
+  - effectType: 0
+    value: 0
+    buffSO: {fileID: 0}
+    AddBuffStackCount: 0
+    removeStatusId: 0
+    removeBuffStackCount: 0
+  - effectType: 2
+    value: 0.3
+    buffSO: {fileID: 0}
+    AddBuffStackCount: 0
+    removeStatusId: 0
+    removeBuffStackCount: 0

@@ -19,6 +19,8 @@ public class Character : MonoBehaviour
     public CardDeckSO cardDeckSO;
     public Stat_SetupSO statSetupSO;
 
+    public bool isDeaded => health != null && health.isDeaded;
+
     private void Awake()
     {
         rect = GetComponent<RectTransform>();
@@ -27,11 +29,15 @@ public class Character : MonoBehaviour
     }
     private void Start()
     {
+    }
+    public void Init()
+    {
         stats.Setup_Stats(statSetupSO);
     }
     public void AddBuff(Character applier, BuffSO buffSO, int stackCount)
     {
-        buff.AddStatus( buffSO, applier, stackCount);
+        buff.AddStatus(buffSO, applier, stackCount);
+        container.turnOrderItemContainer.Refresh_view();
     }
     public void BeChoosen()
     {
@@ -43,10 +49,14 @@ public class Character : MonoBehaviour
     }
     public void TakeDamage(float damage)
     {
-
+        health.TakeDamage(damage);
+    }
+    public void TakeDamageByCard(Character applier, CardRuntime cardRuntime)
+    {
+        health.TakeDamageByCard(applier, cardRuntime);
     }
     public void HealHp(float heal)
     {
-
+        health.Heal(heal);
     }
 }

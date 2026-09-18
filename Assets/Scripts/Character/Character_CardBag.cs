@@ -23,4 +23,8 @@ public class Character_CardBag : MonoBehaviour
     {
         cardDeck.DiscardCard(card);
     }
+    public void HandToDiscard()
+    {
+        cardDeck.HandToDiscard();
+    }
 }

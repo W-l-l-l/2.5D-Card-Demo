@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 7
   cardName: "\u9752\u85E4\u523A"
-  description: "\u6728\u7CFB\u7CBE\u826F\u653B\u51FB\u724C\uFF0C\u5355\u6BB5\u4F24\u5BB3\uFF0C\u547D\u4E2D\u540E\u53E0 1 \u5C42\u4E2D\u6BD2\uFF0C\u5E76\u5411\u5BF9\u65B9\u724C\u5E93\u653E\u5165 1 \u5F20\u52AB\u6C14\u8680\u8EAB\u3002"
+  description: "\u6728\u7CFB\u7CBE\u826F\u653B\u51FB\u724C\uFF0C\u5355\u6BB5\u4F24\u5BB3\uFF0C\u547D\u4E2D\u540E\u53E0
+    1 \u5C42\u4E2D\u6BD2\uFF0C\u5E76\u5411\u5BF9\u65B9\u724C\u5E93\u653E\u5165 1
+    \u5F20\u52AB\u6C14\u8680\u8EAB\u3002"
   cardArt: {fileID: 1815423734, guid: a9ca9a41598dd2e44b125928045c518f, type: 3}
   frameSprite: {fileID: -2005423916, guid: 0e76710c5bf12bc4889fc4a5551002d4, type: 3}
   cardMainType: 0
@@ -23,18 +25,18 @@ MonoBehaviour:
   baseCost: 2
   baseMultiplier: 1.8
   hitCount: 1
-  exitTag: 2
+  cardExitTag: 2
   cardTarget: 2
   effectDatas:
   - effectType: 0
     value: 0
-    giveBuff: {fileID: 0}
+    buffSO: {fileID: 0}
     AddBuffStackCount: 0
     removeStatusId: 0
     removeBuffStackCount: 0
   - effectType: 4
     value: 0
-    giveBuff: {fileID: 11400000, guid: 9e0c6d4866dc4a1b87cdf0375e3e7b5c, type: 2}
+    buffSO: {fileID: 11400000, guid: 9e0c6d4866dc4a1b87cdf0375e3e7b5c, type: 2}
     AddBuffStackCount: 1
     removeStatusId: 0
     removeBuffStackCount: 0

@@ -63,7 +63,7 @@ public class CardItem : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
     }
     private void FollowMouse()
     {
-        Vector2 screenMouse = GameInputManager.Instance.MouseScreenPos;
+        Vector2 screenMouse = GameInputManager.instance.MouseScreenPos;
         RectTransform cardRect = GetComponent<RectTransform>();
         Rect parentRect = handContainer.GetComponent<RectTransform>().rect;
 
@@ -168,7 +168,27 @@ public class CardItem : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
         tween.SetTargetScale(1f);
         tween.SetTargetPosition(originalPos);
     }
+    public void CardEffected(Character receiver)
+    {
+        handContainer.RemoveCard(this);
+        if (handContainer != null) handContainer.ResetAllCard();
+        isDragging = false;
+        handContainer.isDragging = false;
 
+        List<CardEffectData> effectDatas = cardItemSO.effectDatas;
+        for (int i = 0; i < effectDatas.Count; i++) 
+        {
+            if(effectDatas[i].effectType == EffectType.Damage)
+            {
+                receiver.TakeDamageByCard(handContainer.owner, cardRuntime);
+            }
+            if (effectDatas[i].effectType == EffectType.ApplyStatus)
+            {
+                receiver.AddBuff(handContainer.owner, effectDatas[i].buffSO, effectDatas[i].AddBuffStackCount);
+            }
+        }
+
+    }
     public void OnPointerUp(PointerEventData eventData)
     {
         if (isExiting) return;
@@ -179,14 +199,11 @@ public class CardItem : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
         {
             case TargetType.SingleAlly:
                 {
-                    for (int i = 0; i < playerCharacter.rectTransform.Count; i++)
+                    for (int i = 0; i < playerCharacter.rectTransforms.Count; i++)
                     {
-                        if(UIRectHelper.IsRectOverlap(rect, playerCharacter.rectTransform[i]) == true)
+                        if(UIRectHelper.IsRectOverlap(rect, playerCharacter.rectTransforms[i]) == true && playerCharacter.characters[i].health.isDeaded == false)
                         {
-                            handContainer.RemoveCard(this);
-                            if (handContainer != null) handContainer.ResetAllCard();
-                            isDragging = false;
-                            handContainer.isDragging = false;
+                            CardEffected(playerCharacter.characters[i]);
 
                         }
                     }
@@ -194,26 +211,22 @@ public class CardItem : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
                 }
             case TargetType.AllAllies:
                 {
-                    if(UIRectHelper.IsRectOverlap(rect,playerCharacter.rect)== true)
+                    if(UIRectHelper.IsRectOverlap(rect,playerCharacter.rect)== true )
                     {
-                        handContainer.RemoveCard(this);
-                        if (handContainer != null) handContainer.ResetAllCard();
-                        isDragging = false;
-                        handContainer.isDragging = false;
-
+                        for (int i = 0; i < playerCharacter.rectTransforms.Count && playerCharacter.characters[i].health.isDeaded == false; i++)
+                        {
+                            CardEffected(playerCharacter.characters[i]);
+                        }
                     }
                     break;
                 }
             case TargetType.SingleEnemy:
                 {
-                    for (int i = 0; i < enemyCharacter.rectTransform.Count; i++)
+                    for (int i = 0; i < enemyCharacter.rectTransforms.Count; i++)
                     {
-                        if (UIRectHelper.IsRectOverlap(rect, enemyCharacter.rectTransform[i]) == true)
+                        if (UIRectHelper.IsRectOverlap(rect, enemyCharacter.rectTransforms[i]) == true && enemyCharacter.characters[i].health.isDeaded == false)
                         {
-                            handContainer.RemoveCard(this);
-                            if (handContainer != null) handContainer.ResetAllCard();
-                            isDragging = false;
-                            handContainer.isDragging = false;
+                            CardEffected(enemyCharacter.characters[i]);
 
                         }
                     }
@@ -223,11 +236,10 @@ public class CardItem : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
                 {
                     if(UIRectHelper.ReferenceEquals(rect,enemyCharacter.rect) == true)
                     {
-                        handContainer.RemoveCard(this);
-                        if (handContainer != null) handContainer.ResetAllCard();
-                        isDragging = false;
-                        handContainer.isDragging = false;
-
+                        for (int i = 0; i < enemyCharacter.rectTransforms.Count && enemyCharacter.characters[i].health.isDeaded == false; i++)
+                        {
+                            CardEffected(enemyCharacter.characters[i]);
+                        }
                     }
                     break;
                 }

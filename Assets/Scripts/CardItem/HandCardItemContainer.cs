@@ -37,13 +37,18 @@ public class HandCardItemContainer : MonoBehaviour
 
         ApplyCardPositions();
 
-        GetCharacter();
-        owner.cardBag.DrawCards(5);
-        ShowHandCards(owner.cardBag.GetHandCard());
+
     }
     private void Update()
     {
 
+    }
+    public void DrawCards(int count)
+    {
+        GetCharacter();
+        owner.cardBag.HandToDiscard();
+        owner.cardBag.DrawCards(5);
+        ShowHandCards(owner.cardBag.GetHandCard());
     }
     public void GetCharacter()
     {
@@ -52,7 +57,7 @@ public class HandCardItemContainer : MonoBehaviour
     }
     public void GetCharacter(TurnOrderItem turnOrderItem)
     {
-        owner = turnOrderItem.character;
+        owner = turnOrderItem.owner;
     }
     public void ShowHandCards(List<CardRuntime> handPile)
     {
@@ -122,7 +127,7 @@ public class HandCardItemContainer : MonoBehaviour
     }
     public void ApplyCardPositions()
     {
-        GetAllChildren();
+        //GetAllChildren();
 
         Vector2[] targetPositions = CalculateAllCardPositions();
 
@@ -155,8 +160,11 @@ public class HandCardItemContainer : MonoBehaviour
     }
     public void AddCard(CardRuntime cardRuntime)
     {
-        CardItem cardItem = Instantiate(cardItemPrefab, Vector2.zero, Quaternion.identity, transform).GetComponent<CardItem>();
+        CardItem cardItem = Instantiate(cardItemPrefab, transform).GetComponent<CardItem>();
         cardItem.Init(cardRuntime);
+
+        cards.Add(cardItem);
+
         ApplyCardPositions();
     }
     public void RemoveCard(CardItem card)
@@ -183,7 +191,7 @@ public class HandCardItemContainer : MonoBehaviour
             cards.RemoveAt(i);
             Destroy(card.gameObject);
         }
-        cards.Clear();
+        //cards.Clear();
         ApplyCardPositions();
     }
 

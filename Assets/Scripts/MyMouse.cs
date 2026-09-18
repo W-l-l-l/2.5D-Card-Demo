@@ -19,7 +19,7 @@ public class MyMouse : MonoBehaviour
     }
     private void Update()
     {
-        if (GameInputManager.Instance == null)
+        if (GameInputManager.instance == null)
         {
             Debug.LogError("GameInputManager.Instance 为空！请确认场景挂载GameInputManager", this);
             return;
@@ -35,7 +35,7 @@ public class MyMouse : MonoBehaviour
             return;
         }
 
-        Vector2 screenPos = GameInputManager.Instance.MouseScreenPos;
+        Vector2 screenPos = GameInputManager.instance.MouseScreenPos;
 
         RectTransformUtility.ScreenPointToLocalPointInRectangle(
             rect,

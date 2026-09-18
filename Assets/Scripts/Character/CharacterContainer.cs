@@ -8,9 +8,9 @@ public class CharacterContainer : MonoBehaviour
     [SerializeField] private float radius;
 
     public List<Character> characters = new List<Character>();
-    public List<RectTransform> rectTransform = new List<RectTransform>();
+    public List<RectTransform> rectTransforms = new List<RectTransform>();
 
-    [SerializeField] private TurnOrderItemContainer turnOrderItemContainer;
+    public TurnOrderItemContainer turnOrderItemContainer;
 
     [SerializeField] private GameObject characterPrefab;
 
@@ -20,14 +20,36 @@ public class CharacterContainer : MonoBehaviour
     }
     private void Start()
     {
-        AddCharacter();
+    }
+    public void Init(List<GameObject> characterGroup)
+    {
+        for (int i = transform.childCount - 1; i >= 0; i--)
+        {
+            Destroy(transform.GetChild(i).gameObject);
+        }
+        characters.Clear();
+        rectTransforms.Clear();
+
+        for (int i = 0; i < characterGroup.Count; i++)
+        {
+            AddCharacter(characterGroup[i]);
+        }
     }
     public void AddCharacter()
     {
-        GameObject newCharacter = Instantiate(characterPrefab, transform.position, Quaternion.identity, transform);
+        AddCharacter(characterPrefab);
+    }
+    public void AddCharacter(GameObject _character) 
+    {
+        GameObject newCharacter = Instantiate(_character, transform.position, Quaternion.identity, transform);
         Character character = newCharacter.GetComponent<Character>();
-        turnOrderItemContainer?.AddTurnOrderItem(character);
-
+        character.Init();
+        ApplyItemPosition();
+    }
+    public void RemoveCharacter(Character targetChar)
+    {
+        if (targetChar == null) return;
+        Destroy(targetChar.gameObject);
         ApplyItemPosition();
     }
     public void ApplyItemPosition()
@@ -47,10 +69,12 @@ public class CharacterContainer : MonoBehaviour
     private void GetAllChildren()
     {
         characters.Clear();
+        rectTransforms.Clear();
+
         for (int i = 0; i < transform.childCount; i++)
         {
             Character character = transform.GetChild(i).GetComponent<Character>();
-            rectTransform.Add(character.rect);
+            rectTransforms.Add(character.rect);
             characters.Add(character);
         }
     }

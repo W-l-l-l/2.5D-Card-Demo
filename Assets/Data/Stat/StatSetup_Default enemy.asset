@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c63eaa581fbd49e4f9fe1e69bd3827bd, type: 3}
-  m_Name: StatSetup_Default
+  m_Name: StatSetup_Default enemy
   m_EditorClassIdentifier: Assembly-CSharp::Stat_SetupSO
   maxHp: 100
-  attack: 100
-  defense: 100
-  speed: 100
+  attack: 10
+  defense: 10
+  speed: 120
   critChance: 5
   critDamage: 110
   maxMana: 100

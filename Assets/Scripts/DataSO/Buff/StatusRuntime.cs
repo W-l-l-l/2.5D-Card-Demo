@@ -1,17 +1,16 @@
 ﻿using System;
-using UnityEngine;
 
 [Serializable]
-public struct StatusRuntime
+public class StatusRuntime
 {
     // 静态配置引用（只读，不要修改SO）
-    public BuffSO buffSO { get; }
+    public BuffSO buffSO;
 
     // 角色引用
-    public Character Applier { get; }     //施加者
-    public Character Receiver { get; }    //被施加目标
+    public Character Applier;       //施加者
+    public Character Receiver;      //被施加目标
 
-    public int Stacks { get; private set; } //当前层数
+    public int Stacks;              //当前层数
 
     public StatusRuntime(BuffSO buffDef, Character applier, Character receiver, int startStack)
     {

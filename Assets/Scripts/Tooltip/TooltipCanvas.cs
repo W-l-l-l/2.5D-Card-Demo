@@ -41,7 +41,7 @@ public class TooltipCanvas : MonoBehaviour
             if (cardEffectData[i].effectType != EffectType.ApplyStatus)
                 continue;
 
-            BuffSO buff = cardEffectData[i].giveBuff;
+            BuffSO buff = cardEffectData[i].buffSO;
             tooltips[hadBuffIndex].UpdateTooltip(buff);
             tooltips[hadBuffIndex].gameObject.SetActive(true);
             hadBuffIndex++;

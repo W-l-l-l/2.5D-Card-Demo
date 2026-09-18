@@ -18,7 +18,6 @@ public class Stat
             finalValue = GetFinalValue();
             needToCalculate = false;
         }
-
         return finalValue;
     }
     public void AddModifier(float value, string source)
