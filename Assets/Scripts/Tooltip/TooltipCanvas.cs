@@ -16,8 +16,8 @@ public class TooltipCanvas : MonoBehaviour
     {
         Clear();
         //tooltips[0].gameObject.SetActive(true);
-        tooltips[1].UpdateTooltip(buffSO.statusName, buffSO.description, buffSO.icon);
-        tooltips[1].gameObject.SetActive(true);
+        tooltips[0].UpdateTooltip(buffSO.statusName, buffSO.description, buffSO.icon);
+        tooltips[0].gameObject.SetActive(true);
     }
     public void Refresh_TurnOrder(Character character)
     {
@@ -38,7 +38,7 @@ public class TooltipCanvas : MonoBehaviour
         int effectCount = cardEffectData.Count;
         for (int i = 0; i < effectCount; i++)
         {
-            if (cardEffectData[i].effectType != EffectType.ApplyStatus)
+            if (cardEffectData[i].effectType != EffectType.ApplyStatusToTarget)
                 continue;
 
             BuffSO buff = cardEffectData[i].buffSO;

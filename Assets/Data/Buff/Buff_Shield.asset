@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   statusId: 11
   statusName: 护盾
-  description: 优先抵扣受到的伤害，持续 2 次自身行动或至被打破。
+  description: "\u4F18\u5148\u62B5\u6263\u53D7\u5230\u7684\u4F24\u5BB3\u3002"
   icon: {fileID: -1360319688, guid: be55291aae08d434db3da3b59db3ab4a, type: 3}
   isPermanent: 0
   defaultStackDecay: 1
-  maxStack: 2
+  maxStack: 999
   tickOnTurnStart: 0
-  tickOnTurnEnd: 0
+  tickOnTurnEnd: 1
   tickOnBeAttack: 1
   reduceStackAfterTick: 0
   baseEffectMultiplier: 1.2
-  effectType: 2
+  effectType: 5

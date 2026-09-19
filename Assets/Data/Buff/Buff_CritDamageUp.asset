@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   statusId: 21
   statusName: 暴伤增幅
-  description: 暴击伤害 +25%，持续 2 次自身行动。
+  description: "\u63D0\u9AD8\u66B4\u51FB\u4F24\u5BB3\u3002"
   icon: {fileID: 935114584, guid: be55291aae08d434db3da3b59db3ab4a, type: 3}
   isPermanent: 0
   defaultStackDecay: 1
-  maxStack: 2
+  maxStack: 999
   tickOnTurnStart: 0
-  tickOnTurnEnd: 0
+  tickOnTurnEnd: 1
   tickOnBeAttack: 0
   reduceStackAfterTick: 0
   baseEffectMultiplier: 0.25
-  effectType: 14
+  effectType: 19

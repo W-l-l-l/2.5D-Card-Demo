@@ -33,13 +33,13 @@ MonoBehaviour:
     AddBuffStackCount: 0
     removeStatusId: 0
     removeBuffStackCount: 0
-  - effectType: 4
+  - effectType: 8
     value: 0
     buffSO: {fileID: 11400000, guid: 9e0c6d4866dc4a1b87cdf0375e3e7b5c, type: 2}
     AddBuffStackCount: 2
     removeStatusId: 0
     removeBuffStackCount: 0
-  - effectType: 4
+  - effectType: 8
     value: 0
     buffSO: {fileID: 11400000, guid: 2eea05e423e24e5ca9d4bc2576760343, type: 2}
     AddBuffStackCount: 1

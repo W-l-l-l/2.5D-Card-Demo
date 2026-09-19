@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class TurnOrderItemContainer : MonoBehaviour
 {
+    public static TurnOrderItemContainer instance;
+
     [SerializeField] private int maxCount;
 
     [SerializeField] private float spacing_y;
@@ -24,6 +26,15 @@ public class TurnOrderItemContainer : MonoBehaviour
 
     private Character[] sortedCharacters;
 
+    private void Awake()
+    {
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        instance = this;
+    }
     private void Start()
     {
     }

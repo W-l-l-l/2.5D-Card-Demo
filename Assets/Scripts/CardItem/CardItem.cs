@@ -175,19 +175,7 @@ public class CardItem : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
         isDragging = false;
         handContainer.isDragging = false;
 
-        List<CardEffectData> effectDatas = cardItemSO.effectDatas;
-        for (int i = 0; i < effectDatas.Count; i++) 
-        {
-            if(effectDatas[i].effectType == EffectType.Damage)
-            {
-                receiver.TakeDamageByCard(handContainer.owner, cardRuntime);
-            }
-            if (effectDatas[i].effectType == EffectType.ApplyStatus)
-            {
-                receiver.AddBuff(handContainer.owner, effectDatas[i].buffSO, effectDatas[i].AddBuffStackCount);
-            }
-        }
-
+        BattleManager.instance.singleToSingle(handContainer.owner, receiver,cardRuntime);
     }
     public void OnPointerUp(PointerEventData eventData)
     {

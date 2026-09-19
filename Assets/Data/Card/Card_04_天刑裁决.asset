@@ -26,7 +26,7 @@ MonoBehaviour:
   cardExitTag: 1
   cardTarget: 2
   effectDatas:
-  - effectType: 3
+  - effectType: 6
     value: 0
     buffSO: {fileID: 0}
     AddBuffStackCount: 0
@@ -38,7 +38,7 @@ MonoBehaviour:
     AddBuffStackCount: 0
     removeStatusId: 0
     removeBuffStackCount: 0
-  - effectType: 4
+  - effectType: 8
     value: 0
     buffSO: {fileID: 11400000, guid: b8cb844b91d54afca3f291e6aeae6ed9, type: 2}
     AddBuffStackCount: 2

@@ -7,7 +7,7 @@ public class Character_Buff : MonoBehaviour
 
     public List<StatusRuntime> effects = new List<StatusRuntime>();
 
-    public void AddStatus(BuffSO buffSO, Character applier, int stackCount)
+    public void AddStatus(Character applier, BuffSO buffSO, int stackCount)
     {
         int index = effects.FindIndex(s => s.buffSO.statusId == buffSO.statusId);
         if (index >= 0)
@@ -49,25 +49,18 @@ public class Character_Buff : MonoBehaviour
             {
                 ExecuteStatusEffect(status);
 
-                // 结算后衰减层数
-                if (def.reduceStackAfterTick)
+                // 扣除持续回合，到期移除
+                bool isExpired = status.DecreaseStackByTurn();
+                if (isExpired)
                 {
-                    status.RemoveStack(1);
-                    if (status.Stacks <= 0)
-                    {
-                        effects.RemoveAt(i);
-                        continue;
-                    }
+                    effects.RemoveAt(i);
+                    continue;
                 }
             }
 
-            // 扣除持续回合，到期移除
-            bool isExpired = status.DecreaseTurn();
-            if (isExpired)
-            {
-                effects.RemoveAt(i);
-            }
+
         }
+        TurnOrderItemContainer.instance.Refresh_view();
     }
 
     /// <summary>
@@ -79,10 +72,11 @@ public class Character_Buff : MonoBehaviour
         float totalValue = def.baseEffectMultiplier * status.Stacks;
         switch (def.effectType)
         {
-            case EffectType.Damage:
+            case EffectType.DamageToSelf:
                 owner.TakeDamage(totalValue);
+                Debug.Log("BuffDamage"+totalValue);
                 break;
-            case EffectType.Heal:
+            case EffectType.HealToSelf:
                 owner.HealHp(totalValue);
                 break;
                 // 其他效果在这里扩展

@@ -6,7 +6,7 @@ public class TurnOrderItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     public TurnOrderItem_Tween tween;
     [SerializeField] private TurnOrderItem_View view;
 
-    [SerializeField] private BuffInatanceContainer buffInatanceContainer;
+    [SerializeField] private BuffInstanceContainer buffInatanceContainer;
 
     public TurnOrderItemContainer container;
 
@@ -32,7 +32,7 @@ public class TurnOrderItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         container = GetComponentInParent<TurnOrderItemContainer>();
 
         if (buffInatanceContainer == null)
-            buffInatanceContainer = GetComponentInChildren<BuffInatanceContainer>(true);
+            buffInatanceContainer = GetComponentInChildren<BuffInstanceContainer>(true);
     }
     public void Init(Character character)
     {

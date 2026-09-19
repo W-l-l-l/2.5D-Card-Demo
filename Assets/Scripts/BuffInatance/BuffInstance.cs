@@ -1,16 +1,16 @@
 ﻿using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class BuffInatance : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class BuffInstance : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
-    [SerializeField] private BuffInatance_Tween tween;
-    [SerializeField] private BuffInatance_View view;
+    [SerializeField] private BuffInstance_Tween tween;
+    [SerializeField] private BuffInstance_View view;
 
     [SerializeField] private TooltipCanvas tooltipCanvas;
 
     private Character character;
 
-    public BuffInatance_Tween Tween => tween;
+    public BuffInstance_Tween Tween => tween;
 
     public StatusRuntime effect;
 
@@ -33,6 +33,15 @@ public class BuffInatance : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     }
     public void Refresh(StatusRuntime effect)
     {
+        if (effect == null)
+            return;
+        this.effect = effect;
+        if(effect.Stacks == 0)
+        {
+            this.effect = null;
+            gameObject.SetActive(false);
+            return;
+        }
         view.Refresh(effect);
         gameObject.SetActive(true);
     }

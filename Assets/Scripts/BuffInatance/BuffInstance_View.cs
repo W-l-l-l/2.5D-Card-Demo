@@ -2,9 +2,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class BuffInatance_View : MonoBehaviour
+public class BuffInstance_View : MonoBehaviour
 {
-    [SerializeField] private BuffInatance buffInatance;
+    [SerializeField] private BuffInstance buffInatance;
 
     [Tooltip("底色，暂未参与渲染；保留引用以便后续按状态类别着色")]
     [SerializeField] private Image BuffBackground;
@@ -14,6 +14,8 @@ public class BuffInatance_View : MonoBehaviour
 
     public void Refresh(StatusRuntime effect)
     {
+        if (effect == null)
+            return;
         IconImage.sprite = effect.buffSO.icon;
         StackText.text = effect.Stacks.ToString();
     }

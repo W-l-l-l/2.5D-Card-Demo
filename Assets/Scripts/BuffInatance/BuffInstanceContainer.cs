@@ -1,14 +1,14 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-public class BuffInatanceContainer : MonoBehaviour
+public class BuffInstanceContainer : MonoBehaviour
 {
     [SerializeField] private TurnOrderItem turnOrderItem;
     private Character character;
 
     [SerializeField] private TooltipCanvas tooltipCanvas;
 
-    [SerializeField] private List<BuffInatance> slots = new List<BuffInatance>();
+    [SerializeField] private List<BuffInstance> slots = new List<BuffInstance>();
 
 
     private void Awake()
@@ -18,16 +18,28 @@ public class BuffInatanceContainer : MonoBehaviour
     public void Init(Character character)
     {
         this.character = character;
+        for (int i = 0; i < slots.Count; i++)
+        {
+            slots[i].Init(null, character);
+        }
         Refresh();
     }
 
     public void Refresh()
     {
+        Clear();
         int effectCount = character.buff.effects.Count;
         for (int i = 0; i < effectCount; i++)
         {
             StatusRuntime effect = character.buff.effects[i];
-            slots[i].Init(effect,character);
+            slots[i].Refresh(effect);
+        }
+    }
+    private void Clear()
+    {
+        for(int i=0;i < slots.Count; i++)
+        {
+            slots[i].gameObject.SetActive(false);
         }
     }
 }

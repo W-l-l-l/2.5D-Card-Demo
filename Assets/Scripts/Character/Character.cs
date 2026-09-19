@@ -36,7 +36,8 @@ public class Character : MonoBehaviour
     }
     public void AddBuff(Character applier, BuffSO buffSO, int stackCount)
     {
-        buff.AddStatus(buffSO, applier, stackCount);
+
+        buff.AddStatus(applier, buffSO, stackCount);
         container.turnOrderItemContainer.Refresh_view();
     }
     public void BeChoosen()

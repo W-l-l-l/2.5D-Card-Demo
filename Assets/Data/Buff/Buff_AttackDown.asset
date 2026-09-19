@@ -14,14 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   statusId: 14
   statusName: "\u653B\u51FB\u8870\u7AED"
-  description: "\u653B\u51FB\u529B -15%\uFF0C\u6301\u7EED 2 \u6B21\u81EA\u8EAB\u884C\u52A8\u3002"
+  description: "\u964D\u4F4E\u653B\u51FB\u529B\u3002"
   icon: {fileID: 1508536180, guid: be55291aae08d434db3da3b59db3ab4a, type: 3}
   isPermanent: 0
   defaultStackDecay: 1
-  maxStack: 2
+  maxStack: 999
   tickOnTurnStart: 0
   tickOnTurnEnd: 1
   tickOnBeAttack: 0
   reduceStackAfterTick: 0
   baseEffectMultiplier: 0.15
-  effectType: 14
+  effectType: 19

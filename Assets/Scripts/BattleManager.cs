@@ -37,13 +37,55 @@ public class BattleManager : MonoBehaviour
         turnOrderItemContainer.Init(playerContainer.characters,enemyContainer.characters);
         character_ThisTurn = turnOrderItemContainer.GetFirstCharacter();
 
+        StartTurnOfOwner(character_ThisTurn);
+    }
+    public void StartTurnOfOwner(Character owner)
+    {
         handCardItemContainer.DrawCards(5);
+
+        owner.buff.TickAllStatus(true);
     }
     public void NextTurn()
     {
+        character_ThisTurn.buff.TickAllStatus(false);
+
         turnOrderItemContainer.Refresh_NextTurn();
         character_ThisTurn = turnOrderItemContainer.GetFirstCharacter();
 
-        handCardItemContainer.DrawCards(5);
+        StartTurnOfOwner(character_ThisTurn);
+    }
+    public void singleToSingle(Character applier,Character receiver,CardRuntime cardRuntime)
+    {
+        CardItemSO cardItemSO = cardRuntime.cardItemSO;
+        List<CardEffectData> cardEffectDatas = cardItemSO.effectDatas;
+
+        for(int i = 0; i < cardEffectDatas.Count; i++)
+        {
+            CardEffectData effectData = cardEffectDatas[i];
+            switch (effectData.effectType) 
+            {
+                case EffectType.DamageToTarget:
+                    {
+                        receiver.TakeDamageByCard(applier, cardRuntime);
+                        continue;
+                    }
+                case EffectType.DamageToSelf:
+                    {
+                        applier.TakeDamage(effectData.value);
+                        continue;
+                    }
+                case EffectType.ApplyStatusToTarget:
+                    {
+                        receiver.AddBuff(applier, effectData.buffSO,(int)effectData.AddBuffStackCount);
+                        continue;
+                    }
+                case EffectType.ApplyStatusToSelf:
+                    {
+                        applier.AddBuff(applier,effectData.buffSO, (int)effectData.AddBuffStackCount);
+                        continue;
+                    }
+            }
+
+        }
     }
 }

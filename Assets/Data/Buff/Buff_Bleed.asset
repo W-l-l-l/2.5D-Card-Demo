@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: Buff_Bleed
   m_EditorClassIdentifier: 
   statusId: 3
-  statusName: 流血
-  description: 每次结算造成 施加者攻击力 × 0.20 的固定流失，持续 2 次行动，最多 3 层。
+  statusName: "\u6D41\u8840"
+  description: "\u884C\u52A8\u5F00\u59CB\u65F6\uFF0C\u53D7\u5230\u6309\u65BD\u52A0\u8005\u653B\u51FB\u529B\u8BA1\u7B97\u7684\u56FA\u5B9A\u6D41\u5931\u3002"
   icon: {fileID: -591911314, guid: be55291aae08d434db3da3b59db3ab4a, type: 3}
   isPermanent: 0
   defaultStackDecay: 1
-  maxStack: 3
+  maxStack: 999
   tickOnTurnStart: 1
   tickOnTurnEnd: 0
   tickOnBeAttack: 0
   reduceStackAfterTick: 0
-  baseEffectMultiplier: 0.20
-  effectType: 0
+  baseEffectMultiplier: 0.2
+  effectType: 1

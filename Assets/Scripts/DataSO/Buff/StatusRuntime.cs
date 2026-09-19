@@ -33,7 +33,7 @@ public class StatusRuntime
         Stacks -= reduceCount;
     }
 
-    public bool DecreaseTurn()
+    public bool DecreaseStackByTurn()
     {
         //永久状态不扣回合
         if (buffSO.isPermanent == true) return false;
