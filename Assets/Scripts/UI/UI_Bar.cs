@@ -37,9 +37,9 @@ public class UI_Bar : MonoBehaviour
         fullWidth = topBar.rect.width;
 
         HP_text.text = $"{(int)CurrentHealth:F0}/{(int)MaxHealth:F0}";
-        ChangeHealth(0);
+        ChangeValue(0);
     }
-    public void ChangeHealth(float amount)
+    public void ChangeValue(float amount)
     {
         CurrentHealth = Mathf.Clamp(CurrentHealth + amount, 0, MaxHealth);
 

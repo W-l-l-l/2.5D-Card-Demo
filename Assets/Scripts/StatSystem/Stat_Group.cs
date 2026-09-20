@@ -23,7 +23,7 @@ public class Stat_Group
 
     public void Setup(Stat_SetupSO stat_SetupSO)
     {
-        maxHp.SetBaseValue(stat_SetupSO.maxHp);
+        maxMana.SetBaseValue(stat_SetupSO.maxHp);
         attack.SetBaseValue(stat_SetupSO.attack);
         defense.SetBaseValue(stat_SetupSO.defense);
         speed.SetBaseValue(stat_SetupSO.speed);

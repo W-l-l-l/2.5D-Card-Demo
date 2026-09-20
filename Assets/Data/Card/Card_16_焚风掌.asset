@@ -32,7 +32,7 @@ MonoBehaviour:
     AddBuffStackCount: 0
     removeStatusId: 0
     removeBuffStackCount: 0
-  - effectType: 8
+  - effectType: 10
     value: 0
     buffSO: {fileID: 11400000, guid: 82c95aabecfd48a8af2f3266bbeaafdc, type: 2}
     AddBuffStackCount: 1

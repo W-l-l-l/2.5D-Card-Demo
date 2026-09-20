@@ -27,7 +27,7 @@ MonoBehaviour:
   cardExitTag: 0
   cardTarget: 0
   effectDatas:
-  - effectType: 11
+  - effectType: 13
     value: 0
     buffSO: {fileID: 0}
     AddBuffStackCount: 0

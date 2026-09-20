@@ -9,6 +9,8 @@
     ShieldAddToSelf,
     ShieldRemoveToTarget,       // 移除护盾
     ShieldRemoveToSelf,
+    CostManaToTarget,
+    CostManaToSelf,
 
 
     // ===== 角色状态(Buff/Debuff) 相关 =====

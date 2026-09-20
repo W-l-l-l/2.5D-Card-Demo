@@ -17,9 +17,9 @@ public class Character_Health : MonoBehaviour
 
     private void Start()
     {
-        currentHealth = stats.statGroup.maxHp.GetValue();
+        currentHealth = stats.statGroup.maxMana.GetValue();
 
-        healthBar.Init(stats.statGroup.maxHp.GetValue(),currentHealth);
+        healthBar.Init(stats.statGroup.maxMana.GetValue(),currentHealth);
     }
     public void TakeDamageByCard(Character applier,CardRuntime cardRuntime)
     {
@@ -42,17 +42,17 @@ public class Character_Health : MonoBehaviour
     public void Heal(float healAmount)
     {
         if (isDeaded) return;
-        float maxHp = stats.statGroup.maxHp.GetValue();
+        float maxHp = stats.statGroup.maxMana.GetValue();
         currentHealth = Mathf.Min(maxHp, currentHealth + healAmount);
 
-        healthBar.ChangeHealth(healAmount);
+        healthBar.ChangeValue(healAmount);
     }
     private void ReduceHealth(float value) 
     {
         currentHealth -= value;
         currentHealth = Mathf.Max(currentHealth, 0);
 
-        healthBar.ChangeHealth(-value);
+        healthBar.ChangeValue(-value);
 
         if (currentHealth <= 0)
         {
@@ -64,7 +64,7 @@ public class Character_Health : MonoBehaviour
         if (isDeaded) return;
         isDeaded = true;
         currentHealth = 0;
-        healthBar.ChangeHealth(-9999);
+        healthBar.ChangeValue(-9999);
     }
 
 }

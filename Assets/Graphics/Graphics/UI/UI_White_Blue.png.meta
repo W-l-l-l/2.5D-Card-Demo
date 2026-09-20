@@ -123,29 +123,29 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: artdecoUI_PIPO_wb_0
+      name: UI_White_Blue_0
       rect:
         serializedVersion: 2
-        x: 992
-        y: 582
-        width: 56
-        height: 52
+        x: 27
+        y: 658
+        width: 224
+        height: 214
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
+      border: {x: 48, y: 48, z: 48, w: 48}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7b2886d83dab15f45a39fa24172a8c29
-      internalID: -1762947064
+      spriteID: 89e711787f69ede4fb6bfba9a06677bc
+      internalID: 176419801
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: artdecoUI_PIPO_wb_1
+      name: UI_White_Blue_2
       rect:
         serializedVersion: 2
         x: 311
@@ -154,20 +154,218 @@ TextureImporter:
         height: 195
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 40, y: 40, z: 39, w: 40}
+      border: {x: 40, y: 40, z: 40, w: 40}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6fe10902b85ce4b4f912d2c28e700d14
-      internalID: -1146079874
+      spriteID: 479ae55b5d5e5494f9385f55fd39b84e
+      internalID: -999599835
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: UI_White_Blue_0
+      name: UI_White_Blue_3
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 680
+        width: 245
+        height: 185
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 48, y: 48, z: 48, w: 48}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8f8d84e387473740ae784068281658f
+      internalID: -1716214968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_White_Blue_4
+      rect:
+        serializedVersion: 2
+        x: 1229
+        y: 750
+        width: 178
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 28, y: 28, z: 28, w: 28}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8876cf424114c384b8a71db107fab710
+      internalID: -1801221781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_White_Blue_9
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 612
+        width: 172
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 16, y: 16, z: 16, w: 16}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f81ac0d1bb3a93548b11e9f133f054a3
+      internalID: 1148104979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_White_Blue_10
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 405
+        width: 285
+        height: 178
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 57, y: 57, z: 57, w: 57}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73ca9c21cb14b6f42afa9c3bb00d39e1
+      internalID: 1463842334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_White_Blue_11
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 460
+        width: 226
+        height: 117
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 19, y: 19, z: 19, w: 19}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc48997ecd41270488875101f47bf131
+      internalID: 1466931882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_White_Blue_12
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 432
+        width: 205
+        height: 203
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 34, y: 34, z: 34, w: 34}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edef1123966c8b24dbe4747c009f7274
+      internalID: 106864326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_White_Blue_14
+      rect:
+        serializedVersion: 2
+        x: 1073
+        y: 583
+        width: 48
+        height: 46
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 14, y: 14, z: 14, w: 14}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7404c7423511ff40aec48bffe18bbba
+      internalID: -786638100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_White_Blue_15
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 712
+        width: 178
+        height: 155
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 45, y: 45, z: 45, w: 45}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fac7ef8b532e194c93fc22849aa6e55
+      internalID: -1331067362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_White_Blue_16
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 582
+        width: 56
+        height: 52
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 16, y: 16, z: 16, w: 16}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a673538500a04234f9b3bab7dc559474
+      internalID: -1849649556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_White_Blue_18
       rect:
         serializedVersion: 2
         x: 971
@@ -182,8 +380,74 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 89e711787f69ede4fb6bfba9a06677bc
-      internalID: 176419801
+      spriteID: 02646de587b46b747b385da5a309293e
+      internalID: 1780803513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_White_Blue_20
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 157
+        width: 301
+        height: 172
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 38, y: 38, z: 38, w: 38}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a09de0933012f5479c524362e065736
+      internalID: -1803229999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_White_Blue_24
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 423
+        width: 206
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 32, y: 32, z: 32, w: 32}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0bcd01fedb82c743bcc3b98470e59f2
+      internalID: -686523103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI_White_Blue_27
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 91
+        width: 357
+        height: 289
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 95, y: 95, z: 95, w: 95}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93d0ab49db55938449118f8b4fbc0700
+      internalID: 1194755464
       vertices: []
       indices: 
       edges: []
@@ -200,12 +464,45 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":256.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       UI_White_Blue_0: 176419801
-      UI_White_Blue_1: 561473370
-      artdecoUI_PIPO_wb_0: -1762947064
-      artdecoUI_PIPO_wb_1: -1146079874
+      UI_White_Blue_1: 1888050114
+      UI_White_Blue_10: 1463842334
+      UI_White_Blue_11: 1466931882
+      UI_White_Blue_12: 106864326
+      UI_White_Blue_13: -1049954556
+      UI_White_Blue_14: -786638100
+      UI_White_Blue_15: -1331067362
+      UI_White_Blue_16: -1849649556
+      UI_White_Blue_17: 1312148602
+      UI_White_Blue_18: 1780803513
+      UI_White_Blue_19: 2024032964
+      UI_White_Blue_2: -999599835
+      UI_White_Blue_20: -1803229999
+      UI_White_Blue_21: -1815417740
+      UI_White_Blue_22: -917359225
+      UI_White_Blue_23: -1619315489
+      UI_White_Blue_24: -686523103
+      UI_White_Blue_25: -1044756729
+      UI_White_Blue_26: -397729075
+      UI_White_Blue_27: 1194755464
+      UI_White_Blue_28: -979597938
+      UI_White_Blue_29: -1969557954
+      UI_White_Blue_3: -1716214968
+      UI_White_Blue_30: -1292417923
+      UI_White_Blue_31: -1131223562
+      UI_White_Blue_32: 1309506264
+      UI_White_Blue_33: 1905822745
+      UI_White_Blue_34: 746851263
+      UI_White_Blue_4: -1801221781
+      UI_White_Blue_5: -4769151
+      UI_White_Blue_6: 46668844
+      UI_White_Blue_7: 302969898
+      UI_White_Blue_8: 1992043381
+      UI_White_Blue_9: 1148104979
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -175,11 +175,19 @@ public class CardItem : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler,I
         isDragging = false;
         handContainer.isDragging = false;
 
+        handContainer.owner.CostMana(cardRuntime.RuntimeCost);
+
         BattleManager.instance.singleToSingle(handContainer.owner, receiver,cardRuntime);
     }
     public void OnPointerUp(PointerEventData eventData)
     {
         if (isExiting) return;
+
+        if (handContainer.owner.mana.currentMana < cardRuntime.RuntimeCost)
+        {
+            BackToHand();
+            return;
+        }
 
         TargetType targetType = cardItemSO.cardTarget;
 

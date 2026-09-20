@@ -78,7 +78,6 @@ public class TurnOrderItemContainer : MonoBehaviour
 
         int shouldReduceOrder = Mathf.Min(firstOrder, secondOrder);
 
-
         foreach (var kvp in characterOrderDic.ToList())
         {
             Character ch = kvp.Key;
@@ -88,6 +87,7 @@ public class TurnOrderItemContainer : MonoBehaviour
                 continue;
             }
             characterOrderDic[ch] -= shouldReduceOrder;
+            ch.mana.HealMana(ch.stats.statGroup.manaRegen.GetValue() * shouldReduceOrder);
         }
 
         SortedCharacters(characterOrderDic);
@@ -141,6 +141,7 @@ public class TurnOrderItemContainer : MonoBehaviour
             trunOrder.transform.SetSiblingIndex(trunOrder.index);
             trunOrder.UnShowTooltip();
         }
+        ApplyItemPosition();
     }
 
     public void ApplyItemPosition()
@@ -154,6 +155,7 @@ public class TurnOrderItemContainer : MonoBehaviour
             if (turnOrders[i] != null)
             {
                 turnOrders[i].tween.SetTargetPosition(targetPositions[i]);
+                turnOrders[i].tween.SetTargetScale(Mathf.Clamp01( 1 - i * 0.1f));
             }
         }
     }

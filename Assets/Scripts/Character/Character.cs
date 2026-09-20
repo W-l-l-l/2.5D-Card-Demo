@@ -9,6 +9,7 @@ public class Character : MonoBehaviour
     public Character_CardBag cardBag;
     public Character_Stats stats;
     public Character_Health health;
+    public Character_Mana mana;
 
     private Animator anim;
     public RectTransform rect {  get; private set; }
@@ -59,5 +60,13 @@ public class Character : MonoBehaviour
     public void HealHp(float heal)
     {
         health.Heal(heal);
+    }
+    public void CostMana(float value)
+    {
+        mana.CostMana(value);
+    }
+    public void CostManaByCardEffect(Character applier,CardEffectData effectData)
+    {
+        mana.CostManaByCardEffect(applier, effectData);
     }
 }

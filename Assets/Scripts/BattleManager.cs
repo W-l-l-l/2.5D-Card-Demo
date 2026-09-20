@@ -84,6 +84,16 @@ public class BattleManager : MonoBehaviour
                         applier.AddBuff(applier,effectData.buffSO, (int)effectData.AddBuffStackCount);
                         continue;
                     }
+                case EffectType.CostManaToTarget:
+                    {
+                        receiver.CostManaByCardEffect(receiver,effectData);
+                        continue;
+                    }
+                case EffectType.CostManaToSelf:
+                    {
+                        receiver.CostManaByCardEffect(applier, effectData);
+                        continue;
+                    }
             }
 
         }
