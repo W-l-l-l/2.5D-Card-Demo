@@ -6,18 +6,18 @@ public class UI_Bar : MonoBehaviour
 {
     [SerializeField] private Character owner;
 
-    public float MaxHealth = 100;
-    public float CurrentHealth = 100;
+    public float MaxValue = 100;
+    public float CurrentValue = 100;
 
     public float animationSpeed;
 
     [SerializeField] private RectTransform topBar;
     [SerializeField] private RectTransform bottomBar;
 
-    [SerializeField] private TMP_Text HP_text;
+    [SerializeField] private TMP_Text Value_text;
 
     private float fullWidth;
-    private float TargetWidth => CurrentHealth * fullWidth / MaxHealth;
+    private float TargetWidth => CurrentValue * fullWidth / MaxValue;
 
     private Coroutine adjustBarWidthCoroutine;
 
@@ -31,27 +31,50 @@ public class UI_Bar : MonoBehaviour
     }
     public void Init(float maxHealth,float currentHealth)
     {
-        MaxHealth = maxHealth;
-        CurrentHealth = currentHealth;
+        MaxValue = maxHealth;
+        CurrentValue = currentHealth;
 
         fullWidth = topBar.rect.width;
 
-        HP_text.text = $"{(int)CurrentHealth:F0}/{(int)MaxHealth:F0}";
+        if(0 < CurrentValue && CurrentValue < 1)
+        {
+            Value_text.text = $"1/{(int)MaxValue:F0}";
+            ChangeValue(0);
+            return;
+        }
+        Value_text.text = $"{(int)CurrentValue:F0}/{(int)MaxValue:F0}";
         ChangeValue(0);
     }
     public void ChangeValue(float amount)
     {
-        CurrentHealth = Mathf.Clamp(CurrentHealth + amount, 0, MaxHealth);
+        CurrentValue = Mathf.Clamp(CurrentValue + amount, 0, MaxValue);
 
-        HP_text.text =((int)( CurrentHealth)).ToString() + "/" +((int)( MaxHealth)).ToString();
-
+        Value_text.text =((int)( CurrentValue)).ToString() + "/" +((int)( MaxValue)).ToString();
+        if (0 < CurrentValue && CurrentValue < 1)
+        {
+            Value_text.text = $"1/{(int)MaxValue:F0}";
+        }
         if (adjustBarWidthCoroutine != null)
         {
             StopCoroutine(adjustBarWidthCoroutine);
         }
         adjustBarWidthCoroutine = StartCoroutine(AdjustBarWidth(amount));
     }
-
+    public void ChangeToValue(float targetValue)
+    {
+        float amount = targetValue - CurrentValue;
+        CurrentValue = Mathf.Clamp(targetValue, 0, MaxValue);
+        Value_text.text = $"{(int)CurrentValue}/{(int)MaxValue}";
+        if (adjustBarWidthCoroutine != null)
+        {
+            StopCoroutine(adjustBarWidthCoroutine);
+        }
+        adjustBarWidthCoroutine = StartCoroutine(AdjustBarWidth(amount));
+    }
+    public void SetMax(float newMax)
+    {
+        MaxValue = newMax;
+    }
     private IEnumerator AdjustBarWidth(float amount)
     {
         var suddenChangeBar = amount >= 0 ? bottomBar : topBar;

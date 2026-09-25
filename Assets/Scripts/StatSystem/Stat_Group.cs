@@ -9,7 +9,7 @@ public class Stat_Group
     [Tooltip("攻击")]
     public Stat attack;
     [Tooltip("防御")]
-    public Stat defense;
+    public Stat defence;
     [Tooltip("速度，决定行动顺序")]
     public Stat speed;
     [Tooltip("暴击率（百分比）")]
@@ -23,9 +23,9 @@ public class Stat_Group
 
     public void Setup(Stat_SetupSO stat_SetupSO)
     {
-        maxMana.SetBaseValue(stat_SetupSO.maxHp);
+        maxHp.SetBaseValue(stat_SetupSO.maxHp);
         attack.SetBaseValue(stat_SetupSO.attack);
-        defense.SetBaseValue(stat_SetupSO.defense);
+        defence.SetBaseValue(stat_SetupSO.defense);
         speed.SetBaseValue(stat_SetupSO.speed);
         critChance.SetBaseValue(stat_SetupSO.critChance);
         critDamage.SetBaseValue(stat_SetupSO.critDamage);

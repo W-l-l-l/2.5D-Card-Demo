@@ -19,5 +19,10 @@ public static class UIRectHelper
         return new Rect(minX, minY, maxX - minX, maxY - minY);
     }
 
+    public static Vector2 GetAnchoredPosToReach(RectTransform card, RectTransform target, RectTransform cardParent)
+    {
+        Vector2 worldDelta = (Vector2)target.position - (Vector2)card.position;
+        return card.anchoredPosition + (Vector2) cardParent.InverseTransformVector(worldDelta);
+    }
 
 }

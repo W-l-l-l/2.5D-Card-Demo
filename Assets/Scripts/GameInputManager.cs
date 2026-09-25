@@ -1,34 +1,33 @@
 ﻿using UnityEngine;
 
-public class GameInputManager : MonoBehaviour
+public class GameInputManager : Singleton<GameInputManager>
 {
-    public static GameInputManager instance;
-
-    private InputAction_System input;
-
+    private InputAction_System _input;
+    public InputAction_System input => _input ??= new InputAction_System();
     public Vector2 MouseScreenPos;
 
-    private void Awake()
+    protected override void Awake()
     {
-        if (instance != null && instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-        instance = this;
+        base.Awake();
 
-        input = new InputAction_System();
+        //input = new InputAction_System();
     }
     private void OnEnable()
     {
         input.Enable();
+        input.UI.Info.performed += OnInfoPerformed;
     }
     private void OnDisable()
     {
+        input.UI.Info.performed -= OnInfoPerformed;
         input.Disable();
     }
     private void Update()
     {
         MouseScreenPos = input.UI.Point.ReadValue<Vector2>();
+    }
+    private void OnInfoPerformed(UnityEngine.InputSystem.InputAction.CallbackContext ctx)
+    {
+        BattleManager.instance.Canvas_Info.SwitchActive_Owner();
     }
 }

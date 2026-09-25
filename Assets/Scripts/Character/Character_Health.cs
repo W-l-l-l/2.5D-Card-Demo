@@ -17,9 +17,9 @@ public class Character_Health : MonoBehaviour
 
     private void Start()
     {
-        currentHealth = stats.statGroup.maxMana.GetValue();
+        currentHealth = stats.statGroup.maxHp.GetValue();
 
-        healthBar.Init(stats.statGroup.maxMana.GetValue(),currentHealth);
+        healthBar.Init(stats.statGroup.maxHp.GetValue(),currentHealth);
     }
     public void TakeDamageByCard(Character applier,CardRuntime cardRuntime)
     {
@@ -28,7 +28,7 @@ public class Character_Health : MonoBehaviour
 
         float finalDamage = applier.stats.statGroup.attack.GetValue() *
             cardRuntime.cardItemSO.baseMultiplier *
-           (1 - (stats.statGroup.defense.GetValue() / (stats.statGroup.defense.GetValue() + ArmorFormulaConstant)));
+           (1 - (stats.statGroup.defence.GetValue() / (stats.statGroup.defence.GetValue() + ArmorFormulaConstant)));
 
         ReduceHealth(finalDamage);
 
@@ -42,7 +42,7 @@ public class Character_Health : MonoBehaviour
     public void Heal(float healAmount)
     {
         if (isDeaded) return;
-        float maxHp = stats.statGroup.maxMana.GetValue();
+        float maxHp = stats.statGroup.maxHp.GetValue();
         currentHealth = Mathf.Min(maxHp, currentHealth + healAmount);
 
         healthBar.ChangeValue(healAmount);
@@ -65,6 +65,13 @@ public class Character_Health : MonoBehaviour
         isDeaded = true;
         currentHealth = 0;
         healthBar.ChangeValue(-9999);
+    }
+    public void RefreshMax()
+    {
+        float newMax = stats.statGroup.maxHp.GetValue();
+        currentHealth = Mathf.Min(currentHealth, newMax);   
+        healthBar.SetMax(newMax);
+        healthBar.ChangeToValue(currentHealth);     
     }
 
 }

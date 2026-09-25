@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Character_Buff : MonoBehaviour
@@ -9,6 +10,8 @@ public class Character_Buff : MonoBehaviour
 
     public void AddStatus(Character applier, BuffSO buffSO, int stackCount)
     {
+        if (owner == null || buffSO == null) return;
+
         int index = effects.FindIndex(s => s.buffSO.statusId == buffSO.statusId);
         if (index >= 0)
         {
@@ -18,16 +21,37 @@ public class Character_Buff : MonoBehaviour
         {
             StatusRuntime newStatus = new StatusRuntime(buffSO, applier, owner, stackCount);
             effects.Add(newStatus);
+            AddStatModifierByType(buffSO);
         }
+
     }
     public void RemoveStatus(StatusId statusId)
     {
-        effects.RemoveAll(s => s.buffSO.statusId == statusId);
+        if (owner == null) return;
+
+        for (int i = effects.Count - 1; i >= 0; i--)
+        {
+            var s = effects[i];
+            if (s.buffSO.statusId == statusId)
+            {
+                RemoveStatModifierByType(s.buffSO);
+                effects.RemoveAt(i);
+            }
+        }
+        owner.RefreshStatusView();
     }
 
     public void ClearAllStatus()
     {
+        if (owner == null) return;
+
+        foreach (var status in effects)
+        {
+            RemoveStatModifierByType(status.buffSO);
+        }
         effects.Clear();
+        owner.RefreshStatusView();
+
     }
 
     /// <summary>
@@ -36,14 +60,16 @@ public class Character_Buff : MonoBehaviour
     /// </summary>
     public void TickAllStatus(bool isTurnStart)
     {
+        if (owner == null) return;
+
         // 倒序遍历，防止删除元素导致索引错乱
         for (int i = effects.Count - 1; i >= 0; i--)
         {
             var status = effects[i];
-            BuffSO def = status.buffSO;
+            BuffSO buffSO = status.buffSO;
 
             // 判断是否当前时机触发结算
-            bool shouldTick = isTurnStart ? def.tickOnTurnStart : def.tickOnTurnEnd;
+            bool shouldTick = isTurnStart ? buffSO.tickOnTurnStart : buffSO.tickOnTurnEnd;
 
             if (shouldTick)
             {
@@ -54,13 +80,12 @@ public class Character_Buff : MonoBehaviour
                 if (isExpired)
                 {
                     effects.RemoveAt(i);
-                    continue;
+                    RemoveStatModifierByType(buffSO);
                 }
             }
-
-
         }
-        TurnOrderItemContainer.instance.Refresh_view();
+        owner.RefreshStatusView();
+
     }
 
     /// <summary>
@@ -74,15 +99,127 @@ public class Character_Buff : MonoBehaviour
         {
             case EffectType.DamageToSelf:
                 owner.TakeDamage(totalValue);
-                Debug.Log("BuffDamage"+totalValue);
                 break;
             case EffectType.HealToSelf:
                 owner.HealHp(totalValue);
                 break;
+
                 // 其他效果在这里扩展
         }
     }
+    private void AddStatModifierByType(BuffSO buffSO)
+    {
+        switch (buffSO.effectType)
+        {
+            case EffectType.AddMaxHp:
+                owner.stats.statGroup.maxHp.AddModifier(buffSO.baseEffectMultiplier, buffSO.statusName);
+                owner.health.RefreshMax();
+                break;
+            case EffectType.DecreaseMaxHp:
+                owner.stats.statGroup.maxHp.AddModifier(-buffSO.baseEffectMultiplier, buffSO.statusName);
+                owner.health.RefreshMax();
+                break;
 
+            case EffectType.AddAttack:
+                owner.stats.statGroup.attack.AddModifier(buffSO.baseEffectMultiplier, buffSO.statusName);
+                break;
+            case EffectType.DecreaseAttack:
+                owner.stats.statGroup.attack.AddModifier(-buffSO.baseEffectMultiplier, buffSO.statusName);
+                break;
+
+            case EffectType.AddDefence:
+                owner.stats.statGroup.defence.AddModifier(buffSO.baseEffectMultiplier, buffSO.statusName);
+                break;
+            case EffectType.DecreaseDefence:
+                owner.stats.statGroup.defence.AddModifier(-buffSO.baseEffectMultiplier, buffSO.statusName);
+                break;
+
+            case EffectType.AddSpeed:
+                owner.stats.statGroup.speed.AddModifier(buffSO.baseEffectMultiplier, buffSO.statusName);
+                break;
+            case EffectType.DecreaseSpeed:
+                owner.stats.statGroup.speed.AddModifier(-buffSO.baseEffectMultiplier, buffSO.statusName);
+                break;
+
+            case EffectType.AddCritChance:
+                owner.stats.statGroup.critChance.AddModifier(buffSO.baseEffectMultiplier, buffSO.statusName);
+                break;
+            case EffectType.DecreaseCritChance:
+                owner.stats.statGroup.critChance.AddModifier(-buffSO.baseEffectMultiplier, buffSO.statusName);
+                break;
+
+            case EffectType.AddCritDamage:
+                owner.stats.statGroup.critDamage.AddModifier(buffSO.baseEffectMultiplier, buffSO.statusName);
+                break;
+            case EffectType.DecreaseCritDamage:
+                owner.stats.statGroup.critDamage.AddModifier(-buffSO.baseEffectMultiplier, buffSO.statusName);
+                break;
+
+            case EffectType.AddMaxMana:
+                owner.stats.statGroup.maxMana.AddModifier(buffSO.baseEffectMultiplier, buffSO.statusName);
+                owner.mana.RefreshMax();
+                break;
+            case EffectType.DecreaseMaxMana:
+                owner.stats.statGroup.maxMana.AddModifier(-buffSO.baseEffectMultiplier, buffSO.statusName);
+                owner.mana.RefreshMax();
+                break;
+
+            case EffectType.AddManaRegen:
+                owner.stats.statGroup.manaRegen.AddModifier(buffSO.baseEffectMultiplier, buffSO.statusName);
+                break;
+            case EffectType.DecreaseManaRegen:
+                owner.stats.statGroup.manaRegen.AddModifier(-buffSO.baseEffectMultiplier, buffSO.statusName);
+                break;
+        }
+    }
+
+    private void RemoveStatModifierByType(BuffSO buffSO)
+    {
+        switch (buffSO.effectType)
+        {
+            case EffectType.AddMaxHp:
+            case EffectType.DecreaseMaxHp:
+                owner.stats.statGroup.maxHp.RemoveModifier(buffSO.statusName);
+                owner.health.RefreshMax();
+                break;
+
+            case EffectType.AddAttack:
+            case EffectType.DecreaseAttack:
+                owner.stats.statGroup.attack.RemoveModifier(buffSO.statusName);
+                break;
+
+            case EffectType.AddDefence:
+            case EffectType.DecreaseDefence:
+                owner.stats.statGroup.defence.RemoveModifier(buffSO.statusName);
+                break;
+
+            case EffectType.AddSpeed:
+            case EffectType.DecreaseSpeed:
+                owner.stats.statGroup.speed.RemoveModifier(buffSO.statusName);
+                break;
+
+            case EffectType.AddCritChance:
+            case EffectType.DecreaseCritChance:
+                owner.stats.statGroup.critChance.RemoveModifier(buffSO.statusName);
+                break;
+
+            case EffectType.AddCritDamage:
+            case EffectType.DecreaseCritDamage:
+                owner.stats.statGroup.critDamage.RemoveModifier(buffSO.statusName);
+                break;
+
+            case EffectType.AddMaxMana:
+            case EffectType.DecreaseMaxMana:
+                owner.stats.statGroup.maxMana.RemoveModifier(buffSO.statusName);
+                owner.mana.RefreshMax();
+                break;
+
+            case EffectType.AddManaRegen:
+            case EffectType.DecreaseManaRegen:
+                owner.stats.statGroup.manaRegen.RemoveModifier(buffSO.statusName);
+                break;
+        }
+    }
     public IReadOnlyList<StatusRuntime> GetAllStatus()
     {
         return effects.AsReadOnly();

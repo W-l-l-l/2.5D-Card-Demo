@@ -31,14 +31,23 @@ public class CardItem_View : MonoBehaviour
         cardItemSO = cardRuntime.cardItemSO;
         RefreshAllView();
     }
+    public void BindCard(CardItemSO cardItemSO)
+    {
+        this.cardItemSO = cardItemSO;
+        RefreshAllView_SO(cardItemSO);
+
+    }
 
     public void RefreshAllView()
     {
         if (cardRuntime == null) return;
         CardItemSO so = cardRuntime.cardItemSO;
+        RefreshAllView_SO(so);
+    }
+    public void RefreshAllView_SO(CardItemSO so)
+    {
         if (so == null) return;
 
-        // 静态美术/文本，从SO读取
         CardArtImage.sprite = so.cardArt;
         CardFrame.sprite = so.frameSprite;
         CardNameText.text = so.cardName;
@@ -46,11 +55,7 @@ public class CardItem_View : MonoBehaviour
         CardCostText.text = so.baseMultiplier.ToString("F1");
         CardIndexText.text = (cardItem.index + 1).ToString();
 
-        //元素图标加载逻辑在这里
-        //ElementIconImage.sprite = GetElementSprite(so.elementType);
-
         SetHighlight(false);
-        // 根据Runtime动态状态，设置禁用遮罩
         SetDisable(!cardRuntime.IsPlayable);
     }
 

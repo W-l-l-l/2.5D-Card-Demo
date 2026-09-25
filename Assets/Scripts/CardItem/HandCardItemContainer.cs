@@ -8,7 +8,7 @@ public class HandCardItemContainer : MonoBehaviour
     private float width;
     private float height;
 
-    [SerializeField] private List<CardItem> cards = new List<CardItem>();
+    [SerializeField] private List<CardItem_Hand> cards = new List<CardItem_Hand>();
 
     [SerializeField] private GameObject cardItemPrefab;
     [SerializeField] private CardItemSO defaultCardItemSO;
@@ -17,6 +17,8 @@ public class HandCardItemContainer : MonoBehaviour
     public CharacterContainer enemyCharacter;
 
     [SerializeField] public Canvas canvas;
+    private CanvasGroup cg;
+    public IReadOnlyList<CardItem_Hand> handCards => cards;
 
     public Character owner;
 
@@ -29,6 +31,7 @@ public class HandCardItemContainer : MonoBehaviour
     private void Awake()
     {
         rect = GetComponent<RectTransform>();
+        cg = GetComponent<CanvasGroup>();
     }
     private void Start()
     {
@@ -36,28 +39,44 @@ public class HandCardItemContainer : MonoBehaviour
         height = rect.rect.height;
 
         ApplyCardPositions();
-
-
+    }
+    private void OnEnable()
+    {
+        EventCenter.ChangeCharacterEvent += OnCharacterChanged;
+    }
+    private void OnDisable()
+    {
+        EventCenter.ChangeCharacterEvent -= OnCharacterChanged;
     }
     private void Update()
     {
 
     }
+    public void SetInputEnabled(bool on)
+    {
+        if (cg == null) cg = GetComponent<CanvasGroup>();
+        if (cg == null) cg = gameObject.AddComponent<CanvasGroup>();
+        cg.blocksRaycasts = on;
+    }
+    private void OnCharacterChanged(Character c)
+    {
+        owner = c;  
+    }
     public void DrawCards(int count)
     {
-        GetCharacter();
+        //GetCharacter();
         owner.cardBag.HandToDiscard();
-        owner.cardBag.DrawCards(5);
+        owner.cardBag.DrawCards(count);
         ShowHandCards(owner.cardBag.GetHandCard());
     }
-    public void GetCharacter()
+    public void DrawCardsToHand(int count)
     {
-        TurnOrderItem turnOrderItem = turnOrderItemContainer.GetFirstTurnOrder();
-        GetCharacter(turnOrderItem);
-    }
-    public void GetCharacter(TurnOrderItem turnOrderItem)
-    {
-        owner = turnOrderItem.owner;
+        owner.cardBag.DrawCards(count);
+        int index = owner.cardBag.GetHandCard().Count - 1;
+        for (int i = 0; i < count; i ++)
+        {
+            AddCard(owner.cardBag.GetHandCardByIndex(index - i));
+        }
     }
     public void ShowHandCards(List<CardRuntime> handPile)
     {
@@ -67,10 +86,6 @@ public class HandCardItemContainer : MonoBehaviour
             AddCard(handPile[i]);
         }
     }
-    public void TurnCardByCharacter(Character character)
-    {
-
-    }
     public void SomeItemBeChoosen(int index)
     {
         if(isDragging == true)
@@ -79,7 +94,7 @@ public class HandCardItemContainer : MonoBehaviour
         }
         for (int i = 0; i < cards.Count; i++)
         {
-            CardItem cardItem = cards[i];
+            CardItem_Hand cardItem = cards[i];
             if (cardItem == null) continue;
             if (cardItem.tween == null) continue;
             if(i == index)
@@ -100,7 +115,7 @@ public class HandCardItemContainer : MonoBehaviour
     }
     public void ResetAllCard()
     {
-        foreach(CardItem cardItem in cards)
+        foreach(CardItem_Hand cardItem in cards)
         {
             if (cardItem == null) continue;
             if (cardItem.tween == null) continue;
@@ -115,7 +130,7 @@ public class HandCardItemContainer : MonoBehaviour
         for (int i = 0; i < transform.childCount; i++)
         {
             Transform child = transform.GetChild(i);
-            if (child.TryGetComponent(out CardItem card))
+            if (child.TryGetComponent(out CardItem_Hand card))
             {
                 if(card.isExiting == false)
                 {
@@ -160,14 +175,14 @@ public class HandCardItemContainer : MonoBehaviour
     }
     public void AddCard(CardRuntime cardRuntime)
     {
-        CardItem cardItem = Instantiate(cardItemPrefab, transform).GetComponent<CardItem>();
+        CardItem_Hand cardItem = Instantiate(cardItemPrefab, transform).GetComponent<CardItem_Hand>();
         cardItem.Init(cardRuntime);
 
         cards.Add(cardItem);
 
         ApplyCardPositions();
     }
-    public void RemoveCard(CardItem card)
+    public void RemoveCard(CardItem_Hand card)
     {
         if (cards.Remove(card))
         {
@@ -180,14 +195,14 @@ public class HandCardItemContainer : MonoBehaviour
     public void RemoveCard(int index)
     {
         if (index < 0 || index >= cards.Count) return;
-        CardItem card = cards[index];
+        CardItem_Hand card = cards[index];
         RemoveCard(card);
     }
     public void ClearHandCard()
     {
         for (int i = cards.Count - 1; i >= 0; i--)
         {
-            CardItem card = cards[i];
+            CardItem_Hand card = cards[i];
             cards.RemoveAt(i);
             Destroy(card.gameObject);
         }

@@ -10,6 +10,7 @@ public class Character : MonoBehaviour
     public Character_Stats stats;
     public Character_Health health;
     public Character_Mana mana;
+    public Character_Bag bag;
 
     private Animator anim;
     public RectTransform rect {  get; private set; }
@@ -22,24 +23,43 @@ public class Character : MonoBehaviour
 
     public bool isDeaded => health != null && health.isDeaded;
 
+    public bool isPlayer;
+
     private void Awake()
     {
         rect = GetComponent<RectTransform>();
         container = GetComponentInParent<CharacterContainer>();
         anim = GetComponentInChildren<Animator>();
     }
+    private void OnEnable()
+    {
+        EventCenter.ChangeCharacterEvent += OnCurrentChanged;
+    }
+    private void OnDisable()
+    {
+        EventCenter.ChangeCharacterEvent -= OnCurrentChanged;
+    }
     private void Start()
     {
     }
-    public void Init()
+    public void Init(bool isPlayer)
     {
         stats.Setup_Stats(statSetupSO);
+        this.isPlayer = isPlayer;
     }
     public void AddBuff(Character applier, BuffSO buffSO, int stackCount)
     {
 
         buff.AddStatus(applier, buffSO, stackCount);
         container.turnOrderItemContainer.Refresh_view();
+    }
+    public void RefreshStatusView()
+    {
+        container.turnOrderItemContainer.Refresh_view();
+    }
+    private void OnCurrentChanged(Character c)
+    {
+        tween.SetTargetScale(c == this ? 1.2f : 1f);
     }
     public void BeChoosen()
     {

@@ -20,7 +20,7 @@ MonoBehaviour:
   cardMainType: 0
   elementType: 4
   cardQuality: 3
-  baseCost: 4
+  baseCost: 42
   baseMultiplier: 4.2
   hitCount: 1
   cardExitTag: 1

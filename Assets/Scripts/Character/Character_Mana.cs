@@ -49,4 +49,11 @@ public class Character_Mana : MonoBehaviour
         {
         }
     }
+    public void RefreshMax()
+    {
+        float newMax = stats.statGroup.maxMana.GetValue();
+        currentMana = Mathf.Min(currentMana, newMax);
+        manaBar.SetMax(newMax);
+        manaBar.ChangeToValue(currentMana);
+    }
 }

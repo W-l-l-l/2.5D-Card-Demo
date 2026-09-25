@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32c5734c92f71d7449f0dd51d2f43d71, type: 3}
+  m_Name: "Card_34_\u6F84\u5FC3\u8BC0"
+  m_EditorClassIdentifier: 
+  id: 34
+  cardName: "\u6F84\u5FC3\u8BC0"
+  description: "\u6C34\u7CFB\u666E\u901A\u6280\u80FD\u724C\uFF0C\u62BD 2 \u5F20\u724C\u3002"
+  cardArt: {fileID: 1815423734, guid: a9ca9a41598dd2e44b125928045c518f, type: 3}
+  frameSprite: {fileID: -2005423916, guid: 0e76710c5bf12bc4889fc4a5551002d4, type: 3}
+  cardMainType: 1
+  elementType: 3
+  cardQuality: 0
+  baseCost: 16
+  baseMultiplier: 1.6
+  hitCount: 1
+  cardExitTag: 0
+  cardTarget: 0
+  effectDatas:
+  - effectType: 14
+    value: 2
+    buffSO: {fileID: 0}
+    AddBuffStackCount: 0
+    removeStatusId: 0
+    removeBuffStackCount: 0

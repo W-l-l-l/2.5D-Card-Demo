@@ -21,7 +21,7 @@ public class CharacterContainer : MonoBehaviour
     private void Start()
     {
     }
-    public void Init(List<GameObject> characterGroup)
+    public void Init(List<GameObject> characterGroup,bool isPlayer)
     {
         for (int i = transform.childCount - 1; i >= 0; i--)
         {
@@ -32,18 +32,18 @@ public class CharacterContainer : MonoBehaviour
 
         for (int i = 0; i < characterGroup.Count; i++)
         {
-            AddCharacter(characterGroup[i]);
+            AddCharacter(characterGroup[i], isPlayer);
         }
     }
-    public void AddCharacter()
+    public void AddCharacter(bool isPlayer)
     {
-        AddCharacter(characterPrefab);
+        AddCharacter(characterPrefab,isPlayer);
     }
-    public void AddCharacter(GameObject _character) 
+    public void AddCharacter(GameObject _character,bool isPlayer) 
     {
         GameObject newCharacter = Instantiate(_character, transform.position, Quaternion.identity, transform);
         Character character = newCharacter.GetComponent<Character>();
-        character.Init();
+        character.Init(isPlayer);
         ApplyItemPosition();
     }
     public void RemoveCharacter(Character targetChar)

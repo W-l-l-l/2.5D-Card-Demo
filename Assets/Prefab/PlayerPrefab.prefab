@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 5093414656390892016}
   - component: {fileID: 3349413706357002106}
   - component: {fileID: -6639002575202435146}
+  - component: {fileID: 4291705413985166223}
   m_Layer: 5
   m_Name: PlayerPrefab
   m_TagString: Untagged
@@ -64,6 +65,7 @@ MonoBehaviour:
   stats: {fileID: 5093414656390892016}
   health: {fileID: 3349413706357002106}
   mana: {fileID: -6639002575202435146}
+  bag: {fileID: 4291705413985166223}
   CharacterName: Player
   Avatar: {fileID: 0}
   cardDeckSO: {fileID: 11400000, guid: bb7de0cfc0e6c374cb4361427786e28a, type: 2}
@@ -141,7 +143,7 @@ MonoBehaviour:
     attack:
       baseValue: 0
       modifiers: []
-    defense:
+    defence:
       baseValue: 0
       modifiers: []
     speed:
@@ -191,6 +193,25 @@ MonoBehaviour:
   stats: {fileID: 5093414656390892016}
   manaBar: {fileID: 3097309923924218778}
   currentMana: 0
+--- !u!114 &4291705413985166223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3701969931228238617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28fa97562e82d1d42b2a5544c3010693, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Character_Bag
+  items:
+  - itemSO: {fileID: 11400000, guid: 84a054a17219edd40954b69febabba65, type: 2}
+    count: 1
+  - itemSO: {fileID: 11400000, guid: d7ffe0dc9e334d1191a3a10ad107d25b, type: 2}
+    count: 1
+  - itemSO: {fileID: 11400000, guid: 703f8ad9b0b54cb2ac366bfcfa24d7cc, type: 2}
+    count: 5
 --- !u!1 &7197335670171556979
 GameObject:
   m_ObjectHideFlags: 0
@@ -569,6 +590,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5897558953532850158, guid: 8e8402f06960d3b488bb4078adb943ad, type: 3}
+      propertyPath: owner
+      value: 
+      objectReference: {fileID: 3738542278803383451}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

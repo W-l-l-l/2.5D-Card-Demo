@@ -33,5 +33,24 @@
     // ===== 特殊机制 =====
     ModifyMultiplier,   // 修改临时倍率（角色/卡牌）
     ModifyCost,         // 修改卡牌费用
-    TriggerOtherEffect  // 触发另一个效果（联动、回响类）
+    TriggerOtherEffect, // 触发另一个效果（联动、回响类）
+
+    // ===== 属性效果 =====
+    AddMaxHp,
+    DecreaseMaxHp,
+    AddAttack,
+    DecreaseAttack,
+    AddDefence,
+    DecreaseDefence,
+    AddSpeed,
+    DecreaseSpeed,
+    AddCritChance,
+    DecreaseCritChance,
+    AddCritDamage,
+    DecreaseCritDamage,
+    AddMaxMana,
+    DecreaseMaxMana,
+    AddManaRegen,
+    DecreaseManaRegen,
+
 }

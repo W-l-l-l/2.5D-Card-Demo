@@ -15,6 +15,26 @@ public class Character_CardBag : MonoBehaviour
     {
         return cardDeck.handPile;
     }
+    public CardRuntime GetHandCardByIndex(int i)
+    {
+        return cardDeck.handPile[i];
+    }
+    public List<CardRuntime> GetDrawCard()
+    {
+        return cardDeck.drawPile;
+    }
+    public CardRuntime GetDrawCardByIndex(int i)
+    {
+        return cardDeck.drawPile[i];
+    }
+    public List<CardRuntime> GetDiscardCard()
+    {
+        return cardDeck.discardPile;
+    }
+    public CardRuntime GetDiscardCardByIndex(int i)
+    {
+        return cardDeck.discardPile[i];
+    }
     public void DrawCards(int count)
     {
         cardDeck.DrawCards(count);

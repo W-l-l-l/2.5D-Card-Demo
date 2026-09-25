@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 5093414656390892016}
   - component: {fileID: 3349413706357002106}
   - component: {fileID: 7018845211383607887}
+  - component: {fileID: 6940510046101009456}
   m_Layer: 5
   m_Name: enemyPrefab
   m_TagString: Untagged
@@ -64,6 +65,7 @@ MonoBehaviour:
   stats: {fileID: 5093414656390892016}
   health: {fileID: 3349413706357002106}
   mana: {fileID: 7018845211383607887}
+  bag: {fileID: 6940510046101009456}
   CharacterName: enemy
   Avatar: {fileID: 0}
   cardDeckSO: {fileID: 11400000, guid: 508c6180f28307c4aa7df5cbf6e10b7b, type: 2}
@@ -191,6 +193,19 @@ MonoBehaviour:
   stats: {fileID: 5093414656390892016}
   manaBar: {fileID: 1395421634819872882}
   currentMana: 0
+--- !u!114 &6940510046101009456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3701969931228238617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28fa97562e82d1d42b2a5544c3010693, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Character_Bag
+  items: []
 --- !u!1 &7197335670171556979
 GameObject:
   m_ObjectHideFlags: 0

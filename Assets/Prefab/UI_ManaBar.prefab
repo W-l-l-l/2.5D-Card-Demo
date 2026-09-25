@@ -340,12 +340,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_HealthBar
   owner: {fileID: 0}
-  MaxHealth: 100
-  CurrentHealth: 100
+  MaxValue: 100
+  CurrentValue: 100
   animationSpeed: 3
   topBar: {fileID: 179089350585595395}
   bottomBar: {fileID: 4214192349486029956}
-  HP_text: {fileID: 7467841737016422281}
+  Value_text: {fileID: 7467841737016422281}
 --- !u!1 &5127319904834693157
 GameObject:
   m_ObjectHideFlags: 0

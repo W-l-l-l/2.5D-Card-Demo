@@ -20,7 +20,7 @@ MonoBehaviour:
   cardMainType: 0
   elementType: 1
   cardQuality: 0
-  baseCost: 1
+  baseCost: 16
   baseMultiplier: 1.6
   hitCount: 1
   cardExitTag: 0
@@ -35,6 +35,12 @@ MonoBehaviour:
   - effectType: 8
     value: 0
     buffSO: {fileID: 0}
+    AddBuffStackCount: 0
+    removeStatusId: 0
+    removeBuffStackCount: 0
+  - effectType: 10
+    value: 0
+    buffSO: {fileID: 11400000, guid: 02872fad236c4896acfc5baf835fd527, type: 2}
     AddBuffStackCount: 0
     removeStatusId: 0
     removeBuffStackCount: 0
