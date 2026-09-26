@@ -94,7 +94,7 @@ public class Character_Buff : MonoBehaviour
     private void ExecuteStatusEffect(StatusRuntime status)
     {
         var def = status.buffSO;
-        float totalValue = def.baseEffectMultiplier * status.Stacks;
+        float totalValue = status.Stacks;       // 周期伤害改用层数, 不再读 baseEffectMultiplier
         switch (def.effectType)
         {
             case EffectType.DamageToSelf:
@@ -112,65 +112,76 @@ public class Character_Buff : MonoBehaviour
         switch (buffSO.effectType)
         {
             case EffectType.AddMaxHp:
-                owner.stats.statGroup.maxHp.AddModifier(buffSO.baseEffectMultiplier, buffSO.statusName);
+                Apply(owner.stats.statGroup.maxHp, buffSO, +1f);
                 owner.health.RefreshMax();
                 break;
             case EffectType.DecreaseMaxHp:
-                owner.stats.statGroup.maxHp.AddModifier(-buffSO.baseEffectMultiplier, buffSO.statusName);
+                Apply(owner.stats.statGroup.maxHp, buffSO, -1f);
                 owner.health.RefreshMax();
                 break;
 
             case EffectType.AddAttack:
-                owner.stats.statGroup.attack.AddModifier(buffSO.baseEffectMultiplier, buffSO.statusName);
+                Apply(owner.stats.statGroup.attack, buffSO, +1f);
                 break;
             case EffectType.DecreaseAttack:
-                owner.stats.statGroup.attack.AddModifier(-buffSO.baseEffectMultiplier, buffSO.statusName);
+                Apply(owner.stats.statGroup.attack, buffSO, -1f);
                 break;
 
             case EffectType.AddDefence:
-                owner.stats.statGroup.defence.AddModifier(buffSO.baseEffectMultiplier, buffSO.statusName);
+                Apply(owner.stats.statGroup.defence, buffSO, +1f);
                 break;
             case EffectType.DecreaseDefence:
-                owner.stats.statGroup.defence.AddModifier(-buffSO.baseEffectMultiplier, buffSO.statusName);
+                Apply(owner.stats.statGroup.defence, buffSO, -1f);
                 break;
 
             case EffectType.AddSpeed:
-                owner.stats.statGroup.speed.AddModifier(buffSO.baseEffectMultiplier, buffSO.statusName);
+                Apply(owner.stats.statGroup.speed, buffSO, +1f);
                 break;
             case EffectType.DecreaseSpeed:
-                owner.stats.statGroup.speed.AddModifier(-buffSO.baseEffectMultiplier, buffSO.statusName);
+                Apply(owner.stats.statGroup.speed, buffSO, -1f);
                 break;
 
             case EffectType.AddCritChance:
-                owner.stats.statGroup.critChance.AddModifier(buffSO.baseEffectMultiplier, buffSO.statusName);
+                Apply(owner.stats.statGroup.critChance, buffSO, +1f);
                 break;
             case EffectType.DecreaseCritChance:
-                owner.stats.statGroup.critChance.AddModifier(-buffSO.baseEffectMultiplier, buffSO.statusName);
+                Apply(owner.stats.statGroup.critChance, buffSO, -1f);
                 break;
 
             case EffectType.AddCritDamage:
-                owner.stats.statGroup.critDamage.AddModifier(buffSO.baseEffectMultiplier, buffSO.statusName);
+                Apply(owner.stats.statGroup.critDamage, buffSO, +1f);
                 break;
             case EffectType.DecreaseCritDamage:
-                owner.stats.statGroup.critDamage.AddModifier(-buffSO.baseEffectMultiplier, buffSO.statusName);
+                Apply(owner.stats.statGroup.critDamage, buffSO, -1f);
                 break;
 
             case EffectType.AddMaxMana:
-                owner.stats.statGroup.maxMana.AddModifier(buffSO.baseEffectMultiplier, buffSO.statusName);
+                Apply(owner.stats.statGroup.maxMana, buffSO, +1f);
                 owner.mana.RefreshMax();
                 break;
             case EffectType.DecreaseMaxMana:
-                owner.stats.statGroup.maxMana.AddModifier(-buffSO.baseEffectMultiplier, buffSO.statusName);
+                Apply(owner.stats.statGroup.maxMana, buffSO, -1f);
                 owner.mana.RefreshMax();
                 break;
 
             case EffectType.AddManaRegen:
-                owner.stats.statGroup.manaRegen.AddModifier(buffSO.baseEffectMultiplier, buffSO.statusName);
+                Apply(owner.stats.statGroup.manaRegen, buffSO, +1f);
                 break;
             case EffectType.DecreaseManaRegen:
-                owner.stats.statGroup.manaRegen.AddModifier(-buffSO.baseEffectMultiplier, buffSO.statusName);
+                Apply(owner.stats.statGroup.manaRegen, buffSO, -1f);
                 break;
         }
+    }
+
+    /// 同时挂两条通道: 百分比与绝对值, 各非 0 才挂
+    private static void Apply(Stat target, BuffSO buff, float sign)
+    {
+        string src = buff.statusName;
+        float percent = buff.baseEffectMultiplier * sign;
+        float flat = buff.baseEffectValue * sign;
+
+        if (percent != 0f) target.AddModifier(percent, src, StatModifierKind.Percent);
+        if (flat != 0f) target.AddModifier(flat, src, StatModifierKind.Flat);
     }
 
     private void RemoveStatModifierByType(BuffSO buffSO)

@@ -31,5 +31,7 @@ public class Stat_Group
         critDamage.SetBaseValue(stat_SetupSO.critDamage);
         maxMana.SetBaseValue(stat_SetupSO.maxMana);
         manaRegen.SetBaseValue(stat_SetupSO.manaRegen);
+
+        speed.SetMin(1f);           // 速度下限 1, 防止 10000 / speed 除零
     }
 }

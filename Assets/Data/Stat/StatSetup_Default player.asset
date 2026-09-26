@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c63eaa581fbd49e4f9fe1e69bd3827bd, type: 3}
   m_Name: StatSetup_Default player
   m_EditorClassIdentifier: Assembly-CSharp::Stat_SetupSO
-  maxHp: 100
+  maxHp: 1000
   attack: 10
   defense: 10
   speed: 100

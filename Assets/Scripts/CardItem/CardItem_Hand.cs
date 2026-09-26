@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -7,19 +7,19 @@ public class CardItem_Hand : CardItem, IPointerEnterHandler, IPointerExitHandler
 {
     private HandCardItemContainer handContainer;
 
-    private CharacterContainer playerCharacter;
-    private CharacterContainer enemyCharacter;
-
     private bool isDragging;
     public bool isExiting;
-    private bool isAuto;
+    private bool isAutoFlying;
 
-    [Header("¸úËæÊ±¶¯»­")]
+    [Header("è·Ÿéšæ—¶åŠ¨ç”»")]
     [Range(0.1f, 1f)]
     [SerializeField] private float smallScale;
     [Range(1f, 1.5f)]
     [SerializeField] private float bigScale;
     [SerializeField] private float dividerY;
+
+    private readonly List<Character> highlighted = new List<Character>();
+
 
     protected override void Awake()
     {
@@ -35,16 +35,46 @@ public class CardItem_Hand : CardItem, IPointerEnterHandler, IPointerExitHandler
         {
             FollowMouse();
         }
-        else if (isAuto)
+        else if (isAutoFlying)
         {
             SetSacleByPos(transform.position);
         }
     }
     public void ExitHand()
     {
-        //Àë³¡¶¯»­
+        //ç¦»åœºåŠ¨ç”»
         isExiting = true;
         Destroy(gameObject);
+    }
+    private void ShowTarget()
+    {
+        Character applier = handContainer.owner;
+        if (applier == null) return;
+
+        List<Character> candidates = CardTargetRules.GetCandidates(
+            cardItemSO.cardTarget, applier, handContainer.playerCharacter, handContainer.enemyCharacter);
+
+        if (SameSet(candidates, highlighted)) return;
+
+        ClearTargetHighlight();
+        for (int i = 0; i < candidates.Count; i++)
+        {
+            candidates[i].BeChoosen();
+            highlighted.Add(candidates[i]);
+        }
+    }
+    private void ClearTargetHighlight()
+    {
+        for (int i = 0; i < highlighted.Count; i++)
+            if (highlighted[i] != null) highlighted[i].UnBeChoosen();
+        highlighted.Clear();
+    }
+
+    private static bool SameSet(List<Character> a, List<Character> b)
+    {
+        if (a.Count != b.Count) return false;
+        for (int i = 0; i < a.Count; i++) if (a[i] != b[i]) return false;
+        return true;
     }
     private void FollowMouse()
     {
@@ -71,13 +101,6 @@ public class CardItem_Hand : CardItem, IPointerEnterHandler, IPointerExitHandler
 
     }
 
-    public override void Init(CardRuntime cardRuntime, int index = 0)
-    {
-        base.Init(cardRuntime, index);
-
-        playerCharacter = handContainer.playerCharacter;
-        enemyCharacter = handContainer.enemyCharacter;
-    }
     public void Refresh(Vector2 Pos, int index)
     {
         originalPos = Pos;
@@ -105,7 +128,7 @@ public class CardItem_Hand : CardItem, IPointerEnterHandler, IPointerExitHandler
             tween.Card_UnBeChoosen_Tween();
         }
     }
-   
+
     public void OnPointerDown(PointerEventData eventData)
     {
         if (isExiting) return;
@@ -117,6 +140,7 @@ public class CardItem_Hand : CardItem, IPointerEnterHandler, IPointerExitHandler
                 handContainer.isDragging = true;
                 tween.SetTargetScale(1.5f);
                 UnshowTooltip();
+                ShowTarget();
             }
         }
         if (eventData.button == PointerEventData.InputButton.Right)
@@ -133,15 +157,23 @@ public class CardItem_Hand : CardItem, IPointerEnterHandler, IPointerExitHandler
 
         TryToUseCard();
     }
-    private void BackToHand()
+    public void BackToHand()
     {
+        ClearTargetHighlight();
         isDragging = false;
         handContainer.isDragging = false;
         tween.SetTargetScale(1f);
         tween.SetTargetPosition(originalPos);
     }
+    /// <summary>å¤–éƒ¨å¼ºåˆ¶å–æ¶ˆæ‹–æ‹½ï¼ˆå¦‚åˆ‡æ¢è‡ªåŠ¨æ¨¡å¼æ—¶ï¼‰ï¼šä»…å¯¹æ­£åœ¨æ‹–åŠ¨çš„å¡ç”Ÿæ•ˆï¼Œé¿å…é«˜äº®æ®‹ç•™ã€‚</summary>
+    public void CancelDrag()
+    {
+        if (!isDragging) return;
+        BackToHand();
+    }
     public void CardEffected(Character receiver)
     {
+        ClearTargetHighlight();
         handContainer.RemoveCard(this);
         if (handContainer != null) handContainer.ResetAllCard();
         isDragging = false;
@@ -149,19 +181,41 @@ public class CardItem_Hand : CardItem, IPointerEnterHandler, IPointerExitHandler
 
         BattleManager.instance.singleToSingle(handContainer.owner, receiver, cardRuntime);
     }
-    public IEnumerator TryToUseCard_Enemy(Character receiver)
+    /// <summary>
+    /// è‡ªåŠ¨å‡ºç‰Œï¼ˆç©å®¶ä¸æ•Œæ–¹å…±ç”¨ï¼‰ã€‚å—ä½“å–è‡ªå¡ç‰Œè‡ªèº« cardTarget å†³å®šçš„å€™é€‰æ± ç¬¬ä¸€ä½ï¼š
+    /// SingleAlly / AllAllies / Self -> å·±æ–¹ï¼›SingleEnemy / AllEnemies -> å¯¹æ–¹ã€‚
+    /// </summary>
+    public IEnumerator TryToUseCard_Auto()
     {
         if (isExiting) yield break;
+
+        Character applier = handContainer.owner;
+        if (applier == null) yield break;
+
+        List<Character> pool = CardTargetRules.GetCandidates(
+            cardItemSO.cardTarget, applier, handContainer.playerCharacter, handContainer.enemyCharacter);
+
+        if (pool.Count == 0) yield break;                       // æ— åˆæ³•ç›®æ ‡ï¼šä¸é£ã€ä¸å¼¹å›
+
+        Character receiver = pool[0];
 
         RectTransform parent = (RectTransform)rect.parent;
         Vector2 target = UIRectHelper.GetAnchoredPosToReach(rect, receiver.rect, parent);
 
         tween.SetTargetPosition(target);
-        isAuto = true;
+        isAutoFlying = true;
 
-        while (Vector2.Distance(rect.anchoredPosition, target) > 0.5f) yield return null;
-        isAuto = false;
-        TryToUseCard(receiver);     
+        int guard = 0;
+        while (true)
+        {
+            if (rect == null) { isAutoFlying = false; yield break; }  // å¡ç‰Œè¢«ä¸­é€”é”€æ¯
+            if (Vector2.Distance(rect.anchoredPosition, target) <= 0.5f) break;
+            if (++guard > 300) break;                               // çº¦ 5 ç§’å…œåº•
+            yield return null;
+        }
+
+        isAutoFlying = false;
+        TryToUseCard(receiver);
     }
     public bool TryToUseCard(Character picked = null)
     {
@@ -170,80 +224,31 @@ public class CardItem_Hand : CardItem, IPointerEnterHandler, IPointerExitHandler
         Character applier = handContainer.owner;
         if (applier == null) return false;
 
-        // ¢Ù ÁéÁ¦Õ¢£¨Ë«·½¹²ÓÃ£©
         if (applier.mana.currentMana < cardRuntime.RuntimeCost)
         {
             BackToHand();
-            Debug.LogWarning($"[Card] {applier.CharacterName} ÁéÁ¦²»×ã£¬{cardItemSO.cardName} Î´´ò³ö");
+            Debug.LogWarning($"[Card] {applier.CharacterName} çµåŠ›ä¸è¶³ï¼Œ{cardItemSO.cardName} æœªæ‰“å‡º");
             return false;
         }
 
-        // ¢Ú ÕóÓªÓÉ isPlayer ·´ÍÆ£¨²»ÔÙÓ²±àÂë£©
-        CharacterContainer allies = applier.isPlayer ? handContainer.playerCharacter : handContainer.enemyCharacter;
-        CharacterContainer foes = applier.isPlayer ? handContainer.enemyCharacter : handContainer.playerCharacter;
+        List<Character> targets = CardTargetRules.Resolve(
+            rect, cardItemSO.cardTarget, applier,
+            handContainer.playerCharacter, handContainer.enemyCharacter, picked);
 
-        // ¢Û Ä¿±ê½âÎö ¡ª¡ª È«º¯ÊıÎ¨Ò»µÄ·Ö²æµã
-        List<Character> targets = ResolveTargets(cardItemSO.cardTarget, allies, foes, picked);
         if (targets.Count == 0)
         {
-            BackToHand();            // ¡û ĞŞµô"Î´ÃüÖĞÕ³Êó±ê"
+            BackToHand();
             return false;
         }
 
-        // ¢Ü ÏÈÊÕ¼¯ºó½áËã£¨CardEffected ÄÚ²¿»á Destroy ×Ô¼º£©
         for (int i = 0; i < targets.Count; i++) CardEffected(targets[i]);
 
         applier.CostMana(cardRuntime.RuntimeCost);
         return true;
     }
 
-    private List<Character> ResolveTargets(TargetType type, CharacterContainer allies,
-                                           CharacterContainer foes, Character picked)
+    private void OnDestroy()
     {
-        var result = new List<Character>();
-        bool byAI = picked != null;
-
-        switch (type)
-        {
-            case TargetType.SingleAlly:
-                if (byAI) { if (allies.characters.Contains(picked) && !picked.isDeaded) result.Add(picked); }
-                else { FirstOverlapHit(allies, result); }
-                break;
-
-            case TargetType.SingleEnemy:
-                if (byAI) { if (foes.characters.Contains(picked) && !picked.isDeaded) result.Add(picked); }
-                else { FirstOverlapHit(foes, result); }
-                break;
-
-            case TargetType.AllAllies:
-                if (!byAI && !UIRectHelper.IsRectOverlap(rect, allies.rect)) break;  // Íæ¼ÒĞèÍÏÈëÕóÓªÇø
-                AddAllAlive(allies, result);
-                break;
-
-            case TargetType.AllEnemies:
-                if (!byAI && !UIRectHelper.IsRectOverlap(rect, foes.rect)) break;
-                AddAllAlive(foes, result);
-                break;
-        }
-        return result;
-    }
-
-    private void FirstOverlapHit(CharacterContainer side, List<Character> result)
-    {
-        for (int i = 0; i < side.rectTransforms.Count; i++)
-        {
-            if (side.characters[i].isDeaded) continue;
-            if (UIRectHelper.IsRectOverlap(rect, side.rectTransforms[i]))
-            {
-                result.Add(side.characters[i]);
-                return;
-            }
-        }
-    }
-
-    private void AddAllAlive(CharacterContainer side, List<Character> result)
-    {
-        for (int i = 0; i < side.characters.Count; i++)
-            if (!side.characters[i].isDeaded) result.Add(side.characters[i]);
+        ClearTargetHighlight();
     }
 }

@@ -31,10 +31,11 @@ public class CardDeckRuntime
         // 开局洗牌
         ShuffleDrawPile();
     }
+    public void CreateCardToHand(CardRuntime card)
+    {
+        handPile.Add(card);
+    }
 
-    /// <summary>
-    /// 洗牌
-    /// </summary>
     public void ShuffleDrawPile()
     {
         for (int i = drawPile.Count - 1; i > 0; i--)
@@ -44,9 +45,6 @@ public class CardDeckRuntime
         }
     }
 
-    /// <summary>
-    /// 抽N张牌，牌库空了自动洗弃牌堆进牌库
-    /// </summary>
     public void DrawCards(int count)
     {
         for (int i = 0; i < count; i++)
@@ -89,7 +87,7 @@ public class CardDeckRuntime
     }
 
     /// <summary>
-    /// 放逐卡牌（手牌→放逐堆）
+    /// 放逐卡牌（手牌->放逐堆）
     /// </summary>
     public void ExileCard(CardRuntime card)
     {

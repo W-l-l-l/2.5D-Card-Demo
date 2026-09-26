@@ -18,13 +18,27 @@ public class BattleManager : Singleton<BattleManager>
 
     [SerializeField] public UI_Canvas_Info_All Canvas_Info;
 
+    [Header("按钮")]
     [SerializeField] private GameObject Button_NextTurn;
+    [SerializeField] private GameObject Button_DrawPile;
+    [SerializeField] private GameObject Button_DiscardPile;
 
-    private bool enemyActing;
+    private bool autoActing;              // 有自动协程正在运行（重入闸门）
+    private bool autoMode;                // 玩家侧是否开启自动模式
+    private bool autoCancelRequested;     // 软取消：当前这张牌走完后退出自动
+    private Coroutine autoRoutine;
 
     protected override void Awake()
     {
         base.Awake();
+    }
+    private void OnEnable()
+    {
+        EventCenter.AutoModeToggleRequestEvent += OnAutoModeToggleRequest;
+    }
+    private void OnDisable()
+    {
+        EventCenter.AutoModeToggleRequestEvent -= OnAutoModeToggleRequest;
     }
     private void Start()
     {
@@ -51,12 +65,19 @@ public class BattleManager : Singleton<BattleManager>
 
         if (TryEndBattle()) return;
 
-        handCardItemContainer.SetInputEnabled(owner.isPlayer);
-        if (!owner.isPlayer) StartCoroutine(EnemyTurnRoutine(owner));
+        bool auto = !owner.isPlayer || autoMode;   // 敌方恒自动；玩家看自动开关
+
+        handCardItemContainer.SetInputEnabled(!auto);
+
+        if (auto)
+        {
+            SwitchButtonState(false);
+            StartAutoRoutine(owner);
+        }
     }
     public void NextTurn()
     {
-        if (enemyActing) return;
+        if (autoActing) return;
 
         character_ThisTurn.buff.TickAllStatus(false);
         turnOrderItemContainer.Refresh_view();
@@ -68,36 +89,102 @@ public class BattleManager : Singleton<BattleManager>
 
         StartTurnOfOwner(character_ThisTurn);
     }
-    private IEnumerator EnemyTurnRoutine(Character enemy)
+    /// <summary>启动自动出牌。重入闸门：上一个协程还在收尾时拒绝启动，
+    /// 避免双协程遍历同一批手牌、把同一张牌飞两次。</summary>
+    private void StartAutoRoutine(Character actor)
     {
-        enemyActing = true;
-        Button_NextTurn.SetActive(false);
-        yield return new WaitForSeconds(0.6f);
-
-        Character target = playerContainer.characters.FirstOrDefault(c => !c.isDeaded);
-        if (target == null) { EndEnemyAction(); yield break; }
-
-        // 阶段 1：手写策略 —— 只打第一张付得起的牌（阶段 2 换成 chooseAction）
-        CardItem_Hand card = handCardItemContainer.handCards
-            .FirstOrDefault(c => c != null
-                              && c.cardRuntime.RuntimeCost <= enemy.mana.currentMana);
-
-        if (card != null)
-        {
-            yield return card.TryToUseCard_Enemy(target); 
-            yield return new WaitForSeconds(0.5f); 
-        }
-
-        EndEnemyAction();
+        if (autoActing || autoRoutine != null) return;
+        autoCancelRequested = false;
+        autoRoutine = StartCoroutine(AutoTurnRoutine(actor));
     }
 
-    private void EndEnemyAction()
+    /// <summary>自动出牌协程（玩家与敌方共用）。暂停采用软取消：
+    /// 只在"一张牌开始前"与"攻防间隔期"读标志位，当前这张牌的飞行演出必定完整走完。</summary>
+    private IEnumerator AutoTurnRoutine(Character actor)
     {
-        enemyActing = false;
+        autoActing = true;
+        autoCancelRequested = false;
+        SwitchButtonState(false);                       // 演出期间按钮不可点
+        yield return new WaitForSeconds(0.6f);
+
+        CharacterContainer foes = actor.isPlayer ? enemyContainer : playerContainer;
+        List<CardItem_Hand> handOrder = new List<CardItem_Hand>(handCardItemContainer.handCards);
+
+        bool cancelled = false;
+        foreach (CardItem_Hand card in handOrder)
+        {
+            if (autoCancelRequested) { cancelled = true; break; }   // 检查点一：下一张牌开始前
+            if (card == null || card.isExiting) continue;
+            if (card.cardRuntime.RuntimeCost > actor.mana.currentMana) continue;
+            if (foes.characters.All(c => c.isDeaded)) break;        // 对手已全灭：不再出牌
+
+            yield return card.TryToUseCard_Auto();                  // 这张牌完整走完（不可中断段）
+
+            if (autoCancelRequested) { cancelled = true; break; }   // 检查点二：间隔期点了暂停
+            yield return new WaitForSeconds(0.5f);
+
+            if (CheckBattleResult() != BattleResult.BattleContinue) break;
+        }
+
+        autoActing = false;
+        autoRoutine = null;
+        autoCancelRequested = false;
+
+        if (cancelled)
+        {
+            ResumePlayerControl(actor);
+            // 收尾期间玩家又把自动打开了：立刻重启，避免"按钮亮着但已退出自动"的不一致
+            if (autoMode && actor.isPlayer) TryStartAutoForCurrentTurn();
+        }
+        else
+        {
+            EndAutoAction(actor);
+        }
+    }
+
+    /// <summary>暂停自动：交还输入权，留在当前角色回合（不推进回合）。</summary>
+    private void ResumePlayerControl(Character actor)
+    {
+        handCardItemContainer.SetInputEnabled(true);
+        SwitchButtonState(true);
+        Debug.Log($"[Auto] 交还 {actor.CharacterName} 的控制权");
+    }
+
+    /// <summary>自动开关请求。状态归 BattleManager，翻转后回推事件给按钮刷显示。</summary>
+    private void OnAutoModeToggleRequest()
+    {
+        autoMode = !autoMode;
+        EventCenter.CallAutoModeChangedEvent(autoMode);
+
+        if (autoMode)
+        {
+            TryStartAutoForCurrentTurn();
+        }
+        else
+        {
+            // 软取消：仅当确实有自动协程在跑、且跑的是玩家回合时才请求中断
+            autoCancelRequested = autoActing && character_ThisTurn != null && character_ThisTurn.isPlayer;
+        }
+    }
+
+    private void TryStartAutoForCurrentTurn()
+    {
+        if (autoActing || autoRoutine != null) return;                          // 上一个还在收尾：拒绝重入
+        if (character_ThisTurn == null || !character_ThisTurn.isPlayer) return; // 只在玩家回合接管
+        if (CheckBattleResult() != BattleResult.BattleContinue) return;         // 战斗已结束
+
+        handCardItemContainer.CancelDrag();     // 玩家可能正拖着一张牌
+        handCardItemContainer.SetInputEnabled(false);
+        SwitchButtonState(false);
+        StartAutoRoutine(character_ThisTurn);
+    }
+
+    private void EndAutoAction(Character actor)
+    {
         handCardItemContainer.owner.cardBag.HandToDiscard();  // 数据：手牌进弃牌区
         handCardItemContainer.ClearHandCard();                // 表现：清空手牌 UI
         handCardItemContainer.SetInputEnabled(true);          // 交还输入权
-        Button_NextTurn.SetActive(true);
+        SwitchButtonState(true);
         NextTurn();                                           // 自动轮转
     }
     private bool TryEndBattle()
@@ -117,6 +204,12 @@ public class BattleManager : Singleton<BattleManager>
         {
             Debug.Log("敌人胜利！");
         }
+    }
+    private void SwitchButtonState(bool isActive)
+    {
+        Button_NextTurn.SetActive(isActive);
+        Button_DrawPile.SetActive(isActive);
+        Button_DiscardPile.SetActive(isActive);
     }
     public void singleToSingle(Character applier,Character receiver,CardRuntime cardRuntime)
     {
@@ -178,6 +271,11 @@ public class BattleManager : Singleton<BattleManager>
                 //        applier.cardBag.DiscardCard((int)effectData.value);
                 //        continue;
                 //    }
+                case EffectType.AddCardToHand_Self:
+                    {
+                        handCardItemContainer.CreateCardToHand(effectData.cardRuntime);
+                        continue;
+                    }
             }
         }
         BattleResult result = CheckBattleResult();

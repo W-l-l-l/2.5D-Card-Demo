@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 30
   cardName: "\u56DE\u6625\u5492"
-  description: "\u6728\u7CFB\u666E\u901A\u6280\u80FD\u724C\uFF0C\u56DE\u590D\u81EA\u8EAB\u6700\u5927\u751F\u547D
-    15%\u3002"
+  description: "\u6728\u7CFB\u666E\u901A\u6280\u80FD\u724C\uFF0C\u56DE\u590D\u76EE\u6807\u751F\u547D"
   cardArt: {fileID: 1815423734, guid: a9ca9a41598dd2e44b125928045c518f, type: 3}
   frameSprite: {fileID: -2005423916, guid: 0e76710c5bf12bc4889fc4a5551002d4, type: 3}
   cardMainType: 1
@@ -27,8 +26,8 @@ MonoBehaviour:
   cardExitTag: 0
   cardTarget: 0
   effectDatas:
-  - effectType: 3
-    value: 0.15
+  - effectType: 2
+    value: 20
     buffSO: {fileID: 0}
     AddBuffStackCount: 0
     removeStatusId: 0

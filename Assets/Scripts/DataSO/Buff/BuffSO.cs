@@ -30,6 +30,7 @@ public class BuffSO : ScriptableObject
     public bool reduceStackAfterTick;
 
     public float baseEffectMultiplier;
+    public float baseEffectValue;
     public EffectType effectType;
 }
 

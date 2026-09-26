@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86ffc0df9a1c9db41b6c0614384f1f42, type: 3}
+  m_Name: Deck_Enemy_Cultivator
+  m_EditorClassIdentifier: Assembly-CSharp::CardDeckSO
+  deckName: "\u4FEE\u58EB \u00B7 \u6C61\u67D3\u7EC4"
+  cardList:
+  - {fileID: 11400000, guid: bc336f8e90f4471aa13299499a9cb75c, type: 2}
+  - {fileID: 11400000, guid: bc336f8e90f4471aa13299499a9cb75c, type: 2}
+  - {fileID: 11400000, guid: bc336f8e90f4471aa13299499a9cb75c, type: 2}
+  - {fileID: 11400000, guid: ca62f0f895dc469abde19d32ebecb7b7, type: 2}
+  - {fileID: 11400000, guid: ca62f0f895dc469abde19d32ebecb7b7, type: 2}
+  - {fileID: 11400000, guid: 240e7a78940a49d2a96a45b73f68d7c5, type: 2}
+  - {fileID: 11400000, guid: 240e7a78940a49d2a96a45b73f68d7c5, type: 2}
+  - {fileID: 11400000, guid: ae72c1f7ddc647499a801124d0c70aa4, type: 2}
+  - {fileID: 11400000, guid: ae72c1f7ddc647499a801124d0c70aa4, type: 2}
+  - {fileID: 11400000, guid: 14665187e2cd415cb2c2f087523f25b7, type: 2}
+  - {fileID: 11400000, guid: 14665187e2cd415cb2c2f087523f25b7, type: 2}
+  - {fileID: 11400000, guid: 7cc89a8e3d08405f881ca922a3a260d3, type: 2}
+  - {fileID: 11400000, guid: 7cc89a8e3d08405f881ca922a3a260d3, type: 2}
+  - {fileID: 11400000, guid: b6d3ded58237466f9a0e122427b4fcb3, type: 2}
+  - {fileID: 11400000, guid: b6d3ded58237466f9a0e122427b4fcb3, type: 2}
+  - {fileID: 11400000, guid: 82b727d349f6403a90b6ab99b09465ee, type: 2}
+  - {fileID: 11400000, guid: 7ff0cba904aa4c7b83c0003dd43bdcc7, type: 2}
+  - {fileID: 11400000, guid: 7ff0cba904aa4c7b83c0003dd43bdcc7, type: 2}
+  - {fileID: 11400000, guid: 1f1c27c1ef334010b631485fc3588245, type: 2}
+  - {fileID: 11400000, guid: 1f1c27c1ef334010b631485fc3588245, type: 2}

@@ -43,7 +43,7 @@ public class CardEffectData
     [Tooltip("基础数值：伤害、治疗、护盾、抽牌数量等")]
     public float value;
 
-    [Tooltip("【仅 ApplyStatus】要施加的状态配置")]
+    [Header("ApplyStatus要施加的buff")]
     public BuffSO buffSO;
     public int AddBuffStackCount;
 
@@ -52,6 +52,8 @@ public class CardEffectData
     public StatusId removeStatusId;
     public int removeBuffStackCount;
 
+    [Header("增加卡牌")]
+    public CardRuntime cardRuntime;
     // 后续可以继续加：卡牌状态SO、触发的效果索引等
 }
 

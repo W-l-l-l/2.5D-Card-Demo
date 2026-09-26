@@ -182,6 +182,26 @@ public class HandCardItemContainer : MonoBehaviour
 
         ApplyCardPositions();
     }
+    public void CreateCardToHand(CardRuntime cardRuntime)
+    {
+        CardItem_Hand cardItem = Instantiate(cardItemPrefab, transform).GetComponent<CardItem_Hand>();
+        cardItem.Init(cardRuntime);
+
+        cards.Add(cardItem);
+        owner.cardBag.cardDeck.CreateCardToHand(cardRuntime);
+
+        ApplyCardPositions();
+    }
+    /// <summary>取消手牌区所有拖拽状态（切换自动模式时调用，防止拖拽/高亮残留）。</summary>
+    public void CancelDrag()
+    {
+        if (!isDragging) return;
+        isDragging = false;
+        for (int i = 0; i < cards.Count; i++)
+        {
+            if (cards[i] != null) cards[i].CancelDrag();
+        }
+    }
     public void RemoveCard(CardItem_Hand card)
     {
         if (cards.Remove(card))

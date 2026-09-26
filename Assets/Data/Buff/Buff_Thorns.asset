@@ -24,4 +24,4 @@ MonoBehaviour:
   tickOnBeAttack: 1
   reduceStackAfterTick: 0
   baseEffectMultiplier: 0.30
-  effectType: 19
+  effectType: 26

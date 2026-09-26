@@ -52,7 +52,7 @@ public class CardItem_View : MonoBehaviour
         CardFrame.sprite = so.frameSprite;
         CardNameText.text = so.cardName;
         CardDescText.text = so.description;
-        CardCostText.text = so.baseMultiplier.ToString("F1");
+        CardCostText.text = "灵力消耗：" + so.baseCost.ToString();
         CardIndexText.text = (cardItem.index + 1).ToString();
 
         SetHighlight(false);

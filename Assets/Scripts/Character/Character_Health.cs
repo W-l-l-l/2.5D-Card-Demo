@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public class Character_Health : MonoBehaviour
 {
+    private Character owner;
     [SerializeField] private Character_Stats stats;
 
     [SerializeField] private UI_Bar healthBar;
@@ -15,6 +16,10 @@ public class Character_Health : MonoBehaviour
 
     public bool isDeaded;
 
+    private void Awake()
+    {
+        owner = GetComponent<Character>();
+    }
     private void Start()
     {
         currentHealth = stats.statGroup.maxHp.GetValue();
@@ -25,10 +30,13 @@ public class Character_Health : MonoBehaviour
     {
         if (isDeaded)
             return;
-
         float finalDamage = applier.stats.statGroup.attack.GetValue() *
-            cardRuntime.cardItemSO.baseMultiplier *
-           (1 - (stats.statGroup.defence.GetValue() / (stats.statGroup.defence.GetValue() + ArmorFormulaConstant)));
+                cardRuntime.cardItemSO.baseMultiplier *
+               (1 - (stats.statGroup.defence.GetValue() / (stats.statGroup.defence.GetValue() + ArmorFormulaConstant)));
+        if (IsCrit(applier) == true)
+        {
+            finalDamage *= applier.stats.statGroup.critDamage.GetValue() / 100f;
+        }
 
         ReduceHealth(finalDamage);
 
@@ -74,4 +82,12 @@ public class Character_Health : MonoBehaviour
         healthBar.ChangeToValue(currentHealth);     
     }
 
+    private bool IsCrit(Character applier)
+    {
+        if (applier == null) return false;
+        float chance = applier.stats.statGroup.critChance.GetValue();
+        if (chance <= 0f) return false;
+        if (chance >= 100f) return true;
+        return Random.Range(0f, 100f) < chance;
+    }
 }

@@ -70,6 +70,7 @@ MonoBehaviour:
   Avatar: {fileID: 0}
   cardDeckSO: {fileID: 11400000, guid: 508c6180f28307c4aa7df5cbf6e10b7b, type: 2}
   statSetupSO: {fileID: 11400000, guid: db86a5a19607e534cbf5aa0735cf1b07, type: 2}
+  isPlayer: 0
 --- !u!114 &5430016384580778994
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -143,7 +144,7 @@ MonoBehaviour:
     attack:
       baseValue: 0
       modifiers: []
-    defense:
+    defence:
       baseValue: 0
       modifiers: []
     speed:

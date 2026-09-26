@@ -5,7 +5,7 @@ using UnityEngine;
 /// 一张卡的**全部卡面数据**。字段与《卡池表》《卡牌属性文档》逐一对齐。
 ///
 /// 一条纪律：**代码里不得出现任何游戏数值**。
-/// 卡号、倍率、段数、效果、词条——全在这里配，战斗内核只读不写。
+/// 卡号、倍率、段数、效果、词条--全在这里配，战斗内核只读不写。
 /// </summary>
 [CreateAssetMenu(fileName = "Card_", menuName = "沧澜界/卡牌", order = 0)]
 public class CardItemSO : ScriptableObject

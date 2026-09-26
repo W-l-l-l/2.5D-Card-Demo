@@ -33,3 +33,13 @@ MonoBehaviour:
     AddBuffStackCount: 0
     removeStatusId: 0
     removeBuffStackCount: 0
+    cardRuntime:
+      cardItemSO: {fileID: 0}
+  - effectType: 20
+    value: 0
+    buffSO: {fileID: 0}
+    AddBuffStackCount: 0
+    removeStatusId: 0
+    removeBuffStackCount: 0
+    cardRuntime:
+      cardItemSO: {fileID: 11400000, guid: d47836650afa4355bcf2b58dad1a8669, type: 2}

@@ -22,7 +22,12 @@
     // ===== 卡牌操作类（作用在卡组/手牌） =====
     DrawCard,           // 抽牌
     DiscardCard,        // 弃牌
-    AddCardToHand,      // 直接将卡牌加入手牌
+    AddCardToHand_Self,      // 直接将卡牌加入手牌
+    AddCardToDraw_Self,
+    AddCardToDiscard_Self,
+    AddCardToHand_Target,     
+    AddCardToDraw_Target,
+    AddCardToDiscard_Target,
     ExileCard,          // 放逐卡牌
     DestroyCard,        // 销毁卡牌
 
