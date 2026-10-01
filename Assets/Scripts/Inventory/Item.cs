@@ -18,7 +18,7 @@ public class Item : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler
     {
         if (isEnter)
         {
-            itemTooltip.UpdateTooltipPosition(GameInputManager.instance.MouseScreenPos);
+            itemTooltip.UpdateTooltipPosition(GameManager.Input.MouseScreenPos);
 
         }
     }

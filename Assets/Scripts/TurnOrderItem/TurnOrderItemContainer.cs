@@ -20,11 +20,11 @@ public class TurnOrderItemContainer : MonoBehaviour
 
     [SerializeField] private CharacterContainer playerContainer;
 
-    [SerializeField] private List<Character> allCharacter = new List<Character>();
+    [SerializeField] private List<Character_Battle> allCharacter = new List<Character_Battle>();
 
-    public Dictionary<Character, int> characterOrderDic = new Dictionary<Character, int>();
+    public Dictionary<Character_Battle, int> characterOrderDic = new Dictionary<Character_Battle, int>();
 
-    private Character[] sortedCharacters;
+    private Character_Battle[] sortedCharacters;
 
     private void Awake()
     {
@@ -38,7 +38,7 @@ public class TurnOrderItemContainer : MonoBehaviour
     private void Start()
     {
     }
-    public void Init(List<Character> players,List<Character> enemys)
+    public void Init(List<Character_Battle> players,List<Character_Battle> enemys)
     {
         for (int i = transform.childCount - 1; i >= 0; i--)
         {
@@ -47,7 +47,7 @@ public class TurnOrderItemContainer : MonoBehaviour
         turnOrders.Clear();
         allCharacter.Clear();
 
-        List<Character> tempChars = new List<Character>();
+        List<Character_Battle> tempChars = new List<Character_Battle>();
         tempChars.AddRange(players);
         tempChars.AddRange(enemys);
         allCharacter.AddRange(tempChars);
@@ -67,8 +67,8 @@ public class TurnOrderItemContainer : MonoBehaviour
     {
         if (sortedCharacters == null || sortedCharacters.Length == 0) return;
 
-        Character firstChar = sortedCharacters[0];
-        Character secondChar = sortedCharacters[1];
+        Character_Battle firstChar = sortedCharacters[0];
+        Character_Battle secondChar = sortedCharacters[1];
 
         float speedVal = firstChar.stats.statGroup.speed.GetValue();
         characterOrderDic[firstChar] = (int)(10000 / speedVal);
@@ -80,7 +80,7 @@ public class TurnOrderItemContainer : MonoBehaviour
 
         foreach (var kvp in characterOrderDic.ToList())
         {
-            Character ch = kvp.Key;
+            Character_Battle ch = kvp.Key;
             if (ch.isDeaded)
             {
                 characterOrderDic[ch] = 9999;
@@ -110,7 +110,7 @@ public class TurnOrderItemContainer : MonoBehaviour
             turnOrders[i].Refresh();
         }
     }
-    public Character GetFirstCharacter()
+    public Character_Battle GetFirstCharacter()
     {
         if (sortedCharacters == null || sortedCharacters.Length == 0)
             return null;
@@ -122,7 +122,7 @@ public class TurnOrderItemContainer : MonoBehaviour
             return null;
         return turnOrders[0];
     }
-    public void AddTurnOrderItem(Character character)
+    public void AddTurnOrderItem(Character_Battle character)
     {
         if (character == null) return;
         GameObject newTurnOrderItem_GameObject = Instantiate(TurnOrderItemPrefab,transform);
@@ -176,12 +176,12 @@ public class TurnOrderItemContainer : MonoBehaviour
         return targetPositions;
     }
 
-    private Dictionary<Character,int> CalculateAllOrders_Init()
+    private Dictionary<Character_Battle,int> CalculateAllOrders_Init()
     {
-        Dictionary<Character,int> Dic = new Dictionary<Character,int>();
+        Dictionary<Character_Battle,int> Dic = new Dictionary<Character_Battle,int>();
         for (int i = 0; i < allCharacter.Count; i++) 
         {
-            Character character = allCharacter[i];
+            Character_Battle character = allCharacter[i];
             if(character.isDeaded == true)
             {
                 Dic.Add(character, 9999);
@@ -194,12 +194,12 @@ public class TurnOrderItemContainer : MonoBehaviour
         SortedCharacters(Dic);
         SortedTurnOrderItems();
 
-        Character firstChar = sortedCharacters[0];
+        Character_Battle firstChar = sortedCharacters[0];
         int firstOrder = Dic[firstChar];
 
         foreach (var kvp in Dic.ToList())
         {
-            Character ch = kvp.Key;
+            Character_Battle ch = kvp.Key;
             if (ch.isDeaded)
             {
                 Dic[ch] = 9999;
@@ -210,7 +210,7 @@ public class TurnOrderItemContainer : MonoBehaviour
 
         return Dic;
     }
-    private void SortedCharacters(Dictionary<Character, int> dic)
+    private void SortedCharacters(Dictionary<Character_Battle, int> dic)
     {
         var sorted = dic
             .OrderBy(kvp => kvp.Value)
@@ -237,7 +237,7 @@ public class TurnOrderItemContainer : MonoBehaviour
         }
         turnOrders = finalTurnOrderItems;
     }
-    public void SomeItemBeChoosen(Character character)
+    public void SomeItemBeChoosen(Character_Battle character)
     {
         int index = -1;
         for (int i = 0; i < turnOrders.Count; i++)
@@ -267,7 +267,7 @@ public class TurnOrderItemContainer : MonoBehaviour
             turnOrderItem.tween.SetTargetScale(targetScale);
         }
     }
-    public void RemoveDeadCharacter(Character deadChar)
+    public void RemoveDeadCharacter(Character_Battle deadChar)
     {
         allCharacter.Remove(deadChar);
         var targetItem = turnOrders.FirstOrDefault(x => x.owner == deadChar);

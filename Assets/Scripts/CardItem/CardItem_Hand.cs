@@ -18,7 +18,7 @@ public class CardItem_Hand : CardItem, IPointerEnterHandler, IPointerExitHandler
     [SerializeField] private float bigScale;
     [SerializeField] private float dividerY;
 
-    private readonly List<Character> highlighted = new List<Character>();
+    private readonly List<Character_Battle> highlighted = new List<Character_Battle>();
 
 
     protected override void Awake()
@@ -48,10 +48,10 @@ public class CardItem_Hand : CardItem, IPointerEnterHandler, IPointerExitHandler
     }
     private void ShowTarget()
     {
-        Character applier = handContainer.owner;
+        Character_Battle applier = handContainer.owner;
         if (applier == null) return;
 
-        List<Character> candidates = CardTargetRules.GetCandidates(
+        List<Character_Battle> candidates = CardTargetRules.GetCandidates(
             cardItemSO.cardTarget, applier, handContainer.playerCharacter, handContainer.enemyCharacter);
 
         if (SameSet(candidates, highlighted)) return;
@@ -70,7 +70,7 @@ public class CardItem_Hand : CardItem, IPointerEnterHandler, IPointerExitHandler
         highlighted.Clear();
     }
 
-    private static bool SameSet(List<Character> a, List<Character> b)
+    private static bool SameSet(List<Character_Battle> a, List<Character_Battle> b)
     {
         if (a.Count != b.Count) return false;
         for (int i = 0; i < a.Count; i++) if (a[i] != b[i]) return false;
@@ -78,7 +78,7 @@ public class CardItem_Hand : CardItem, IPointerEnterHandler, IPointerExitHandler
     }
     private void FollowMouse()
     {
-        Vector2 screenMouse = GameInputManager.instance.MouseScreenPos;
+        Vector2 screenMouse = GameManager.Input.MouseScreenPos;
         RectTransform cardRect = GetComponent<RectTransform>();
         Rect parentRect = handContainer.GetComponent<RectTransform>().rect;
 
@@ -171,7 +171,7 @@ public class CardItem_Hand : CardItem, IPointerEnterHandler, IPointerExitHandler
         if (!isDragging) return;
         BackToHand();
     }
-    public void CardEffected(Character receiver)
+    public void CardEffected(Character_Battle receiver)
     {
         ClearTargetHighlight();
         handContainer.RemoveCard(this);
@@ -189,15 +189,15 @@ public class CardItem_Hand : CardItem, IPointerEnterHandler, IPointerExitHandler
     {
         if (isExiting) yield break;
 
-        Character applier = handContainer.owner;
+        Character_Battle applier = handContainer.owner;
         if (applier == null) yield break;
 
-        List<Character> pool = CardTargetRules.GetCandidates(
+        List<Character_Battle> pool = CardTargetRules.GetCandidates(
             cardItemSO.cardTarget, applier, handContainer.playerCharacter, handContainer.enemyCharacter);
 
         if (pool.Count == 0) yield break;                       // 无合法目标：不飞、不弹回
 
-        Character receiver = pool[0];
+        Character_Battle receiver = pool[0];
 
         RectTransform parent = (RectTransform)rect.parent;
         Vector2 target = UIRectHelper.GetAnchoredPosToReach(rect, receiver.rect, parent);
@@ -217,11 +217,11 @@ public class CardItem_Hand : CardItem, IPointerEnterHandler, IPointerExitHandler
         isAutoFlying = false;
         TryToUseCard(receiver);
     }
-    public bool TryToUseCard(Character picked = null)
+    public bool TryToUseCard(Character_Battle picked = null)
     {
         if (isExiting) return false;
 
-        Character applier = handContainer.owner;
+        Character_Battle applier = handContainer.owner;
         if (applier == null) return false;
 
         if (applier.mana.currentMana < cardRuntime.RuntimeCost)
@@ -231,7 +231,7 @@ public class CardItem_Hand : CardItem, IPointerEnterHandler, IPointerExitHandler
             return false;
         }
 
-        List<Character> targets = CardTargetRules.Resolve(
+        List<Character_Battle> targets = CardTargetRules.Resolve(
             rect, cardItemSO.cardTarget, applier,
             handContainer.playerCharacter, handContainer.enemyCharacter, picked);
 

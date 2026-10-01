@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32c5734c92f71d7449f0dd51d2f43d71, type: 3}
+  m_Name: "Card_906_\u6D4B\u8BD5_\u56DE\u6625"
+  m_EditorClassIdentifier: 
+  id: 906
+  cardName: "\u6D4B\u8BD5_\u56DE\u6625"
+  description: "\u6309\u65BD\u6CD5\u8005\u653B\u51FB\u529B\u56DE\u8840\u3002\u9ED8\u8BA4 100 x 0.3 = 30\u3002"
+  cardArt: {fileID: 1815423734, guid: a9ca9a41598dd2e44b125928045c518f, type: 3}
+  frameSprite: {fileID: -2005423916, guid: 0e76710c5bf12bc4889fc4a5551002d4, type: 3}
+  cardMainType: 1
+  elementType: 2
+  cardQuality: 0
+  baseCost: 10
+  cardExitTag: 0
+  cardTarget: 0
+  effectDatas:
+  - effectType: 2
+    value: 0
+    damageType: 0
+    damage_True: 0
+    damageMultiplier: 0
+    hitCount: 1
+    healType: 0
+    heal_True: 0
+    healMultiplier: 0.3
+    shieldType: 0
+    shield_True: 0
+    shieldMultiplier: 0
+    buffSO: {fileID: 0}
+    AddBuffStackCount: 0
+    removeStatusId: 0
+    removeBuffStackCount: 0
+    cardRuntime:
+      cardItemSO: {fileID: 0}

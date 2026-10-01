@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class UI_Bar : MonoBehaviour
 {
-    [SerializeField] private Character owner;
+    [SerializeField] private Character_Battle owner;
 
     public float MaxValue = 100;
     public float CurrentValue = 100;
@@ -15,6 +15,9 @@ public class UI_Bar : MonoBehaviour
     [SerializeField] private RectTransform bottomBar;
 
     [SerializeField] private TMP_Text Value_text;
+
+    [Tooltip("true = Value_text 显示传入的真值(用于不设上限的数值, 如护盾); false = 显示夹到 MaxValue 的值")]
+    [SerializeField] private bool showRawValue = false;
 
     private float fullWidth;
     private float TargetWidth => CurrentValue * fullWidth / MaxValue;
@@ -29,7 +32,7 @@ public class UI_Bar : MonoBehaviour
     {
 
     }
-    public void Init(float maxHealth,float currentHealth)
+    public void Init_Max(float maxHealth,float currentHealth)
     {
         MaxValue = maxHealth;
         CurrentValue = currentHealth;
@@ -39,10 +42,55 @@ public class UI_Bar : MonoBehaviour
         if(0 < CurrentValue && CurrentValue < 1)
         {
             Value_text.text = $"1/{(int)MaxValue:F0}";
-            ChangeValue(0);
+            ChangeValue_Max(0);
             return;
         }
         Value_text.text = $"{(int)CurrentValue:F0}/{(int)MaxValue:F0}";
+        ChangeValue_Max(0);
+    }
+    public void ChangeValue_Max(float amount)
+    {
+        CurrentValue = Mathf.Clamp(CurrentValue + amount, 0, MaxValue);
+
+        if (0 < CurrentValue && CurrentValue < 1)
+            Value_text.text = $"1/{(int)MaxValue:F0}";
+        else
+            Value_text.text = $"{(int)CurrentValue}/{(int)MaxValue}";
+        if (adjustBarWidthCoroutine != null)
+        {
+            StopCoroutine(adjustBarWidthCoroutine);
+        }
+        adjustBarWidthCoroutine = StartCoroutine(AdjustBarWidth(amount));
+    }
+    public void ChangeToValue_Max(float targetValue)
+    {
+        float amount = targetValue - CurrentValue;
+        CurrentValue = Mathf.Clamp(targetValue, 0, MaxValue);
+        if (0 < CurrentValue && CurrentValue < 1)
+            Value_text.text = $"1/{(int)MaxValue:F0}";
+        else
+            Value_text.text = $"{(int)CurrentValue}/{(int)MaxValue}";
+        if (adjustBarWidthCoroutine != null)
+        {
+            StopCoroutine(adjustBarWidthCoroutine);
+        }
+        adjustBarWidthCoroutine = StartCoroutine(AdjustBarWidth(amount));
+    }
+
+    public void Init(float maxHealth,float currentHealth)
+    {
+        MaxValue = maxHealth;
+        CurrentValue = currentHealth;
+
+        fullWidth = topBar.rect.width;
+
+        if(0 < CurrentValue && CurrentValue < 1)
+        {
+            Value_text.text = "1";
+            ChangeValue(0);
+            return;
+        }
+        Value_text.text = $"{(int)CurrentValue:F0}";
         ChangeValue(0);
     }
     public void ChangeValue(float amount)
@@ -52,7 +100,7 @@ public class UI_Bar : MonoBehaviour
         Value_text.text =((int)( CurrentValue)).ToString() + "/" +((int)( MaxValue)).ToString();
         if (0 < CurrentValue && CurrentValue < 1)
         {
-            Value_text.text = $"1/{(int)MaxValue:F0}";
+            Value_text.text = "1";
         }
         if (adjustBarWidthCoroutine != null)
         {
@@ -64,7 +112,17 @@ public class UI_Bar : MonoBehaviour
     {
         float amount = targetValue - CurrentValue;
         CurrentValue = Mathf.Clamp(targetValue, 0, MaxValue);
-        Value_text.text = $"{(int)CurrentValue}/{(int)MaxValue}";
+
+        // showRawValue = true 时显示传入的真值; 条宽仍按夹到 MaxValue 的 CurrentValue 计算
+        float shownValue = showRawValue ? targetValue : CurrentValue;
+        if(shownValue - 0.001f < 0)
+        {
+            Value_text.text = string.Empty;
+        }
+        else
+        {
+            Value_text.text = $"{(int)shownValue}";
+        }
         if (adjustBarWidthCoroutine != null)
         {
             StopCoroutine(adjustBarWidthCoroutine);

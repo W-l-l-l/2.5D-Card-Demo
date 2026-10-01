@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class EventCenter : MonoBehaviour
 {
-    public static event Action<Character> ChangeCharacterEvent;
-    public static void CallChangeCharacterEvent(Character character)
+    public static event Action<Character_Battle> ChangeCharacterEvent;
+    public static void CallChangeCharacterEvent(Character_Battle character)
     {
         ChangeCharacterEvent?.Invoke(character);
     }
@@ -23,4 +23,15 @@ public class EventCenter : MonoBehaviour
         AutoModeChangedEvent?.Invoke(isAuto);
     }
 
+    public static event Action BattleSceneEnterRequestEvent;
+    public static void CallBattleSceneEnterRequestEvent()
+    {
+        BattleSceneEnterRequestEvent?.Invoke();
+    }
+
+    public static event Action<string> SceneChangedEvent;
+    public static void CallSceneChangedEvent(string sceneName)
+    {
+        SceneChangedEvent?.Invoke(sceneName);
+    }
 }

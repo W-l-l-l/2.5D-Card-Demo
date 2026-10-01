@@ -1,92 +1,50 @@
-ï»¿using UnityEngine;
+using Unity.VisualScripting;
+using UnityEngine;
 
 public class Character : MonoBehaviour
 {
-    private CharacterContainer container;
+    public Rigidbody2D rb {  get; private set; }
+    public Animator anim {  get; private set; }
 
-    public Character_Tween tween;
-    public Character_Buff buff;
-    public Character_CardBag cardBag;
-    public Character_Stats stats;
-    public Character_Health health;
-    public Character_Mana mana;
-    public Character_Bag bag;
+    private StateMachine stateMachine;
 
-    private Animator anim;
-    public RectTransform rect {  get; private set; }
+    private Movement movement;
+    private InputReader input;
+    public Character_VFX vfx;
 
-    public string CharacterName;
-    public Sprite Avatar;
-
-    public CardDeckSO cardDeckSO;
-    public Stat_SetupSO statSetupSO;
-
-    public bool isDeaded => health != null && health.isDeaded;
-
-    public bool isPlayer;
+    [Header("ÒÆ¶¯")]
+    public float moveSpeed = 5;
 
     private void Awake()
     {
-        rect = GetComponent<RectTransform>();
-        container = GetComponentInParent<CharacterContainer>();
+        stateMachine = new StateMachine();
+
+        rb = GetComponent<Rigidbody2D>();
         anim = GetComponentInChildren<Animator>();
+
+        vfx = GetComponent<Character_VFX>();
+        movement = new Movement(this);
+        input = new InputReader(this);
     }
     private void OnEnable()
     {
-        EventCenter.ChangeCharacterEvent += OnCurrentChanged;
+        input.Enable();
+
+        input.OnClickEvent += OnClick;
     }
     private void OnDisable()
     {
-        EventCenter.ChangeCharacterEvent -= OnCurrentChanged;
+        input.Disable();
     }
-    private void Start()
-    {
-    }
-    public void Init(bool isPlayer)
-    {
-        stats.Setup_Stats(statSetupSO);
-        this.isPlayer = isPlayer;
-    }
-    public void AddBuff(Character applier, BuffSO buffSO, int stackCount)
-    {
 
-        buff.AddStatus(applier, buffSO, stackCount);
-        container.turnOrderItemContainer.Refresh_view();
-    }
-    public void RefreshStatusView()
+    private void Update()
     {
-        container.turnOrderItemContainer.Refresh_view();
+        input.OnUpdate();
+        movement.SetVelocity(input.moveDir);
     }
-    private void OnCurrentChanged(Character c)
+
+    private void OnClick()
     {
-        tween.SetTargetScale(c == this ? 1.2f : 1f);
-    }
-    public void BeChoosen()
-    {
-        tween.AlphaUpAndDown(0.6f, 1f);
-    }
-    public void UnBeChoosen()
-    {
-        tween.SetTargetAlpha(1f);
-    }
-    public void TakeDamage(float damage)
-    {
-        health.TakeDamage(damage);
-    }
-    public void TakeDamageByCard(Character applier, CardRuntime cardRuntime)
-    {
-        health.TakeDamageByCard(applier, cardRuntime);
-    }
-    public void HealHp(float heal)
-    {
-        health.Heal(heal);
-    }
-    public void CostMana(float value)
-    {
-        mana.CostMana(value);
-    }
-    public void CostManaByCardEffect(Character applier,CardEffectData effectData)
-    {
-        mana.CostManaByCardEffect(applier, effectData);
+        vfx.SpawnFireBall(rb.position, input.input.MouseScreenPos);
     }
 }

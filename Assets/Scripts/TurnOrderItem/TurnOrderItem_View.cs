@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public class TurnOrderItem_View : MonoBehaviour
 {
     [SerializeField] private TurnOrderItem item;
-    private Character owner;
+    private Character_Battle owner;
 
     [SerializeField] private Image frameImage;
     [SerializeField] private Image avatarImage;
@@ -16,7 +16,7 @@ public class TurnOrderItem_View : MonoBehaviour
     private void Awake()
     {
     }
-    public void Init(Character character)
+    public void Init(Character_Battle character)
     {
         this.owner = character;
         Refresh();

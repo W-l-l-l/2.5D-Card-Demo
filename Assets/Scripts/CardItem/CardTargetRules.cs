@@ -3,11 +3,11 @@ using UnityEngine;
 
 public static class CardTargetRules
 {
-    public static List<Character> Resolve(RectTransform cardRect, TargetType type, Character applier,
+    public static List<Character_Battle> Resolve(RectTransform cardRect, TargetType type, Character_Battle applier,
                                           CharacterContainer playerSide, CharacterContainer enemySide,
-                                          Character picked)
+                                          Character_Battle picked)
     {
-        var result = new List<Character>();
+        var result = new List<Character_Battle>();
         if (applier == null) return result;
 
         CharacterContainer allies = applier.isPlayer ? playerSide : enemySide;
@@ -45,10 +45,10 @@ public static class CardTargetRules
         return result;
     }
 
-    public static List<Character> GetCandidates(TargetType type, Character applier,
+    public static List<Character_Battle> GetCandidates(TargetType type, Character_Battle applier,
                                                 CharacterContainer playerSide, CharacterContainer enemySide)
     {
-        var result = new List<Character>();
+        var result = new List<Character_Battle>();
         if (applier == null) return result;
 
         CharacterContainer allies = applier.isPlayer ? playerSide : enemySide;
@@ -73,10 +73,10 @@ public static class CardTargetRules
         return result;
     }
 
-    private static bool IsValidPick(CharacterContainer side, Character picked)
+    private static bool IsValidPick(CharacterContainer side, Character_Battle picked)
         => picked != null && !picked.isDeaded && side.characters.Contains(picked);
 
-    private static void FirstOverlapHit(RectTransform cardRect, CharacterContainer side, List<Character> result)
+    private static void FirstOverlapHit(RectTransform cardRect, CharacterContainer side, List<Character_Battle> result)
     {
         for (int i = 0; i < side.rectTransforms.Count; i++)
         {
@@ -89,7 +89,7 @@ public static class CardTargetRules
         }
     }
 
-    private static void AddAllAlive(CharacterContainer side, List<Character> result)
+    private static void AddAllAlive(CharacterContainer side, List<Character_Battle> result)
     {
         for (int i = 0; i < side.characters.Count; i++)
             if (!side.characters[i].isDeaded) result.Add(side.characters[i]);

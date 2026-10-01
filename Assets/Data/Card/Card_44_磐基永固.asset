@@ -22,14 +22,24 @@ MonoBehaviour:
   elementType: 5
   cardQuality: 2
   baseCost: 30
-  baseMultiplier: 3.04
-  hitCount: 1
   cardExitTag: 1
   cardTarget: 0
   effectDatas:
   - effectType: 4
-    value: 6
+    value: 0
+    damageType: 0
+    damage_True: 0
+    damageMultiplier: 0
+    hitCount: 0
+    healType: 0
+    heal_True: 0
+    healMultiplier: 0
+    shieldType: 0
+    shield_True: 0
+    shieldMultiplier: 0
     buffSO: {fileID: 0}
     AddBuffStackCount: 0
     removeStatusId: 0
     removeBuffStackCount: 0
+    cardRuntime:
+      cardItemSO: {fileID: 0}

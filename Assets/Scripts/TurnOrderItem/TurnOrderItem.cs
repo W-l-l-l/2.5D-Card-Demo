@@ -12,7 +12,7 @@ public class TurnOrderItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
 
     [SerializeField] private TooltipCanvas tooltipCanvas;
 
-    public Character owner;
+    public Character_Battle owner;
 
     public int index = 1;
     public int Index
@@ -34,7 +34,7 @@ public class TurnOrderItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         if (buffInatanceContainer == null)
             buffInatanceContainer = GetComponentInChildren<BuffInstanceContainer>(true);
     }
-    public void Init(Character character)
+    public void Init(Character_Battle character)
     {
         this.owner = character;
         buffInatanceContainer.Init(character);

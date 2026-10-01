@@ -4,7 +4,7 @@ using UnityEngine;
 public class BuffInstanceContainer : MonoBehaviour
 {
     [SerializeField] private TurnOrderItem turnOrderItem;
-    private Character character;
+    private Character_Battle character;
 
     [SerializeField] private TooltipCanvas tooltipCanvas;
 
@@ -15,7 +15,7 @@ public class BuffInstanceContainer : MonoBehaviour
     {
     }
 
-    public void Init(Character character)
+    public void Init(Character_Battle character)
     {
         this.character = character;
         for (int i = 0; i < slots.Count; i++)

@@ -12,7 +12,8 @@ public enum StatModifierKind
 public class Stat
 {
     [SerializeField] private float baseValue;
-    [SerializeField] private float minValue = 0f;       // 结算下限, 防止减益把属性压到负值
+    [SerializeField] private float minValue = 0f;
+    [SerializeField] private float maxValue = 100000f;
     [SerializeField] private List<StatModifier> modifiers = new List<StatModifier>();
 
     private bool needToCalculate = true;
@@ -50,8 +51,10 @@ public class Stat
             else percentTotal += modifier.value;        // 多个百分比先相加
         }
 
-        // 先乘后加: baseValue * (1 + 百分比合计) + 绝对值合计
-        return Mathf.Max(minValue, baseValue * (1f + percentTotal) + flatTotal);
+        float lo = Mathf.Min(minValue, maxValue);
+        float hi = Mathf.Max(minValue, maxValue);
+        return Mathf.Clamp(baseValue * (1f + percentTotal) + flatTotal, lo, hi);
+
     }
 
     public void SetBaseValue(float value)
@@ -60,10 +63,11 @@ public class Stat
         needToCalculate = true;
     }
 
-    public void SetMin(float value)
-    {
-        minValue = value;
-    }
+    public void SetMin(float value) { minValue = value; needToCalculate = true; }
+    public void SetMax(float value) { maxValue = value; needToCalculate = true; }
+
+    // 上下限一次设完, 供 Stat_Group.Setup 统一声明取值范围
+    public void SetRange(float min, float max) { minValue = min; maxValue = max; needToCalculate = true; }
 
 }
 

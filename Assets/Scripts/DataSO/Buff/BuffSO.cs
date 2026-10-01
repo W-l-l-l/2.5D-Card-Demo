@@ -32,6 +32,8 @@ public class BuffSO : ScriptableObject
     public float baseEffectMultiplier;
     public float baseEffectValue;
     public EffectType effectType;
+
+    public bool debuff;
 }
 
 

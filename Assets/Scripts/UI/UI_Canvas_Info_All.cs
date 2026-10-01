@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class UI_Canvas_Info_All : UI_Canvas
 {
-    [SerializeField] private Character owner;
+    [SerializeField] private Character_Battle owner;
 
     [SerializeField] private Inventory inventory;
 
@@ -14,7 +14,7 @@ public class UI_Canvas_Info_All : UI_Canvas
     {
         EventCenter.ChangeCharacterEvent -= OnCharacterChanged;
     }
-    public void Init(Character owner)
+    public void Init(Character_Battle owner)
     {
         this.owner = owner;
         inventory.Init(owner);
@@ -25,7 +25,7 @@ public class UI_Canvas_Info_All : UI_Canvas
             inventory.Init(owner);
         base.SwitchActive();
     }
-    private void OnCharacterChanged(Character c)
+    private void OnCharacterChanged(Character_Battle c)
     {
         owner = c;
         if(isActive)

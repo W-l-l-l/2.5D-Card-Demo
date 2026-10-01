@@ -20,7 +20,7 @@ public class HandCardItemContainer : MonoBehaviour
     private CanvasGroup cg;
     public IReadOnlyList<CardItem_Hand> handCards => cards;
 
-    public Character owner;
+    public Character_Battle owner;
 
     [Header("放大程度")]
     [SerializeField] private float maxScale;
@@ -58,7 +58,7 @@ public class HandCardItemContainer : MonoBehaviour
         if (cg == null) cg = gameObject.AddComponent<CanvasGroup>();
         cg.blocksRaycasts = on;
     }
-    private void OnCharacterChanged(Character c)
+    private void OnCharacterChanged(Character_Battle c)
     {
         owner = c;  
     }

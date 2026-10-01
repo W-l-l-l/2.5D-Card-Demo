@@ -5,10 +5,10 @@
     DamageToSelf,
     HealToTarget,               // 治疗（恢复生命）
     HealToSelf,
-    ShieldAddToTarget,          // 添加护盾
-    ShieldAddToSelf,
-    ShieldRemoveToTarget,       // 移除护盾
-    ShieldRemoveToSelf,
+    AddShieldToTarget,          // 添加护盾
+    AddShieldToSelf,
+    RemoveShieldToTarget,       // 移除护盾
+    RemoveShieldToSelf,
     CostManaToTarget,
     CostManaToSelf,
 

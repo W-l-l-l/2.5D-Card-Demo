@@ -219,4 +219,17 @@ public class RectTweenBase : MonoBehaviour
         canvasGroup.alpha = targetAlpha;
         IsArrived = true;
     }
+    public void ResetTo(Vector2 pos, float alpha = 1f, float scale = 1f)
+    {
+        StopAllCoroutines(); 
+        moveCo = scaleCo = alphaCo = null; 
+        StopAlphaPingPong();
+        StopScalePingPong();
+
+        targetPos = pos; targetAlpha = alpha; targetScale = scale;
+        rect.anchoredPosition = pos;
+        rect.localScale = new Vector3(scale, scale, 1f);
+        canvasGroup.alpha = alpha;
+        IsArrived = true;
+    }
 }

@@ -43,12 +43,28 @@ public class CardEffectData
     [Tooltip("基础数值：伤害、治疗、护盾、抽牌数量等")]
     public float value;
 
-    [Header("ApplyStatus要施加的buff")]
+    [Header("伤害")]
+    public DamageType damageType;
+    public float damage_True;
+    public float damageMultiplier;
+    public int hitCount = 1;
+
+    [Header("治疗")]
+    public HealType healType;
+    public float heal_True;
+    public float healMultiplier;
+
+    [Header("护盾")]
+    public ShieldType shieldType;
+    public float shield_True;
+    public float shieldMultiplier;
+
+    [Header("ApplyStatus")]
     public BuffSO buffSO;
     public int AddBuffStackCount;
 
     [Space]
-    [Tooltip("【仅 RemoveStatus】要移除的状态ID")]
+    [Header("RemoveStatus")]
     public StatusId removeStatusId;
     public int removeBuffStackCount;
 
@@ -59,3 +75,30 @@ public class CardEffectData
 
 
 #endregion
+public enum DamageType 
+{
+    Attack,
+    Defance,
+    Speed,
+    MaxHp,
+    MaxMana,
+}
+public enum HealType 
+{
+    Attack,
+    Defance,
+    Speed,
+    MaxHp,
+    MaxMana,
+    TargetMaxHp,
+}
+
+public enum ShieldType 
+{
+    Attack,
+    Defance,
+    Speed,
+    MaxHp,
+    MaxMana,
+}
+

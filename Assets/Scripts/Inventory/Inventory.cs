@@ -3,13 +3,13 @@ using UnityEngine;
 
 public class Inventory : MonoBehaviour
 {
-    public Character owner;
+    public Character_Battle owner;
 
     public List<ItemRuntime> items = new List<ItemRuntime>();
     public List<Item> slots = new List<Item>();
 
     [SerializeField] private Tooltip tooltip;
-    public void Init(Character character)
+    public void Init(Character_Battle character)
     {
         owner = character;
         items = owner.bag.items;

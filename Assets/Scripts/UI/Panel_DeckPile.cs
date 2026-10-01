@@ -1,7 +1,7 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
-public class Panel_DeckPile : Singleton<Panel_DeckPile>
+public class Panel_DeckPile : MonoSingleton<Panel_DeckPile>
 {
     [SerializeField] private Transform CardContainer;
 
@@ -13,7 +13,7 @@ public class Panel_DeckPile : Singleton<Panel_DeckPile>
 
     private void OnEnable()
     {
-        escInput = GameInputManager.instance.input;
+        escInput = GameManager.Input.input;
         if (escInput != null) escInput.UI.ESC.performed += OnESCPerformed;
     }
     private void OnDisable()

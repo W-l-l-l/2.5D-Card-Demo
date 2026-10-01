@@ -19,7 +19,7 @@ public class TooltipCanvas : MonoBehaviour
         tooltips[0].UpdateTooltip(buffSO.statusName, buffSO.description, buffSO.icon);
         tooltips[0].gameObject.SetActive(true);
     }
-    public void Refresh_TurnOrder(Character character)
+    public void Refresh_TurnOrder(Character_Battle character)
     {
         int effectCount = character.buff.effects.Count;
         List<StatusRuntime> effects = character.buff.effects;

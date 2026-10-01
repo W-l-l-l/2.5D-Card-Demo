@@ -39,13 +39,6 @@ public class CardItemSO : ScriptableObject
     [Tooltip("卡牌费用")]
     public int baseCost;
 
-    [Header("数值")]
-    [Tooltip("基础倍率 = 最终倍率，直接代入伤害公式；品质倍率只是设计标尺，不二次相乘")]
-    public float baseMultiplier = 1f;
-
-    [Tooltip("段数。多段卡逐段独立结算（12 叠浪三连 0.7×3、18 火雨流星 1.1×2）")]
-    [Min(1)] public int hitCount = 1;
-
     [Tooltip("离场词条")]
     public CardExitTag cardExitTag;
 

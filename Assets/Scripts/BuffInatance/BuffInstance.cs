@@ -8,7 +8,7 @@ public class BuffInstance : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
     [SerializeField] private TooltipCanvas tooltipCanvas;
 
-    private Character character;
+    private Character_Battle character;
 
     public BuffInstance_Tween Tween => tween;
 
@@ -25,7 +25,7 @@ public class BuffInstance : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         tooltipCanvas.Refresh_TurnOrder(character);
         tween.SetTargetScale(1f);
     }
-    public void Init(StatusRuntime effect,Character character)
+    public void Init(StatusRuntime effect,Character_Battle character)
     {
         this.character = character;
         this.effect = effect;

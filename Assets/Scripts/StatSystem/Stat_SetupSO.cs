@@ -12,4 +12,6 @@ public class Stat_SetupSO : ScriptableObject
     public float critDamage = 110;
     public float maxMana = 100;
     public float manaRegen = 1;
+    public float damageBoost = 0;
+    public float damageResist = 0;
 }

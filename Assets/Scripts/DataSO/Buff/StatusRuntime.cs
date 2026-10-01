@@ -7,12 +7,12 @@ public class StatusRuntime
     public BuffSO buffSO;
 
     // 角色引用
-    public Character Applier;       //施加者
-    public Character Receiver;      //被施加目标
+    public Character_Battle Applier;       //施加者
+    public Character_Battle Receiver;      //被施加目标
 
     public int Stacks;              //当前层数
 
-    public StatusRuntime(BuffSO buffDef, Character applier, Character receiver, int startStack)
+    public StatusRuntime(BuffSO buffDef, Character_Battle applier, Character_Battle receiver, int startStack)
     {
         buffSO = buffDef;
         Applier = applier;
