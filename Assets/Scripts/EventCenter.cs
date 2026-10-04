@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class EventCenter : MonoBehaviour
@@ -23,15 +24,19 @@ public class EventCenter : MonoBehaviour
         AutoModeChangedEvent?.Invoke(isAuto);
     }
 
-    public static event Action BattleSceneEnterRequestEvent;
-    public static void CallBattleSceneEnterRequestEvent()
-    {
-        BattleSceneEnterRequestEvent?.Invoke();
-    }
+    //public static event Action<List<Character_Battle>,List<Character_Battle>> BattleSceneEnterRequestEvent;
+    //public static void CallBattleSceneEnterRequestEvent(List<Character_Battle> players, List<Character_Battle> enemys)
+    //{
+    //    BattleSceneEnterRequestEvent?.Invoke(players,enemys);
+    //}
 
     public static event Action<string> SceneChangedEvent;
     public static void CallSceneChangedEvent(string sceneName)
     {
         SceneChangedEvent?.Invoke(sceneName);
     }
+
+    public static event Action<BattleResult> BattleEndedEvent;
+    public static void CallBattleEndedEvent(BattleResult result)
+        => BattleEndedEvent?.Invoke(result);
 }

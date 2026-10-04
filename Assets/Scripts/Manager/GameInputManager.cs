@@ -12,19 +12,13 @@ public class GameInputManager : Singleton<GameInputManager>
     public void Enable()
     {
         input.Enable();
-        input.UI.Info.performed += OnInfoPerformed;
     }
     public void Disable()
     {
-        input.UI.Info.performed -= OnInfoPerformed;
         input.Disable();
     }
     public void OnUpdate()
     {
         playerMovement = input.Player.Move.ReadValue<Vector2>();
-    }
-    private void OnInfoPerformed(UnityEngine.InputSystem.InputAction.CallbackContext ctx)
-    {
-        BattleManager.instance.Canvas_Info.SwitchActive_Owner();
     }
 }

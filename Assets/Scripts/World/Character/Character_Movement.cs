@@ -1,13 +1,24 @@
 using UnityEngine;
 
-public class Movement
+[System.Serializable]
+public class Character_Movement
 {
     private Character owner;
     private int facingDir = 1;
 
-    public Movement(Character owner)
+    public bool isArrived;
+
+    public Character_Movement(Character owner)
     {
         this.owner = owner;
+    }
+
+    public void MoveToTarget(Vector2 targetPos,float moveSpeed)
+    {
+        float dist = Vector2.Distance(owner.transform.position, targetPos);
+
+        Vector2 dir = (targetPos - (Vector2)owner.transform.position).normalized;
+        SetVelocity(dir);
     }
     public void SetVelocity(Vector2 velocity)
     {
@@ -36,5 +47,13 @@ public class Movement
     {
         owner.transform.Rotate(0,180,0);
         facingDir = -facingDir;
+    }
+
+    public void CheckForArrived(Vector2 targetPos)
+    {
+        if(Vector2.Distance(owner.transform.position, targetPos) < 0.1f)
+        {
+            isArrived = true;
+        }
     }
 }

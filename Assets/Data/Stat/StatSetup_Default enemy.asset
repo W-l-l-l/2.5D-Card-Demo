@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c63eaa581fbd49e4f9fe1e69bd3827bd, type: 3}
   m_Name: StatSetup_Default enemy
   m_EditorClassIdentifier: Assembly-CSharp::Stat_SetupSO
-  maxHp: 1000
+  maxHp: 100
   attack: 10
   defense: 10
   speed: 120
@@ -20,3 +20,5 @@ MonoBehaviour:
   critDamage: 110
   maxMana: 100
   manaRegen: 1
+  damageBoost: 0
+  damageResist: 0

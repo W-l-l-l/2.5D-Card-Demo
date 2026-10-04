@@ -42,7 +42,16 @@ public class BattleManager : MonoSingleton<BattleManager>
     }
     private void Start()
     {
-        Init(players,enemys);
+        var p = (GameSession.PlayerTeam != null && GameSession.PlayerTeam.Count > 0)
+            ? GameSession.PlayerTeam : players;
+        var e = (GameSession.EnemyTeam != null && GameSession.EnemyTeam.Count > 0)
+            ? GameSession.EnemyTeam : enemys;
+
+        GameSession.CurrentPlayers = p;
+        GameSession.CurrentEnemys = e;
+        GameSession.ClearTeams();
+
+        Init(p, e);
     }
     public void Init(List<GameObject> players, List<GameObject> enemys)
     {
@@ -199,14 +208,10 @@ public class BattleManager : MonoSingleton<BattleManager>
     }
     private void OnBattleEnd(BattleResult result)
     {
-        if (result == BattleResult.PlayerWin)
-        {
-            Debug.Log("玩家胜利！");
-        }
-        else if (result == BattleResult.EnemyWin)
-        {
-            Debug.Log("敌人胜利！");
-        }
+        handCardItemContainer.SetInputEnabled(false);
+        SwitchButtonState(false);
+
+        EventCenter.CallBattleEndedEvent(result);
     }
     private void SwitchButtonState(bool isActive)
     {

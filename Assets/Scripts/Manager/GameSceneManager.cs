@@ -14,7 +14,7 @@ public class GameSceneManager : Singleton<GameSceneManager>
     {
         currentSceneName = SceneManager.GetActiveScene().name;
         SceneManager.sceneLoaded += OnSceneLoaded;
-        EventCenter.BattleSceneEnterRequestEvent += ChangeToBattleScene;
+        //EventCenter.BattleSceneEnterRequestEvent += ChangeToBattleScene;
     }
 
     public void ChangeScene(string sceneName, Action onLoaded = null)
@@ -52,5 +52,15 @@ public class GameSceneManager : Singleton<GameSceneManager>
         EventCenter.CallSceneChangedEvent(scene.name);
     }
 
-    public void ChangeToBattleScene() => ChangeScene("CardBattleScene");
+    public void ChangeToBattleScene()
+    {
+        GameSession.WorldSceneName = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+
+        ChangeScene("CardBattleScene");
+    }
+    public void ChangeToPreviousScene()
+    {
+        ChangeScene("SampleScene");
+    }
+
 }

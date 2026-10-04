@@ -1,19 +1,17 @@
 using System;
 using UnityEngine;
 
-public class InputReader
+public class Character_InputReader
 {
     private Character owner;
-    public GameInputManager input;
+    public GameInputManager input => GameManager.Input;
     public Vector2 moveDir;
 
     public event Action OnClickEvent;
 
-    public InputReader(Character owner)
+    public Character_InputReader(Character owner)
     {
         this.owner = owner;
-        input = GameManager.Input;
-
     }
     public void Enable()
     {
