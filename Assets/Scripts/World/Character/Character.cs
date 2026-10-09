@@ -7,8 +7,7 @@ public class Character : MonoBehaviour
     public Animator anim {  get; private set; }
 
     [field:SerializeField] public Character_Movement movement;
-    [field: SerializeField] public Character_Team team;
-
+    [field:SerializeField] public Character_Team team;
 
     protected StateMachine stateMachine;
 

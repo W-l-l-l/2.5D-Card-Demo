@@ -71,7 +71,8 @@ MonoBehaviour:
   shield: {fileID: 8948122295393979418}
   bag: {fileID: 4291705413985166223}
   CharacterName: Player
-  Avatar: {fileID: 0}
+  AvatarSprite: {fileID: 21300000, guid: 6768fb79e8876c041b5be1d8014f7b70, type: 3}
+  AllSprite: {fileID: 21300000, guid: 863fbdd536f18ba408833db92fa6e3d1, type: 3}
   cardDeckSO: {fileID: 11400000, guid: 116a0e46aff2f5c43aa23a5343fdc45b, type: 2}
   statSetupSO: {fileID: 11400000, guid: 714e1f65907c8eb45bc2efa24d0bef62, type: 2}
   isPlayer: 0

@@ -12,8 +12,6 @@ public class GameManager : MonoSingleton<GameManager>
     {
         base.Awake();
 
-        // 副本：base.Awake() 已把自己 Destroy，绝不能再往下覆盖静态字段
-        // 否则静态 Input/Scene 会被换成"从未 Enable、且随副本一起销毁"的新实例
         if (MonoSingleton<GameManager>.instance != this) return;
 
         DontDestroyOnLoad(this);

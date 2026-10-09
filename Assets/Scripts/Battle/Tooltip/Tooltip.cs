@@ -54,7 +54,7 @@ public class Tooltip : MonoBehaviour
             canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera,
             out localPos);
 
-        localPos += new Vector2(300, -60);
+        localPos += new Vector2(120, -60);
 
         rect.anchoredPosition = localPos;
         Canvas.ForceUpdateCanvases();
@@ -72,23 +72,23 @@ public class Tooltip : MonoBehaviour
         // 右边超出画布：tooltip右边界 > 画布右边界
         if (tipCenterX + halfTipW > halfCanvasW)
         {
-            adjustOffset.x = -(tooltipSize.x + 240);
+            adjustOffset.x = -(tooltipSize.x + 60);
         }
         // 左边超出画布
         if (tipCenterX - halfTipW < -halfCanvasW)
         {
-            adjustOffset.x = tooltipSize.x + 240;
+            adjustOffset.x = tooltipSize.x + 60;
         }
 
         // 上边超出画布
         if (tipCenterY + halfTipH > halfCanvasH)
         {
-            adjustOffset.y = -(tooltipSize.y + 240);
+            adjustOffset.y = -(tooltipSize.y + 60);
         }
         // 下边超出画布
         if (tipCenterY - halfTipH < -halfCanvasH)
         {
-            adjustOffset.y = tooltipSize.y + 240;
+            adjustOffset.y = tooltipSize.y + 60;
         }
 
         rect.anchoredPosition += adjustOffset;

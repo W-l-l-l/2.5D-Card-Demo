@@ -5,37 +5,29 @@ public class Character_Bag : MonoBehaviour
 {
     public List<ItemRuntime> items = new List<ItemRuntime>();
     
-    public void AddItems(ItemSO newItemSO,int count)
+    public void AddItems(ItemSO newItemSO, int count)
     {
+        if (newItemSO == null || count <= 0) return;
+
         for (int i = 0; i < items.Count; i++)
         {
-            ItemRuntime thisItem = items[i];
-            if (thisItem.itemSO == newItemSO)
+            if (items[i].itemSO == newItemSO)
             {
-                thisItem.count += count;
+                items[i].Count += count;
                 return;
             }
         }
-        items.Add(new ItemRuntime(newItemSO,count));
+        items.Add(new ItemRuntime(newItemSO, count));
     }
     public void RemoveItems(ItemSO costItemSO, int count)
     {
-        ItemRuntime targetItem = items.Find(x => x.itemSO == costItemSO);
-        if(targetItem == null || targetItem.count < count)
-        {
-            return;
-        }
-        targetItem.count -= count;
+        if (costItemSO == null || count <= 0) return;
 
-        if(targetItem.count == 0)
-        {
-            items.Remove(targetItem);
-        }
-        if(targetItem.count < 0)
-        {
-            Debug.Log("ÊýÁ¿²»×ã");
-            return;
-        }
+        ItemRuntime targetItem = items.Find(x => x.itemSO == costItemSO);
+        if (targetItem == null || targetItem.Count < count) return;
+
+        targetItem.Count -= count;
+        if (targetItem.Count <= 0) items.Remove(targetItem);
     }
     public void ClearBag()
     {

@@ -23,7 +23,7 @@ public class TurnOrderItem_View : MonoBehaviour
     }
     public void Refresh()
     {
-        avatarImage.sprite = owner.Avatar;
+        avatarImage.sprite = owner.AvatarSprite;
         nameText.text = owner.CharacterName;
         initiativeNumText.text = item.container.characterOrderDic[owner].ToString();
     }

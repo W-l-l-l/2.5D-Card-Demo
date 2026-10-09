@@ -9,6 +9,8 @@ public class Item : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler
     [SerializeField] private Image itemIcon;
     [SerializeField] private TextMeshProUGUI itemNum;
 
+    [SerializeField] private Sprite defaultIcon;
+
     public ItemRuntime item;
 
     private Tooltip itemTooltip;
@@ -22,25 +24,18 @@ public class Item : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler
 
         }
     }
-    public void Init(ItemRuntime item,Tooltip itemTooltip)
+    public void Init(ItemRuntime item, Tooltip itemTooltip)
     {
-        if(item == null)
-        {
-            this.item = item;
-            this.itemTooltip = itemTooltip;
-            Refresh();
-            return;
-        }
         this.item = item;
         this.itemTooltip = itemTooltip;
         Refresh();
     }
     public void Refresh()
     {
-        if(item == null)
+        if(item == null || item.itemSO == null)
         {
             itemBackground.raycastTarget = false;
-            itemIcon.sprite = null;
+            itemIcon.sprite = defaultIcon;
             itemIcon.raycastTarget = false;
             itemNum.text = string.Empty;
             return;
@@ -48,7 +43,7 @@ public class Item : MonoBehaviour,IPointerEnterHandler,IPointerExitHandler
         itemBackground.raycastTarget = true;
         itemIcon.sprite = item.itemSO.icon;
         itemIcon.raycastTarget = true;
-        itemNum.text = item.count > 1 ? item.count.ToString() : "";
+        itemNum.text = item.Count > 1 ? item.Count.ToString() : "";
     }
 
 

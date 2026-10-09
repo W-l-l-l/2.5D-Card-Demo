@@ -17,7 +17,8 @@ public class Character_Battle : MonoBehaviour
     public RectTransform rect {  get; private set; }
 
     public string CharacterName;
-    public Sprite Avatar;
+    public Sprite AvatarSprite;
+    public Sprite AllSprite;
 
     public CardDeckSO cardDeckSO;
     public Stat_SetupSO statSetupSO;
@@ -50,8 +51,12 @@ public class Character_Battle : MonoBehaviour
     }
     public void Init(bool isPlayer)
     {
-        stats.Setup_Stats(statSetupSO);
+        SetupStats();
         this.isPlayer = isPlayer;
+    }
+    public void SetupStats()
+    {
+        stats.Setup_Stats(statSetupSO);
     }
     public void AddBuff(Character_Battle applier, BuffSO buffSO, int stackCount)
     {

@@ -9,18 +9,18 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1308312725597882914}
-  - component: {fileID: 7932366603621840888}
+  - component: {fileID: 8849612411280528468}
   - component: {fileID: 5430016384580778994}
   - component: {fileID: 2574997675761246450}
   - component: {fileID: 4687593326235078874}
   - component: {fileID: 5093414656390892016}
   - component: {fileID: 3349413706357002106}
   - component: {fileID: -6639002575202435146}
-  - component: {fileID: 4538296071842395104}
+  - component: {fileID: 8948122295393979418}
   - component: {fileID: 4291705413985166223}
-  - component: {fileID: 4538296071842395018}
+  - component: {fileID: 4538296071842395017}
   m_Layer: 5
-  m_Name: PlayerPrefab_Demo
+  m_Name: PlayerPrefab 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -40,7 +40,7 @@ RectTransform:
   m_Children:
   - {fileID: 3585369793917011798}
   - {fileID: 4377930583022131114}
-  - {fileID: 9117509898627689527}
+  - {fileID: 8589509121537787280}
   - {fileID: 4485872127345348271}
   - {fileID: 4188241062939762044}
   m_Father: {fileID: 0}
@@ -50,7 +50,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 180}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &7932366603621840888
+--- !u!114 &8849612411280528468
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -68,12 +68,13 @@ MonoBehaviour:
   stats: {fileID: 5093414656390892016}
   health: {fileID: 3349413706357002106}
   mana: {fileID: -6639002575202435146}
-  shield: {fileID: 4538296071842395104}
+  shield: {fileID: 8948122295393979418}
   bag: {fileID: 4291705413985166223}
   CharacterName: Player
-  Avatar: {fileID: 0}
-  cardDeckSO: {fileID: 11400000, guid: 116a0e46aff2f5c43aa23a5343fdc45b, type: 2}
-  statSetupSO: {fileID: 11400000, guid: 714e1f65907c8eb45bc2efa24d0bef62, type: 2}
+  AvatarSprite: {fileID: 21300000, guid: 6768fb79e8876c041b5be1d8014f7b70, type: 3}
+  AllSprite: {fileID: 21300000, guid: 863fbdd536f18ba408833db92fa6e3d1, type: 3}
+  cardDeckSO: {fileID: 11400000, guid: 7098eb6edee647a5a3b7697ce80b4903, type: 2}
+  statSetupSO: {fileID: 11400000, guid: 9a12ef1491eda8b45847e8d53a49353e, type: 2}
   isPlayer: 0
 --- !u!114 &5430016384580778994
 MonoBehaviour:
@@ -141,54 +142,54 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Character_Stats
   statGroup:
     maxHp:
-      baseValue: 0
-      minValue: 0
-      maxValue: 100
+      baseValue: 200
+      minValue: 1
+      maxValue: 100000
       modifiers: []
     attack:
-      baseValue: 0
+      baseValue: 100
       minValue: 0
-      maxValue: 100
+      maxValue: 100000
       modifiers: []
     defence:
-      baseValue: 0
+      baseValue: 10
       minValue: 0
-      maxValue: 100
+      maxValue: 100000
       modifiers: []
     speed:
-      baseValue: 0
-      minValue: 0
-      maxValue: 100
+      baseValue: 100
+      minValue: 1
+      maxValue: 100000
       modifiers: []
     critChance:
-      baseValue: 0
+      baseValue: 5
       minValue: 0
       maxValue: 100
       modifiers: []
     critDamage:
-      baseValue: 0
-      minValue: 0
-      maxValue: 100
+      baseValue: 110
+      minValue: 105
+      maxValue: 100000
       modifiers: []
     maxMana:
-      baseValue: 0
-      minValue: 0
-      maxValue: 100
+      baseValue: 100
+      minValue: 1
+      maxValue: 100000
       modifiers: []
     manaRegen:
-      baseValue: 0
+      baseValue: 1
       minValue: 0
-      maxValue: 100
+      maxValue: 100000
       modifiers: []
     damageBoost:
       baseValue: 0
       minValue: 0
-      maxValue: 100
+      maxValue: 100000
       modifiers: []
     damageResist:
       baseValue: 0
       minValue: 0
-      maxValue: 100
+      maxValue: 99
       modifiers: []
 --- !u!114 &3349413706357002106
 MonoBehaviour:
@@ -208,8 +209,8 @@ MonoBehaviour:
   critDamageColor: {r: 1, g: 0.78, b: 0.18, a: 1}
   dotDamageColor: {r: 0.75, g: 0.45, b: 1, a: 1}
   healColor: {r: 0.36, g: 0.95, b: 0.5, a: 1}
-  damageNumberPool: {fileID: 4538296071842395018}
-  currentHealth: 0
+  damageNumberPool: {fileID: 4538296071842395017}
+  currentHealth: 200
   isDeaded: 0
 --- !u!114 &-6639002575202435146
 MonoBehaviour:
@@ -225,8 +226,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Character_Mana
   stats: {fileID: 5093414656390892016}
   manaBar: {fileID: 3097309923924218778}
-  currentMana: 0
---- !u!114 &4538296071842395104
+  currentMana: 100
+--- !u!114 &8948122295393979418
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -239,8 +240,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Character_Shield
   stats: {fileID: 5093414656390892016}
-  shieldBar: {fileID: 7954380636372771537}
-  damageNumberPool: {fileID: 4538296071842395018}
+  shieldBar: {fileID: 7480572371515853686}
+  damageNumberPool: {fileID: 4538296071842395017}
   shieldDamageColor: {r: 1, g: 1, b: 1, a: 1}
   currentShield: 0
 --- !u!114 &4291705413985166223
@@ -262,7 +263,11 @@ MonoBehaviour:
     count: 1
   - itemSO: {fileID: 11400000, guid: 703f8ad9b0b54cb2ac366bfcfa24d7cc, type: 2}
     count: 5
---- !u!114 &4538296071842395018
+  - itemSO: {fileID: 11400000, guid: ffabea1399c4438ebcf013381ecd8696, type: 2}
+    count: 3
+  - itemSO: {fileID: 11400000, guid: 809bdb8be5fc4e5181dc0d35e2816654, type: 2}
+    count: 1
+--- !u!114 &4538296071842395017
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -436,7 +441,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -465,7 +470,7 @@ PrefabInstance:
         type: 3}
       propertyPath: owner
       value: 
-      objectReference: {fileID: 7932366603621840888}
+      objectReference: {fileID: 8849612411280528468}
     - target: {fileID: 4093172546842204560, guid: 210c20cd74df28b48895dc19dc6213a9,
         type: 3}
       propertyPath: m_Pivot.x
@@ -594,7 +599,7 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 203297161059992812}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &4538296071842395101
+--- !u!1001 &3983631508568283770
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -711,17 +716,17 @@ PrefabInstance:
         type: 3}
       propertyPath: owner
       value: 
-      objectReference: {fileID: 7932366603621840888}
+      objectReference: {fileID: 8849612411280528468}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f5aa894bb9f1fb54a9e1be2e16ed5c07, type: 3}
---- !u!114 &7954380636372771537 stripped
+--- !u!114 &7480572371515853686 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5807645913116168460, guid: f5aa894bb9f1fb54a9e1be2e16ed5c07,
     type: 3}
-  m_PrefabInstance: {fileID: 4538296071842395101}
+  m_PrefabInstance: {fileID: 3983631508568283770}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -729,11 +734,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7ac9a206bfe82849afaca3b90455d51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI_HealthBar
---- !u!224 &9117509898627689527 stripped
+--- !u!224 &8589509121537787280 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4646767900927516650, guid: f5aa894bb9f1fb54a9e1be2e16ed5c07,
     type: 3}
-  m_PrefabInstance: {fileID: 4538296071842395101}
+  m_PrefabInstance: {fileID: 3983631508568283770}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &9186524690908200871
 PrefabInstance:
@@ -852,7 +857,7 @@ PrefabInstance:
         type: 3}
       propertyPath: owner
       value: 
-      objectReference: {fileID: 7932366603621840888}
+      objectReference: {fileID: 8849612411280528468}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
