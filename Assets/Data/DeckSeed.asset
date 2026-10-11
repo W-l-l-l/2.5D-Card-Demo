@@ -1,0 +1,175 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 424c334dce464b1e868a49e1e90c5cb3, type: 3}
+  m_Name: DeckSeed
+  m_EditorClassIdentifier: Assembly-CSharp::DeckSeedSO
+  rows:
+  - characterId: 1
+    cards:
+    - id: 901
+      inBattle: 1
+    - id: 902
+      inBattle: 1
+    - id: 903
+      inBattle: 1
+    - id: 904
+      inBattle: 1
+    - id: 905
+      inBattle: 1
+    - id: 906
+      inBattle: 1
+    - id: 907
+      inBattle: 1
+    - id: 908
+      inBattle: 1
+    - id: 909
+      inBattle: 1
+    - id: 910
+      inBattle: 1
+    - id: 911
+      inBattle: 1
+    - id: 912
+      inBattle: 1
+    - id: 913
+      inBattle: 1
+    - id: 914
+      inBattle: 1
+    - id: 915
+      inBattle: 1
+    - id: 916
+      inBattle: 1
+    - id: 918
+      inBattle: 1
+    - id: 917
+      inBattle: 1
+  - characterId: 2
+    cards:
+    - id: 1
+      inBattle: 1
+    - id: 1
+      inBattle: 1
+    - id: 1
+      inBattle: 1
+    - id: 1
+      inBattle: 1
+    - id: 2
+      inBattle: 1
+    - id: 2
+      inBattle: 1
+    - id: 2
+      inBattle: 1
+    - id: 2
+      inBattle: 1
+    - id: 3
+      inBattle: 1
+    - id: 3
+      inBattle: 1
+    - id: 3
+      inBattle: 1
+    - id: 3
+      inBattle: 1
+    - id: 4
+      inBattle: 1
+    - id: 4
+      inBattle: 1
+    - id: 4
+      inBattle: 1
+    - id: 4
+      inBattle: 1
+    - id: 5
+      inBattle: 1
+    - id: 5
+      inBattle: 1
+    - id: 5
+      inBattle: 1
+    - id: 5
+      inBattle: 1
+  - characterId: 3
+    cards:
+    - id: 901
+      inBattle: 1
+    - id: 902
+      inBattle: 1
+    - id: 903
+      inBattle: 1
+    - id: 904
+      inBattle: 1
+    - id: 905
+      inBattle: 1
+    - id: 906
+      inBattle: 1
+    - id: 907
+      inBattle: 1
+    - id: 908
+      inBattle: 1
+    - id: 909
+      inBattle: 1
+    - id: 910
+      inBattle: 1
+    - id: 911
+      inBattle: 1
+    - id: 912
+      inBattle: 1
+    - id: 913
+      inBattle: 1
+    - id: 914
+      inBattle: 1
+    - id: 915
+      inBattle: 1
+    - id: 916
+      inBattle: 1
+    - id: 918
+      inBattle: 1
+    - id: 917
+      inBattle: 1
+  - characterId: 4
+    cards:
+    - id: 1
+      inBattle: 1
+    - id: 1
+      inBattle: 1
+    - id: 1
+      inBattle: 1
+    - id: 1
+      inBattle: 1
+    - id: 2
+      inBattle: 1
+    - id: 2
+      inBattle: 1
+    - id: 2
+      inBattle: 1
+    - id: 2
+      inBattle: 1
+    - id: 3
+      inBattle: 1
+    - id: 3
+      inBattle: 1
+    - id: 3
+      inBattle: 1
+    - id: 3
+      inBattle: 1
+    - id: 4
+      inBattle: 1
+    - id: 4
+      inBattle: 1
+    - id: 4
+      inBattle: 1
+    - id: 4
+      inBattle: 1
+    - id: 5
+      inBattle: 1
+    - id: 5
+      inBattle: 1
+    - id: 5
+      inBattle: 1
+    - id: 5
+      inBattle: 1

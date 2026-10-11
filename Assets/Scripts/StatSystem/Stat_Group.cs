@@ -24,6 +24,8 @@ public class Stat_Group
     public Stat damageResist; //¼õÉË
     public void Setup(Stat_SetupSO stat_SetupSO)
     {
+        if (stat_SetupSO == null) { Debug.LogError("[Stat_Group] stat_SetupSO Îª null"); return; }
+        if (maxHp == null) { Debug.LogError("[Stat_Group] statGroup.maxHp Îª null£¨Ç¶Ì××Ö¶Î¶ªÊ§£©"); return; }
         maxHp.SetBaseValue(stat_SetupSO.maxHp);
         attack.SetBaseValue(stat_SetupSO.attack);
         defence.SetBaseValue(stat_SetupSO.defense);

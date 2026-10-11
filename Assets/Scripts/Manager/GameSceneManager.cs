@@ -50,6 +50,7 @@ public class GameSceneManager : Singleton<GameSceneManager>
     {
         currentSceneName = scene.name;
         EventCenter.CallSceneChangedEvent(scene.name);
+        GameManager.Resume();   // safety net: clear leftover pause (no-op when not paused)
     }
 
     public void ChangeToBattleScene()

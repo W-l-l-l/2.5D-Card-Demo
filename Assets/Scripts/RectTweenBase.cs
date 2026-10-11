@@ -13,6 +13,12 @@ public class RectTweenBase : MonoBehaviour
     [SerializeField] protected float arriveThreshold = 0.1f;
     [SerializeField] protected float scaledThreshold = 0.01f;
     [SerializeField] protected float alphaThreshold = 0.01f;
+    [Header("弹性动画")]
+    [SerializeField] protected float elasticOvershoot = 20f;
+    [SerializeField] protected float elasticDamping = 6f;
+    [SerializeField] protected float elasticFrequency = 12f;
+    [SerializeField] protected bool elasticSingleBounce = false;// true：只前冲一次就回位，不回弹到负侧
+    [SerializeField] protected float elasticApproachTime = 0.12f;  // 第1段固定时长（秒）；<=0 时退回渐近 Lerp
     public bool IsArrived { get; protected set; }
     protected IEnumerator moveCo;
     protected IEnumerator scaleCo;
@@ -21,7 +27,7 @@ public class RectTweenBase : MonoBehaviour
     protected IEnumerator scalePingPongCo;
 
     [SerializeField] protected CanvasGroup canvasGroup;
-    private void Awake()
+    protected virtual void Awake()
     {
         rect = GetComponent<RectTransform>();
         if (canvasGroup == null)
@@ -50,7 +56,7 @@ public class RectTweenBase : MonoBehaviour
     {
         while (Vector2.Distance(rect.anchoredPosition, pos) > arriveThreshold)
         {
-            rect.anchoredPosition = Vector2.Lerp(rect.anchoredPosition, pos, moveSpeed * Time.deltaTime);
+            rect.anchoredPosition = Vector2.Lerp(rect.anchoredPosition, pos, moveSpeed * Time.unscaledDeltaTime);
             yield return null;
         }
         rect.anchoredPosition = pos;
@@ -61,10 +67,91 @@ public class RectTweenBase : MonoBehaviour
     {
         while (Vector2.Distance(rect.anchoredPosition, pos) > arriveThreshold)
         {
-            rect.anchoredPosition = Vector2.Lerp(rect.anchoredPosition, pos, speed * Time.deltaTime);
+            rect.anchoredPosition = Vector2.Lerp(rect.anchoredPosition, pos, speed * Time.unscaledDeltaTime);
             yield return null;
         }
         rect.anchoredPosition = pos;
+        moveCo = null;
+        CheckAllArrived();
+    }
+    #endregion
+    #region 弹性移动
+    // 弹性移动：先到 pos，再沿移动方向前冲 overshoot，阻尼振荡收敛回 pos
+    public void SetTargetPositionElastic(Vector2 pos)
+    {
+        SetTargetPositionElastic(pos, elasticOvershoot, moveSpeed, elasticDamping, elasticFrequency);
+    }
+    public void SetTargetPositionElastic(Vector2 pos, float overshootDistance)
+    {
+        SetTargetPositionElastic(pos, overshootDistance, moveSpeed, elasticDamping, elasticFrequency);
+    }
+    public void SetTargetPositionElastic(Vector2 pos, float overshootDistance, float speed)
+    {
+        SetTargetPositionElastic(pos, overshootDistance, speed, elasticDamping, elasticFrequency);
+    }
+    public void SetTargetPositionElastic(Vector2 pos, float overshootDistance, float speed, float k, float w)
+    {
+        targetPos = pos;                                        // 关键：targetPos 是终点，不是过冲点
+        if (moveCo != null) StopCoroutine(moveCo);
+        moveCo = MoveElasticCo(pos, overshootDistance, speed, k, w);
+        StartCoroutine(moveCo);
+    }
+    protected IEnumerator MoveElasticCo(Vector2 pos, float overshootDistance, float speed, float k, float w)
+    {
+        overshootDistance = Mathf.Max(overshootDistance, arriveThreshold * 2f);
+        k = Mathf.Max(k, 0.01f);
+        w = Mathf.Max(w, 0.01f);
+
+        Vector2 dir = pos - rect.anchoredPosition;
+        if (dir.sqrMagnitude <= arriveThreshold * arriveThreshold) 
+        {
+            rect.anchoredPosition = pos; moveCo = null; CheckAllArrived(); yield break;
+        }
+        dir = dir.normalized;
+
+        // 1) 到目标位置：固定时长缓动（elasticApproachTime>0），否则退回渐近 Lerp。
+        Vector2 startPos = rect.anchoredPosition;
+        if (elasticApproachTime > 0f)
+        {
+            float elapsed = 0f;
+            while (elapsed < elasticApproachTime)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float u = Mathf.Clamp01(elapsed / elasticApproachTime);
+                float e = 1f - (1f - u) * (1f - u);              // ease-out
+                rect.anchoredPosition = Vector2.Lerp(startPos, pos, e);
+                yield return null;
+            }
+        }
+        else
+        {
+            while (Vector2.Distance(rect.anchoredPosition, pos) > arriveThreshold)
+            {
+                rect.anchoredPosition = Vector2.Lerp(rect.anchoredPosition, pos, speed * Time.unscaledDeltaTime);
+                yield return null;
+            }
+        }
+        rect.anchoredPosition = pos;
+
+        // 2) 阻尼振荡：off(t) = A * e^(-kt) * sin(wt)，t=0 时 off=0（与上一步连续，无瞬跳）
+        //    归一化 A：使第一个波峰恰好等于 overshootDistance
+        float t1 = Mathf.Atan(w / k) / w;                    // 首个波峰时刻
+        float peak = Mathf.Exp(-k * t1) * Mathf.Sin(w * t1);
+        float A = overshootDistance / Mathf.Max(peak, 1e-4f);
+
+        float t = 0f;
+        while (true)
+        {
+            t += Time.unscaledDeltaTime;
+            float amp = A * Mathf.Exp(-k * t);                 // 当前振幅(px)
+            rect.anchoredPosition = pos + dir * (amp * Mathf.Sin(w * t));
+
+            if (amp < arriveThreshold) break;                  // 收敛
+            if (elasticSingleBounce && t >= Mathf.PI / w) break;   // 首个半周期即停（此时 sin(pi)=0，位移正好回到 pos）
+            yield return null;
+        }
+        rect.anchoredPosition = pos;
+
         moveCo = null;
         CheckAllArrived();
     }
@@ -82,7 +169,7 @@ public class RectTweenBase : MonoBehaviour
     {
         while (Mathf.Abs(rect.localScale.x - targetScale) > scaledThreshold)
         {
-            float s = Mathf.Lerp(rect.localScale.x, targetScale, scaleSpeed * Time.deltaTime);
+            float s = Mathf.Lerp(rect.localScale.x, targetScale, scaleSpeed * Time.unscaledDeltaTime);
             rect.localScale = new Vector3(s, s, 1f);
             yield return null;
         }
@@ -121,7 +208,7 @@ public class RectTweenBase : MonoBehaviour
             // 放大到maxScale
             while (Mathf.Abs(rect.localScale.x - maxScale) > scaledThreshold)
             {
-                float s = Mathf.Lerp(rect.localScale.x, maxScale, scaleSpeed * Time.deltaTime);
+                float s = Mathf.Lerp(rect.localScale.x, maxScale, scaleSpeed * Time.unscaledDeltaTime);
                 rect.localScale = new Vector3(s, s, 1f);
                 yield return null;
             }
@@ -130,7 +217,7 @@ public class RectTweenBase : MonoBehaviour
             // 缩小到minScale
             while (Mathf.Abs(rect.localScale.x - minScale) > scaledThreshold)
             {
-                float s = Mathf.Lerp(rect.localScale.x, minScale, scaleSpeed * Time.deltaTime);
+                float s = Mathf.Lerp(rect.localScale.x, minScale, scaleSpeed * Time.unscaledDeltaTime);
                 rect.localScale = new Vector3(s, s, 1f);
                 yield return null;
             }
@@ -152,7 +239,7 @@ public class RectTweenBase : MonoBehaviour
     {
         while (Mathf.Abs(canvasGroup.alpha - targetAlpha) > alphaThreshold)
         {
-            canvasGroup.alpha = Mathf.Lerp(canvasGroup.alpha, targetAlpha, alphaSpeed * Time.deltaTime);
+            canvasGroup.alpha = Mathf.Lerp(canvasGroup.alpha, targetAlpha, alphaSpeed * Time.unscaledDeltaTime);
             yield return null;
         }
         canvasGroup.alpha = targetAlpha;
@@ -184,13 +271,13 @@ public class RectTweenBase : MonoBehaviour
         {
             while (Mathf.Abs(canvasGroup.alpha - maxAlpha) > alphaThreshold)
             {
-                canvasGroup.alpha = Mathf.Lerp(canvasGroup.alpha, maxAlpha, alphaSpeed * Time.deltaTime);
+                canvasGroup.alpha = Mathf.Lerp(canvasGroup.alpha, maxAlpha, alphaSpeed * Time.unscaledDeltaTime);
                 yield return null;
             }
             canvasGroup.alpha = maxAlpha;
             while (Mathf.Abs(canvasGroup.alpha - minAlpha) > alphaThreshold)
             {
-                canvasGroup.alpha = Mathf.Lerp(canvasGroup.alpha, minAlpha, alphaSpeed * Time.deltaTime);
+                canvasGroup.alpha = Mathf.Lerp(canvasGroup.alpha, minAlpha, alphaSpeed * Time.unscaledDeltaTime);
                 yield return null;
             }
             canvasGroup.alpha = minAlpha;

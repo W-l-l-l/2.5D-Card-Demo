@@ -73,7 +73,7 @@ MonoBehaviour:
   CharacterName: Player
   AvatarSprite: {fileID: 21300000, guid: 6768fb79e8876c041b5be1d8014f7b70, type: 3}
   AllSprite: {fileID: 21300000, guid: 863fbdd536f18ba408833db92fa6e3d1, type: 3}
-  cardDeckSO: {fileID: 11400000, guid: 7098eb6edee647a5a3b7697ce80b4903, type: 2}
+  characterId: 2
   statSetupSO: {fileID: 11400000, guid: 9a12ef1491eda8b45847e8d53a49353e, type: 2}
   isPlayer: 0
 --- !u!114 &5430016384580778994
@@ -97,6 +97,11 @@ MonoBehaviour:
   arriveThreshold: 0.1
   scaledThreshold: 0.01
   alphaThreshold: 0.01
+  elasticOvershoot: 20
+  elasticDamping: 6
+  elasticFrequency: 12
+  elasticSingleBounce: 0
+  elasticApproachTime: 0.12
   canvasGroup: {fileID: 0}
 --- !u!114 &2574997675761246450
 MonoBehaviour:

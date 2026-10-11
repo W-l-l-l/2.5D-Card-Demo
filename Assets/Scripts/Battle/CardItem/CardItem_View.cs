@@ -4,8 +4,7 @@ using TMPro;
 
 public class CardItem_View : MonoBehaviour
 {
-    [SerializeField] private CardItem cardItem;
-    // 持有卡牌运行时实例
+    private CardItem cardItem;
     private CardRuntime cardRuntime;
     public CardItemSO cardItemSO;
 
@@ -22,9 +21,10 @@ public class CardItem_View : MonoBehaviour
     public TextMeshProUGUI CardIndexText;
     public Transform CardVfxRoot;
 
-    /// <summary>
-    /// 绑定卡牌运行时实例
-    /// </summary>
+    private void Awake()
+    {
+        cardItem = GetComponent<CardItem>();
+    }
     public void BindCard(CardRuntime runtime)
     {
         this.cardRuntime = runtime;
@@ -68,9 +68,12 @@ public class CardItem_View : MonoBehaviour
     {
         CardDisabledMask.SetActive(isDisabled);
     }
-
     public void UnBind()
     {
         cardRuntime = null;
+    }
+    public void SetFrameColor()
+    {
+
     }
 }

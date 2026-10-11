@@ -20,7 +20,12 @@ public class Character_Battle : MonoBehaviour
     public Sprite AvatarSprite;
     public Sprite AllSprite;
 
-    public CardDeckSO cardDeckSO;
+    [Tooltip("角色身份键：卡库/出战卡组/存档都以它为索引，全项目唯一且手填。")]
+    public int characterId;
+
+    // 卡组种子已挪到独立资产 DeckSeedSO（Assets/Data/DeckSeed.asset），
+    // 不再放在本组件上 —— 放在这里曾被 Unity 序列化覆盖成空列表（10-11 事故）。
+
     public Stat_SetupSO statSetupSO;
 
     public bool isDeaded => health != null && health.isDeaded;
@@ -53,6 +58,9 @@ public class Character_Battle : MonoBehaviour
     {
         SetupStats();
         this.isPlayer = isPlayer;
+
+        // 卡组注入：从 DeckRepository 取该角色的出战卡组
+        if (cardBag != null) cardBag.Setup(characterId);
     }
     public void SetupStats()
     {

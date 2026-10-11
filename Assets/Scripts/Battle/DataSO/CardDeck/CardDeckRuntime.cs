@@ -31,6 +31,28 @@ public class CardDeckRuntime
         // 开局洗牌
         ShuffleDrawPile();
     }
+
+    /// <summary>
+    /// 从「已经算好的卡列表」构造一场战斗牌堆。
+    /// 供 DeckRepository 的 battle 列表直接传入，避免为临时 SO 兜圈子。
+    /// </summary>
+    public CardDeckRuntime(IReadOnlyList<CardItemSO> cards)
+    {
+        drawPile = new List<CardRuntime>();
+        handPile = new List<CardRuntime>();
+        discardPile = new List<CardRuntime>();
+        exilePile = new List<CardRuntime>();
+
+        if (cards != null)
+        {
+            for (int i = 0; i < cards.Count; i++)
+            {
+                if (cards[i] == null) continue;
+                drawPile.Add(new CardRuntime(cards[i]));
+            }
+        }
+        ShuffleDrawPile();
+    }
     public void CreateCardToHand(CardRuntime card)
     {
         handPile.Add(card);

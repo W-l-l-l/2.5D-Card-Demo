@@ -8,8 +8,8 @@ public class CardItem : MonoBehaviour
 
     protected TooltipCanvas tooltipCanvas;
 
-    public CardItem_Tween tween;
-    public CardItem_View view;
+    public CardItem_Tween tween {  get; private set; }
+    public CardItem_View view {  get; private set; }
 
     [SerializeField] protected GameObject tooltips;
 

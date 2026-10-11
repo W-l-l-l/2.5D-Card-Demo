@@ -71,9 +71,10 @@ MonoBehaviour:
   shield: {fileID: 8948122295393979418}
   bag: {fileID: 4291705413985166223}
   CharacterName: Enemy
-  Avatar: {fileID: 0}
-  cardDeckSO: {fileID: 11400000, guid: 7098eb6edee647a5a3b7697ce80b4903, type: 2}
-  statSetupSO: {fileID: 11400000, guid: 714e1f65907c8eb45bc2efa24d0bef62, type: 2}
+  AvatarSprite: {fileID: 0}
+  AllSprite: {fileID: 0}
+  characterId: 4
+  statSetupSO: {fileID: 11400000, guid: db86a5a19607e534cbf5aa0735cf1b07, type: 2}
   isPlayer: 0
 --- !u!114 &5430016384580778994
 MonoBehaviour:
@@ -96,6 +97,11 @@ MonoBehaviour:
   arriveThreshold: 0.1
   scaledThreshold: 0.01
   alphaThreshold: 0.01
+  elasticOvershoot: 20
+  elasticDamping: 6
+  elasticFrequency: 12
+  elasticSingleBounce: 0
+  elasticApproachTime: 0.12
   canvasGroup: {fileID: 0}
 --- !u!114 &2574997675761246450
 MonoBehaviour:

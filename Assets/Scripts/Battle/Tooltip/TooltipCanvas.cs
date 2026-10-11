@@ -4,13 +4,13 @@ using UnityEngine;
 public class TooltipCanvas : MonoBehaviour
 {
     [SerializeField] private Tooltip[] tooltips;
-    [SerializeField] private CardItem cardItem;
+    private CardItem cardItem;
 
     private int hadBuffIndex = 0;
 
     private void Awake()
     {
-        
+        cardItem = GetComponentInParent<CardItem>();
     }
     public void ShowSingleBuff(BuffSO buffSO)
     {

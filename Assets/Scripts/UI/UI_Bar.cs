@@ -141,7 +141,7 @@ public class UI_Bar : MonoBehaviour
         suddenChangeBar.sizeDelta = new Vector2(TargetWidth, suddenChangeBar.rect.height);
         while (Mathf.Abs(suddenChangeBar.rect.width - slowChange.rect.width) > 1f)
         {
-            slowChange.sizeDelta = new Vector2(Mathf.Lerp(slowChange.rect.width, TargetWidth, Time.deltaTime * animationSpeed), slowChange.rect.height);
+            slowChange.sizeDelta = new Vector2(Mathf.Lerp(slowChange.rect.width, TargetWidth, Time.unscaledDeltaTime * animationSpeed), slowChange.rect.height);
             yield return null;
         }
         slowChange.sizeDelta = new Vector2(TargetWidth, slowChange.rect.height);

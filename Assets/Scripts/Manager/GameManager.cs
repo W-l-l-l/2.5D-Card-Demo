@@ -8,6 +8,17 @@ public class GameManager : MonoSingleton<GameManager>
     public static GameSceneManager Scene => mGameSceneManager ??= new GameSceneManager();
     public static GameSceneManager mGameSceneManager;
 
+    public static GameSaveManager Save     => mGameSaveManager ??= new GameSaveManager();
+    public static GameSaveManager mGameSaveManager;
+
+    [Tooltip("全局卡池：id 与 CardItemSO 的唯一索引。DeckRepository 启动时依赖它。")]
+    [SerializeField] private CardLibrarySO cardLibrary;
+
+    [Tooltip("首次播种用的卡组种子表（独立资产，不挂 prefab）。")]
+    [SerializeField] private DeckSeedSO deckSeed;
+
+    public static bool IsPaused { get; private set; }
+
     protected override void Awake()
     {
         base.Awake();
@@ -18,6 +29,8 @@ public class GameManager : MonoSingleton<GameManager>
 
         mGameInputManager ??= new GameInputManager();
         mGameSceneManager ??= new GameSceneManager();
+
+        DeckRepository.Initialize(cardLibrary, deckSeed);
     }
     private void OnEnable()
     {
@@ -25,7 +38,6 @@ public class GameManager : MonoSingleton<GameManager>
     }
     private void OnDisable()
     {
-        // 副本销毁时不得关闭全局输入，否则返回世界后 Input 一直是禁用状态（角色无法移动）
         if (MonoSingleton<GameManager>.instance != this) return;
 
         Input.Disable();
@@ -34,4 +46,19 @@ public class GameManager : MonoSingleton<GameManager>
     {
         Input.OnUpdate();
     }
+    public static void Pause()
+    {
+        if (IsPaused) return;
+        IsPaused = true;
+        Time.timeScale = 0f;
+        Input.input.Player.Disable();
+    }
+    public static void Resume()
+    {
+        if (!IsPaused) return;
+        IsPaused = false;
+        Time.timeScale = 1f;
+        Input.input.Player.Enable();
+    }
+
 }

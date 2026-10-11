@@ -2,7 +2,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
+[ExecuteAlways]
 public class Util_Content : MonoBehaviour
 {
     private RectTransform rect;
@@ -41,27 +45,62 @@ public class Util_Content : MonoBehaviour
 
     private void Awake()
     {
-        rect = GetComponent<RectTransform>();
-        childRect = prefab.GetComponent<RectTransform>();
-        content = gameObject;
-
-        width = rect.rect.width;
-        height = rect.rect.height;
-        child_width = childRect.rect.width;
-        child_height = childRect.rect.height;
+        CacheRefs();
     }
     private void Start()
     {
+        if (!Application.isPlaying) return;
+        if (rect == null) CacheRefs();
         if (rect == null) return;
+
         LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
-        width = rect.rect.width;
-        height = rect.rect.height;
+        CacheRefs();
 
         Refresh();
     }
+    private void CacheRefs()
+    {
+        if (rect == null) rect = GetComponent<RectTransform>();
+        if (childRect == null && prefab != null) childRect = prefab.GetComponent<RectTransform>();
+        content = gameObject;
+
+        if (rect != null)
+        {
+            width = rect.rect.width;
+            height = rect.rect.height;
+        }
+        if (childRect != null)
+        {
+            child_width = childRect.rect.width;
+            child_height = childRect.rect.height;
+        }
+    }
+#if UNITY_EDITOR
+    // Editor only: live re-layout when inspector values change.
     private void OnValidate()
     {
+        if (Application.isPlaying)
+        {
+            Refresh();
+            return;
+        }
+        EditorApplication.delayCall += () =>
+        {
+            if (this == null) return;
+            CacheRefs();
+            if (rect == null || childRect == null) return;
+
+            GetChildren();
+            if (children.Count == 0) return;
+
+            spacing_x = child_width * scale + offset_x;
+            spacing_y = child_height * scale + offset_y;
+            SetContentHeight();
+            ApplyChildrenPos();
+            EditorUtility.SetDirty(this);
+        };
     }
+#endif
     public void Refresh()
     {
         Refresh(null);
@@ -157,6 +196,39 @@ public class Util_Content : MonoBehaviour
             if (rt != null) children.Add(rt);
         }
     }
+#if UNITY_EDITOR
+    [SerializeField] private int editorPreviewCount = 8;
+
+    [ContextMenu("预览/生成占位卡")]
+    private void EditorSpawnPreview()
+    {
+        if (prefab == null) return;
+        EditorClearPreview();
+
+        for (int i = 0; i < editorPreviewCount; i++)
+        {
+            GameObject go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, transform);
+            go.name = "__Preview_Card";
+            go.hideFlags = HideFlags.DontSave;
+        }
+
+        CacheRefs();
+        Refresh();
+    }
+
+    [ContextMenu("预览/清除占位卡")]
+    private void EditorClearPreview()
+    {
+        for (int i = transform.childCount - 1; i >= 0; i--)
+        {
+            Transform c = transform.GetChild(i);
+            if (c.name.StartsWith("__Preview_Card")) DestroyImmediate(c.gameObject);
+        }
+
+        CacheRefs();
+        Refresh();
+    }
+#endif
 }
 public enum Util_ContentType 
 { 
