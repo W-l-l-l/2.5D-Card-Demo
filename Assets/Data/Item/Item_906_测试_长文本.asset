@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de40289187249c5429f802748c0bc3f6, type: 3}
+  m_Name: "Item_906_\u6D4B\u8BD5_\u957F\u6587\u672C"
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  Id: 906
+  itemName: "\u6D4B\u8BD5_\u8FD9\u662F\u4E00\u6761\u540D\u5B57\u5199\u5F97\u7279\u522B\u957F\u7684\u7269\u54C1\u7528\u6765\u89C2\u5BDF\u6587\u672C\u6EA2\u51FA\u4E0E\u6362\u884C\u8868\u73B0"
+  icon: {fileID: 0}
+  description: "\u6D4B\u8BD5\u7528\u6D88\u8017\u54C1\uFF1A\u8FD9\u662F\u4E00\u6761\u523B\u610F\u5199\u5F97\u5F88\u957F\u7684\u63CF\u8FF0\uFF0C\u7528\u6765\u786E\u8BA4\u60AC\u505C\u63D0\u793A\u5728\u6587\u672C\u8D85\u957F\u65F6\u7684\u6362\u884C\u4E0E\u8FB9\u754C\u8868\u73B0\uFF0C\u5E76\u68C0\u67E5\u63CF\u8FF0\u662F\u5426\u4F1A\u6EA2\u51FA\u63D0\u793A\u6846\u3001\u662F\u5426\u4F1A\u628A\u6846\u4F53\u6491\u53D8\u5F62\u3001\u662F\u5426\u9700\u8981\u989D\u5916\u7684\u81EA\u52A8\u6362\u884C\u6216\u622A\u65AD\u7B56\u7565\u3002\u82E5\u663E\u793A\u6B63\u5E38\uFF0C\u5219\u8BF4\u660E tooltip \u7684\u81EA\u9002\u5E94\u5BBD\u5EA6\u4E0E\u6362\u884C\u903B\u8F91\u53EF\u7528\u3002"
+  itemType: 0
+  element_Metal: 0
+  element_Wood: 0
+  element_Water: 0
+  element_Fire: 0
+  element_Earth: 0

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64511c588c8cac615a91a1e6647bc148, type: 3}
+  m_Name: CardRecipeLibrary
+  m_EditorClassIdentifier: 
+  recipes:
+  - {fileID: 11400000, guid: 8a9e1807411208843ccc546c5440e3f1, type: 2}
+  - {fileID: 11400000, guid: 3b53b973b3ed0f658349a15503c1584e, type: 2}
+  - {fileID: 11400000, guid: 357c30b6009e0e04eb5c0591e8c1c92d, type: 2}
+  - {fileID: 11400000, guid: 98f0948a46d7c4e62fc7fd94d57eab97, type: 2}
+  - {fileID: 11400000, guid: 10dc4ce58b0f66478023b05aaa7c0003, type: 2}

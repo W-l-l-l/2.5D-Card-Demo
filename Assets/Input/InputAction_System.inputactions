@@ -35,6 +35,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "OnRightClick",
+                    "type": "Button",
+                    "id": "c8db97aa-5e3f-4129-a039-2969a740290e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -114,6 +124,17 @@
                     "action": "OnClick",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "950fc95e-79e7-4b5e-b380-d101a5468bf2",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "OnRightClick",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },
@@ -145,6 +166,16 @@
                     "name": "ESC",
                     "type": "Button",
                     "id": "75833dce-b217-426c-8bb3-caa77daf783e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "OnRightClick",
+                    "type": "Button",
+                    "id": "41992b00-7063-4a61-b325-aca5718e98e6",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -205,6 +236,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "ESC",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "56898215-5818-43ad-b6a7-c39a9859f469",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "OnRightClick",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

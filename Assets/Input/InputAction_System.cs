@@ -121,6 +121,16 @@ public partial class @InputAction_System: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""OnRightClick"",
+                    ""type"": ""Button"",
+                    ""id"": ""c8db97aa-5e3f-4129-a039-2969a740290e"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -200,6 +210,17 @@ public partial class @InputAction_System: IInputActionCollection2, IDisposable
                     ""action"": ""OnClick"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""950fc95e-79e7-4b5e-b380-d101a5468bf2"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OnRightClick"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -231,6 +252,16 @@ public partial class @InputAction_System: IInputActionCollection2, IDisposable
                     ""name"": ""ESC"",
                     ""type"": ""Button"",
                     ""id"": ""75833dce-b217-426c-8bb3-caa77daf783e"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""OnRightClick"",
+                    ""type"": ""Button"",
+                    ""id"": ""41992b00-7063-4a61-b325-aca5718e98e6"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -293,6 +324,17 @@ public partial class @InputAction_System: IInputActionCollection2, IDisposable
                     ""action"": ""ESC"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""56898215-5818-43ad-b6a7-c39a9859f469"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OnRightClick"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -304,11 +346,13 @@ public partial class @InputAction_System: IInputActionCollection2, IDisposable
         m_Player_Interaction = m_Player.FindAction("Interaction", throwIfNotFound: true);
         m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
         m_Player_OnClick = m_Player.FindAction("OnClick", throwIfNotFound: true);
+        m_Player_OnRightClick = m_Player.FindAction("OnRightClick", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Point = m_UI.FindAction("Point", throwIfNotFound: true);
         m_UI_Info = m_UI.FindAction("Info", throwIfNotFound: true);
         m_UI_ESC = m_UI.FindAction("ESC", throwIfNotFound: true);
+        m_UI_OnRightClick = m_UI.FindAction("OnRightClick", throwIfNotFound: true);
     }
 
     ~@InputAction_System()
@@ -393,6 +437,7 @@ public partial class @InputAction_System: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Interaction;
     private readonly InputAction m_Player_Move;
     private readonly InputAction m_Player_OnClick;
+    private readonly InputAction m_Player_OnRightClick;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -416,6 +461,10 @@ public partial class @InputAction_System: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/OnClick".
         /// </summary>
         public InputAction @OnClick => m_Wrapper.m_Player_OnClick;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/OnRightClick".
+        /// </summary>
+        public InputAction @OnRightClick => m_Wrapper.m_Player_OnRightClick;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -451,6 +500,9 @@ public partial class @InputAction_System: IInputActionCollection2, IDisposable
             @OnClick.started += instance.OnOnClick;
             @OnClick.performed += instance.OnOnClick;
             @OnClick.canceled += instance.OnOnClick;
+            @OnRightClick.started += instance.OnOnRightClick;
+            @OnRightClick.performed += instance.OnOnRightClick;
+            @OnRightClick.canceled += instance.OnOnRightClick;
         }
 
         /// <summary>
@@ -471,6 +523,9 @@ public partial class @InputAction_System: IInputActionCollection2, IDisposable
             @OnClick.started -= instance.OnOnClick;
             @OnClick.performed -= instance.OnOnClick;
             @OnClick.canceled -= instance.OnOnClick;
+            @OnRightClick.started -= instance.OnOnRightClick;
+            @OnRightClick.performed -= instance.OnOnRightClick;
+            @OnRightClick.canceled -= instance.OnOnRightClick;
         }
 
         /// <summary>
@@ -511,6 +566,7 @@ public partial class @InputAction_System: IInputActionCollection2, IDisposable
     private readonly InputAction m_UI_Point;
     private readonly InputAction m_UI_Info;
     private readonly InputAction m_UI_ESC;
+    private readonly InputAction m_UI_OnRightClick;
     /// <summary>
     /// Provides access to input actions defined in input action map "UI".
     /// </summary>
@@ -534,6 +590,10 @@ public partial class @InputAction_System: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "UI/ESC".
         /// </summary>
         public InputAction @ESC => m_Wrapper.m_UI_ESC;
+        /// <summary>
+        /// Provides access to the underlying input action "UI/OnRightClick".
+        /// </summary>
+        public InputAction @OnRightClick => m_Wrapper.m_UI_OnRightClick;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -569,6 +629,9 @@ public partial class @InputAction_System: IInputActionCollection2, IDisposable
             @ESC.started += instance.OnESC;
             @ESC.performed += instance.OnESC;
             @ESC.canceled += instance.OnESC;
+            @OnRightClick.started += instance.OnOnRightClick;
+            @OnRightClick.performed += instance.OnOnRightClick;
+            @OnRightClick.canceled += instance.OnOnRightClick;
         }
 
         /// <summary>
@@ -589,6 +652,9 @@ public partial class @InputAction_System: IInputActionCollection2, IDisposable
             @ESC.started -= instance.OnESC;
             @ESC.performed -= instance.OnESC;
             @ESC.canceled -= instance.OnESC;
+            @OnRightClick.started -= instance.OnOnRightClick;
+            @OnRightClick.performed -= instance.OnOnRightClick;
+            @OnRightClick.canceled -= instance.OnOnRightClick;
         }
 
         /// <summary>
@@ -650,6 +716,13 @@ public partial class @InputAction_System: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnOnClick(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "OnRightClick" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnOnRightClick(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.
@@ -679,5 +752,12 @@ public partial class @InputAction_System: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnESC(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "OnRightClick" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnOnRightClick(InputAction.CallbackContext context);
     }
 }

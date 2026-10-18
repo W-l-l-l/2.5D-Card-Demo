@@ -24,6 +24,9 @@ public class UI_Bar : MonoBehaviour
 
     private Coroutine adjustBarWidthCoroutine;
 
+    /// <summary>宽度动画是否还在播。AdjustBarWidth 结束时会把它置空，外部靠它等动画。</summary>
+    public bool IsAnimating => adjustBarWidthCoroutine != null;
+
     private void Start()
     {
     }
@@ -139,11 +142,29 @@ public class UI_Bar : MonoBehaviour
         var slowChange = amount >= 0 ? topBar : bottomBar;
 
         suddenChangeBar.sizeDelta = new Vector2(TargetWidth, suddenChangeBar.rect.height);
+
+        // animationSpeed <= 0 时 Lerp 恒不动, 下面的 while 永不退出(每帧空转). 直接吸附.
+        if (animationSpeed <= 0f)
+        {
+            slowChange.sizeDelta = new Vector2(TargetWidth, slowChange.rect.height);
+            adjustBarWidthCoroutine = null;
+            yield break;
+        }
+
         while (Mathf.Abs(suddenChangeBar.rect.width - slowChange.rect.width) > 1f)
         {
             slowChange.sizeDelta = new Vector2(Mathf.Lerp(slowChange.rect.width, TargetWidth, Time.unscaledDeltaTime * animationSpeed), slowChange.rect.height);
             yield return null;
         }
         slowChange.sizeDelta = new Vector2(TargetWidth, slowChange.rect.height);
+
+        // 播完必须放闩, 否则 IsAnimating 永远为真(协程句柄不会自己变 null)
+        adjustBarWidthCoroutine = null;
+    }
+
+    /// <summary>对象被禁活时协程已被 Unity 停掉, 这里同步清闩, 免得外部一直等。</summary>
+    private void OnDisable()
+    {
+        adjustBarWidthCoroutine = null;
     }
 }

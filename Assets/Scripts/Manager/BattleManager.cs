@@ -23,6 +23,12 @@ public class BattleManager : MonoSingleton<BattleManager>
     [SerializeField] private GameObject Button_DrawPile;
     [SerializeField] private GameObject Button_DiscardPile;
 
+    [Header("结算时机")]
+    [SerializeField] private float endDelayTimeout = 3f;      // 兜底: 血条动画卡住时最多等这么久
+    [SerializeField] private float endDelayAfterBar = 0.25f;  // 血条归零后再停一拍, 别一闪而过
+
+    private Coroutine endAnnounceRoutine;
+
     private bool autoActing;              // 有自动协程正在运行（重入闸门）
     private bool autoMode;                // 玩家侧是否开启自动模式
     private bool autoCancelRequested;     // 软取消：当前这张牌走完后退出自动
@@ -208,10 +214,53 @@ public class BattleManager : MonoSingleton<BattleManager>
     }
     private void OnBattleEnd(BattleResult result)
     {
+        // 输入与按钮立刻锁死, 等待期间玩家不该还能出牌
         handCardItemContainer.SetInputEnabled(false);
         SwitchButtonState(false);
 
+        // 同一帧可能被多处调用(PlayCardEffect / TryEndBattle), 只宣布一次
+        if (endAnnounceRoutine != null) return;
+        endAnnounceRoutine = StartCoroutine(AnnounceEndRoutine(result));
+    }
+
+    /// <summary>等死亡角色的血条降到 0 的动画播完, 再宣布结算。</summary>
+    private IEnumerator AnnounceEndRoutine(BattleResult result)
+    {
+        yield return WaitDeathBarsIdle();
+
+        if (endDelayAfterBar > 0f)
+            yield return new WaitForSecondsRealtime(endDelayAfterBar);
+
+        endAnnounceRoutine = null;
         EventCenter.CallBattleEndedEvent(result);
+    }
+
+    /// <summary>轮询等待, 带硬兜底: 动画因任何原因不收敛也不会卡住结算。</summary>
+    private IEnumerator WaitDeathBarsIdle()
+    {
+        float elapsed = 0f;
+        while (elapsed < endDelayTimeout && AnyDeathBarAnimating())
+        {
+            elapsed += Time.unscaledDeltaTime;   // 与 UI_Bar 一致, 不吃 timeScale
+            yield return null;
+        }
+    }
+
+    private bool AnyDeathBarAnimating()
+        => AnyDeathBarAnimating(playerContainer) || AnyDeathBarAnimating(enemyContainer);
+
+    private static bool AnyDeathBarAnimating(CharacterContainer container)
+    {
+        if (container == null) return false;
+
+        List<Character_Battle> list = container.characters;
+        for (int i = 0; i < list.Count; i++)
+        {
+            Character_Battle c = list[i];
+            if (c == null || !c.isDeaded) continue;
+            if (c.health != null && c.health.IsHealthBarAnimating) return true;
+        }
+        return false;
     }
     private void SwitchButtonState(bool isActive)
     {

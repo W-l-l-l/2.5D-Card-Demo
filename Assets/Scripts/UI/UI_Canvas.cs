@@ -22,18 +22,26 @@ public class UI_Canvas : MonoBehaviour
     {
         if (active == true)
         {
-            canvasGroup.alpha = 1;
-            canvasGroup.blocksRaycasts = true;
-            canvasGroup.interactable = true;
-            isActive = true;
-
+            EnterCanvas();
         }
         else
         {
-            canvasGroup.alpha = 0;
-            canvasGroup.blocksRaycasts = false;
-            canvasGroup.interactable = false;
-            isActive = false;
+            ExitCanvas();
         }
+    }
+
+    public virtual void EnterCanvas()
+    {
+        canvasGroup.alpha = 1;
+        canvasGroup.blocksRaycasts = true;
+        canvasGroup.interactable = true;
+        isActive = true;
+    }
+    public virtual void ExitCanvas()
+    {
+        canvasGroup.alpha = 0;
+        canvasGroup.blocksRaycasts = false;
+        canvasGroup.interactable = false;
+        isActive = false;
     }
 }

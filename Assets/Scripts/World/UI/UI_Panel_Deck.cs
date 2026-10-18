@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class UI_Panel_Deck : UI_Canvas
@@ -20,57 +21,86 @@ public class UI_Panel_Deck : UI_Canvas
 
     [SerializeField] private UI_Popup popup;
 
+    [Header("清空卡组")]
+    [Tooltip("清空时每张卡的出发间隔（秒）。0 = 同帧全部出发；大于单张飞行时长即为严格串行。")]
+    [SerializeField] private float clearStagger = 0.08f;
+
+    [Header("卡牌飞行")]
+    [Tooltip("跨面板飞行的时长（秒）。到位时刻固定，与距离无关。建议 0.15 ~ 0.5。")]
+    [SerializeField] private float flyDuration = 0.3f;
+
+    /// <summary>清空进行中：防止重复点「清空」起第二条协程。</summary>
+    private bool clearing;
+    private Coroutine clearCo;
+
+    /// <summary>是否正在逐张清空卡组。</summary>
+    public bool IsClearing => clearing;
+
     [Tooltip("该面板当前展示的角色，由外部（Info_All）注入。")]
     [SerializeField] private Character_Battle owner;
 
-    [Tooltip("背包页面板。切页时由本组件统一控制其显隐。")]
-    [SerializeField] private UI_Panel_Bag panelBag;
+    [Tooltip("卡牌详情层：非编辑模式点卡时打开")]
+    [SerializeField] private UI_Panel_CardDetail cardDetail;
 
     public void Init(Character_Battle character)
     {
         owner = character;
+        BindContents();
+    }
 
-        // 出战变动时：两个面板一起全量重刷（出战过滤会变，边框也要跟着变）
+    /// <summary>绑定两侧卡牌面板：注入回调、互相引用（counterpart）、各自 Init。</summary>
+    private void BindContents()
+    {
         if (allDeckContent != null)
         {
             allDeckContent.OnDeckChanged = OnCardToggled;
             allDeckContent.OnCardClickedNotify = OnCardClickedNotify;
-            allDeckContent.Init(owner);
+            allDeckContent.OnBattleCountChanged = RefreshCardNumber;
+            allDeckContent.OnCardInspect = OnCardInspectCard;
         }
         if (battleDeckContent != null)
         {
             battleDeckContent.OnDeckChanged = OnCardToggled;
             battleDeckContent.OnCardClickedNotify = OnCardClickedNotify;
-            battleDeckContent.Init(owner);
+            battleDeckContent.OnBattleCountChanged = RefreshCardNumber;
+            battleDeckContent.OnCardInspect = OnCardInspectCard;
         }
-    }
-    protected override void Awake()
-    {
-        base.Awake();
-    }
-    public override void Canvas_SetActive(bool active)
-    {
-        if (active == true)
-        {
-            if (owner != null)
-            {
-                if (battleDeckContent != null) battleDeckContent.Init(owner);
-                if (allDeckContent != null) allDeckContent.Init(owner);
-            }
+        // 两侧互相引用：点卡时把卡搬到对侧
+        if (battleDeckContent != null) battleDeckContent.counterpart = allDeckContent;
+        if (allDeckContent != null) allDeckContent.counterpart = battleDeckContent;
 
-            Button_Edit.EnterWindow();
-            Button_ExitEdit.ExitWindow();
-            Button_Clear.ExitWindow();
-            Button_Save.ExitWindow();
-        }
-        else
-        {
-            Button_Edit.ExitWindow();
-            Button_ExitEdit.ExitWindow();
-            Button_Clear.ExitWindow();
-            Button_Save.ExitWindow();
-        }
-        base.Canvas_SetActive(active);
+        // 飞行层 = transform.parent（Panel_Info_All）：不在 Mask 子树内，且排在面板之后。
+        Transform fly = transform.parent != null ? transform.parent : transform;
+        if (battleDeckContent != null) battleDeckContent.flyLayer = fly;
+        if (allDeckContent != null) allDeckContent.flyLayer = fly;
+
+        // 飞行时长走同一条注入路径：面板上留唯一可见参数，避免两处序列化不一致。
+        if (battleDeckContent != null) battleDeckContent.flyDuration = flyDuration;
+        if (allDeckContent != null) allDeckContent.flyDuration = flyDuration;
+
+        if (battleDeckContent != null) battleDeckContent.Init(owner);
+        if (allDeckContent != null) allDeckContent.Init(owner);
+    }
+    public override void EnterCanvas()
+    {
+        if (owner != null) BindContents();
+
+        Button_Edit.EnterWindow();
+        Button_ExitEdit.ExitWindow();
+        Button_Clear.ExitWindow();
+        Button_Save.ExitWindow();
+
+        if (cardDetail != null) cardDetail.Close();     // 防止上次残留
+
+        base.EnterCanvas();
+    }
+    public override void ExitCanvas()
+    {
+        StopClearing();     // 停止清空协程，避免往隐藏面板里飞
+        ExitEditMode();
+        if (cardDetail != null) cardDetail.Close();     // 离页关掉详情
+
+        base.ExitCanvas();
     }
     public void EnterEditMode()
     {
@@ -92,10 +122,7 @@ public class UI_Panel_Deck : UI_Canvas
     /// <summary>退出编辑（默认放弃改动：回滚内存 + 丢弃快照）。</summary>
     public void ExitEditMode() => ExitEditMode(false);
 
-    /// <summary>
-    /// 退出编辑。commit=true 表示改动已保存（不回滚）；
-    /// commit=false 表示放弃改动（回滚到进入编辑时的快照）。
-    /// </summary>
+    /// <summary>退出编辑；commit=false 时回滚到进入编辑时的快照。</summary>
     public void ExitEditMode(bool commit)
     {
         if (!editMode) return;
@@ -137,6 +164,21 @@ public class UI_Panel_Deck : UI_Canvas
         dirty = true;
     }
 
+    /// <summary>非编辑模式点卡：把这张卡交给详情层放大显示。</summary>
+    private void OnCardInspectCard(CardItem_Bag_World item)
+    {
+        if (cardDetail == null || item == null) return;
+
+        CardItemSO so = item.entry != null ? item.entry.so : item.cardItemSO;
+        cardDetail.Open(so, item.index);
+    }
+
+    /// <summary>刷新「出战数 / 上限」文本；两个面板的通知都接到这里。</summary>
+    private void RefreshCardNumber()
+    {
+        if (battleDeckContent is BattleDeckContent battle) battle.UpdateText_CardNumber();
+    }
+
     /// <summary>点“退出编辑”按钮：有改动先弹确认，无改动直接退出。</summary>
     public void OnExitEditButtonClick()
     {
@@ -160,7 +202,7 @@ public class UI_Panel_Deck : UI_Canvas
     /// <summary>保存确认：写盘成功则清 dirty 并自动退出编辑（不弹窗）。</summary>
     private void OnSaveConfirmed()
     {
-        if (DeckRepository.SaveToDisk())
+        if (GameSaveManager.SaveAll())
         {
             dirty = false;
             ExitEditMode(true);   // 已保存：不回滚，丢弃快照
@@ -171,31 +213,58 @@ public class UI_Panel_Deck : UI_Canvas
         TryToSaveBattleDeck();
     }
 
-    /// <summary>点 bag 按钮：有未保存改动先弹确认，确定后再切到背包页。</summary>
-    public void TrySwitchToBag()
+    /// <summary>点「清空」：出战卡逐张飞回牌库（无二次确认，点击瞬间先收尾在飞的卡）。</summary>
+    public void OnClearButtonClick()
     {
-        if (HasUnsavedChanges)
-        {
-            popup.Show("退出编辑", "有未保存的改动，退出将丢失。",
-                new UI_Popup_Button("取消", null),
-                new UI_Popup_Button("退出", () =>
-                {
-                    ExitEditMode();
-                    Canvas_SetActive(false);
-                    if (panelBag != null) panelBag.Canvas_SetActive(true);
-                }));
-            return;
-        }
-        ExitEditMode();
-        Canvas_SetActive(false);
-        if (panelBag != null) panelBag.Canvas_SetActive(true);
+        if (!editMode || battleDeckContent == null) return;
+        if (clearing) return;                       // 已在清空
+
+        // 点击瞬间：把两侧在飞的卡直接传送到目标位置，避免清空流程中把它们销毁。
+        battleDeckContent.FinishAllFlights();
+        if (allDeckContent != null) allDeckContent.FinishAllFlights();
+
+        if (battleDeckContent.CardCount == 0) return;
+
+        SetCardClicksLocked(true);                  // 清空期间忽略用户点卡
+        clearCo = StartCoroutine(CoClearBattleDeck());
     }
 
-    /// <summary>点 deck 按钮：从背包页切回卡牌页（背包无编辑态，不弹窗）。</summary>
-    public void SwitchFromBagToDeck()
+    private IEnumerator CoClearBattleDeck()
     {
-        ExitEditMode();
-        Canvas_SetActive(true);
-        if (panelBag != null) panelBag.Canvas_SetActive(false);
+        clearing = true;
+
+        while (battleDeckContent != null && battleDeckContent.CardCount > 0)
+        {
+            CardItem_Bag_World card = battleDeckContent.GetCardAt(0);
+            if (card == null) break;                        // 防御：不该发生
+
+            // 用清空专用入口：绕过点击锁（用户在清空期间点卡无效），其余链路与点卡一致。
+            battleDeckContent.MoveCardForClear(card);
+
+            if (battleDeckContent.GetCardAt(0) == card) break;   // 没能搬走 -> 停，防死循环
+
+            // timeScale 在 Info_All 打开时为 0，必须用 Realtime 版本，否则永不 tick。
+            if (clearStagger > 0f) yield return new WaitForSecondsRealtime(clearStagger);
+            else yield return null;
+        }
+
+        SetCardClicksLocked(false);                 // 解锁点卡
+        clearing = false;
+        clearCo = null;
+    }
+
+    /// <summary>捏断清空协程并复位标志（面板关闭 / 手动中止时调用）。</summary>
+    private void StopClearing()
+    {
+        if (clearCo != null) { StopCoroutine(clearCo); clearCo = null; }
+        SetCardClicksLocked(false);                 // 关面板时协程走不到尾部，靠这里解锁
+        clearing = false;
+    }
+
+    /// <summary>清空期间锁住两侧面板的点卡（忽略用户点击）。</summary>
+    private void SetCardClicksLocked(bool locked)
+    {
+        if (battleDeckContent != null) battleDeckContent.clickLocked = locked;
+        if (allDeckContent != null) allDeckContent.clickLocked = locked;
     }
 }

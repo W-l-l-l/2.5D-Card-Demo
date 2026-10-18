@@ -888,6 +888,7 @@ GameObject:
   - component: {fileID: -3173202401284204593}
   - component: {fileID: 316111244173628685}
   - component: {fileID: 7960777938201639517}
+  - component: {fileID: -2463825340809725370}
   m_Layer: 5
   m_Name: CardItem_Bag_World
   m_TagString: Untagged
@@ -941,6 +942,9 @@ MonoBehaviour:
   cardItemSO: {fileID: 0}
   index: 0
   originalPos: {x: 0, y: 0}
+  isBattleCard: 0
+  battleFrameColor: {r: 1, g: 0.85, b: 0.3, a: 1}
+  normalFrameColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &316111244173628685
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -967,8 +971,7 @@ MonoBehaviour:
   elasticFrequency: 12
   elasticSingleBounce: 0
   elasticApproachTime: 0.12
-  canvasGroup: {fileID: 0}
-  cardItem: {fileID: 0}
+  canvasGroup: {fileID: -2463825340809725370}
   offset_Y: 120
   dragging_MoveSpeed: 14
 --- !u!114 &7960777938201639517
@@ -983,7 +986,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 199df6c3edf958849a382356f17ff2bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardItem_View
-  cardItem: {fileID: 0}
   cardItemSO: {fileID: 0}
   CardBackground: {fileID: 1362708514665930532}
   CardHighlight: {fileID: 5772810735269842505}
@@ -996,6 +998,18 @@ MonoBehaviour:
   CardCostText: {fileID: 3513821407188043221}
   CardIndexText: {fileID: 7356209021767262335}
   CardVfxRoot: {fileID: 4847611144727453811}
+--- !u!225 &-2463825340809725370
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1473194547801345826}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1493321862813162553
 GameObject:
   m_ObjectHideFlags: 0
@@ -6930,7 +6944,6 @@ MonoBehaviour:
   - {fileID: 382328968355825826}
   - {fileID: 2095268688909495711}
   - {fileID: 2214302451728338871}
-  cardItem: {fileID: 0}
 --- !u!223 &6588428319939414497
 Canvas:
   m_ObjectHideFlags: 0

@@ -4,16 +4,16 @@ using UnityEngine;
 
 public class StateMachine
 {
-    public CharacterState currentState { get; private set; }
+    public IState currentState { get; private set; }
     public bool canChangeState = true;
 
-    public void Initalize(CharacterState state)
+    public void Initalize(IState state)
     {
         canChangeState = true;
         currentState = state;
         currentState.Enter();
     }
-    public void ChangeState(CharacterState state)
+    public void ChangeState(IState state)
     {
         if (canChangeState == false)
             return;

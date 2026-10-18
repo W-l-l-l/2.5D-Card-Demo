@@ -23,6 +23,9 @@ public class Character_Health : MonoBehaviour
 
     public bool isDeaded;
 
+    /// <summary>血量条宽度动画是否还在播。结算前要等它播完再弹面板。</summary>
+    public bool IsHealthBarAnimating => healthBar != null && healthBar.IsAnimating;
+
     private void Awake()
     {
         owner = GetComponent<Character_Battle>();

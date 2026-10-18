@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: -6639002575202435146}
   - component: {fileID: 8948122295393979418}
   - component: {fileID: 4291705413985166223}
+  - component: {fileID: 2013912955387311724}
   - component: {fileID: 4538296071842395017}
   m_Layer: 5
   m_Name: PlayerPrefab
@@ -75,7 +76,7 @@ MonoBehaviour:
   AllSprite: {fileID: 21300000, guid: 863fbdd536f18ba408833db92fa6e3d1, type: 3}
   characterId: 1
   statSetupSO: {fileID: 11400000, guid: 714e1f65907c8eb45bc2efa24d0bef62, type: 2}
-  isPlayer: 0
+  isPlayer: 1
 --- !u!114 &5430016384580778994
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95,6 +96,7 @@ MonoBehaviour:
   scaleSpeed: 15
   alphaSpeed: 5
   arriveThreshold: 0.1
+  worldMoveTimeout: 2
   scaledThreshold: 0.01
   alphaThreshold: 0.01
   elasticOvershoot: 20
@@ -133,6 +135,7 @@ MonoBehaviour:
     handPile: []
     discardPile: []
     exilePile: []
+  cards: []
 --- !u!114 &5093414656390892016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147,12 +150,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Character_Stats
   statGroup:
     maxHp:
-      baseValue: 1000
+      baseValue: 100
       minValue: 1
       maxValue: 100000
       modifiers: []
     attack:
-      baseValue: 10
+      baseValue: 100
       minValue: 0
       maxValue: 100000
       modifiers: []
@@ -215,7 +218,7 @@ MonoBehaviour:
   dotDamageColor: {r: 0.75, g: 0.45, b: 1, a: 1}
   healColor: {r: 0.36, g: 0.95, b: 0.5, a: 1}
   damageNumberPool: {fileID: 4538296071842395017}
-  currentHealth: 100
+  currentHealth: 1000
   isDeaded: 0
 --- !u!114 &-6639002575202435146
 MonoBehaviour:
@@ -262,12 +265,54 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Character_Bag
   items:
-  - itemSO: {fileID: 11400000, guid: 84a054a17219edd40954b69febabba65, type: 2}
-    count: 1
-  - itemSO: {fileID: 11400000, guid: d7ffe0dc9e334d1191a3a10ad107d25b, type: 2}
-    count: 1
-  - itemSO: {fileID: 11400000, guid: 703f8ad9b0b54cb2ac366bfcfa24d7cc, type: 2}
+  - itemSO: {fileID: 11400000, guid: 89d761bdfd944ef997155badd273ac51, type: 2}
+    count: 3
+  - itemSO: {fileID: 11400000, guid: 9da0587d9da64b2d8f4bffd4ba466562, type: 2}
+    count: 2
+  - itemSO: {fileID: 11400000, guid: ce79f467015f400f8fb2804f00c243c8, type: 2}
     count: 5
+  - itemSO: {fileID: 11400000, guid: c6a42b1302bc4b08a1d81ed7788e7bde, type: 2}
+    count: 1
+  - itemSO: {fileID: 11400000, guid: 23073c08792c491fa0d74f97ff9a1e03, type: 2}
+    count: 1
+  - itemSO: {fileID: 11400000, guid: 11f1a8ddc5d3485c943cfcbd82bd4529, type: 2}
+    count: 1
+  - itemSO: {fileID: 11400000, guid: c6d65a81eef84d919e4bc9dce6b8974e, type: 2}
+    count: 99
+  - itemSO: {fileID: 11400000, guid: 10d75621cd3a4db5ac0eb41ea17eb0e9, type: 2}
+    count: 9999
+  - itemSO: {fileID: 11400000, guid: c2eff4e3419f479fa10fde8c73b5c098, type: 2}
+    count: 1
+  - itemSO: {fileID: 11400000, guid: bf88f454a4b94e6aa88e777e9072bc15, type: 2}
+    count: 5
+  - itemSO: {fileID: 11400000, guid: 1aa5ee989e52460eb9f902d1ad3a0898, type: 2}
+    count: 1
+  - itemSO: {fileID: 11400000, guid: 31e87ddd847a448eb4596bb7273996a9, type: 2}
+    count: 1
+  - itemSO: {fileID: 11400000, guid: 23ba9e6308ff40a0a1d1c7622ede72cd, type: 2}
+    count: 2
+  - itemSO: {fileID: 11400000, guid: dbc3b897cac24263a8f4ee1edc03cb7b, type: 2}
+    count: 1
+  - itemSO: {fileID: 11400000, guid: e0547ab8874643509e4a3ee624e2dd8a, type: 2}
+    count: 1
+--- !u!114 &2013912955387311724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3701969931228238617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41f03ee181b2e0341a9549835924905d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Character_Qi
+  basicElementCards:
+  - {fileID: 11400000, guid: bd0ddfd8eca94c0ea2e7d6525993fc8c, type: 2}
+  - {fileID: 11400000, guid: 4d4b4574b2e749f0abdf6800f21dc553, type: 2}
+  - {fileID: 11400000, guid: 678b5217c25a49b38b95c81cdf921fe6, type: 2}
+  - {fileID: 11400000, guid: 00f362905fe247cea013d618fac49050, type: 2}
+  - {fileID: 11400000, guid: dab34e9c84874eb6b009efb19c25c3fd, type: 2}
 --- !u!114 &4538296071842395017
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -718,6 +763,16 @@ PrefabInstance:
       propertyPath: owner
       value: 
       objectReference: {fileID: 8849612411280528468}
+    - target: {fileID: 6401874610522542667, guid: f5aa894bb9f1fb54a9e1be2e16ed5c07,
+        type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6401874610522542667, guid: f5aa894bb9f1fb54a9e1be2e16ed5c07,
+        type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

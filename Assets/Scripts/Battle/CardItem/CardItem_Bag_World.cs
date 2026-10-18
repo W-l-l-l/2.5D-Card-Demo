@@ -42,6 +42,12 @@ public class CardItem_Bag_World : CardItem_Bag, IPointerClickHandler
         view.CardFrame.color = inBattle ? battleFrameColor : normalFrameColor;
     }
 
+    /// <summary>跨面板移动后由 DeckContent 调用，重取父级容器缓存。</summary>
+    public void RebindContentNow()
+    {
+        RebindContent();
+    }
+
     /// <summary>注入点击回调（DeckContent 在 AddCard 时调用）。</summary>
     public void SetClickHandler(Action<CardItem_Bag_World> handler)
     {
@@ -49,10 +55,12 @@ public class CardItem_Bag_World : CardItem_Bag, IPointerClickHandler
     }
 
     /// <summary>
-    /// 点击入口。是否生效由 DeckContent 决定（非编辑模式点击不做任何事）。
+    /// 点击入口。只处理左键（右键不切换出战）。是否生效由 DeckContent 决定：
+    /// 编辑模式切出战，非编辑模式请求查看详情。
     /// </summary>
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (eventData.button != PointerEventData.InputButton.Left) return;
         if (clickHandler == null) return;
         clickHandler(this);
     }

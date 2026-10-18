@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a2f1a45ad7d4cf7b18f218138c9ee76, type: 3}
+  m_Name: ItemSeed
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSeedSO
+  rows:
+  - characterId: 1
+    items:
+    - id: 1
+      count: 3
+    - id: 2
+      count: 2
+    - id: 3
+      count: 5
+    - id: 4
+      count: 1
+    - id: 5
+      count: 1
+    - id: 901
+      count: 1
+    - id: 902
+      count: 99
+    - id: 903
+      count: 9999
+    - id: 904
+      count: 1
+    - id: 905
+      count: 5
+    - id: 906
+      count: 1
+    - id: 907
+      count: 1
+    - id: 908
+      count: 2
+    - id: 909
+      count: 1
+    - id: 910
+      count: 1
+  - characterId: 2
+    items:
+    - id: 1
+      count: 1
+    - id: 3
+      count: 2
+  - characterId: 3
+    items:
+    - id: 4
+      count: 4
+  - characterId: 4
+    items:
+    - id: 5
+      count: 2

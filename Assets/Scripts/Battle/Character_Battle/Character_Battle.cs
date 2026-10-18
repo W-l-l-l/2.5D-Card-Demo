@@ -12,6 +12,11 @@ public class Character_Battle : MonoBehaviour
     public Character_Mana mana;
     public Character_Shield shield;
     public Character_Bag bag;
+    private Character_Qi _qi;
+
+    /// <summary>五行气。按需取组件 —— 世界场景 Character_Team.members 直接挂 prefab 资产，
+    /// 那上面的 Awake 不会跑，只靠 Awake 赋值会拿到 null。</summary>
+    public Character_Qi qi => _qi != null ? _qi : (_qi = GetComponent<Character_Qi>());
 
     private Animator anim;
     public RectTransform rect {  get; private set; }
@@ -61,6 +66,12 @@ public class Character_Battle : MonoBehaviour
 
         // 卡组注入：从 DeckRepository 取该角色的出战卡组
         if (cardBag != null) cardBag.Setup(characterId);
+
+        // 背包注入：从 BagRepository 取该角色的背包
+        if (bag != null) bag.Setup(characterId);
+
+        // 气：数值真相住 QiRepository，这里只让它建索引（Init 幂等，重复调无副作用）
+        if (qi != null) qi.Init();
     }
     public void SetupStats()
     {

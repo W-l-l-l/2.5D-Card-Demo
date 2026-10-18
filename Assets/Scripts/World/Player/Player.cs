@@ -51,6 +51,7 @@ public class Player : Character
         if (enemy == null) return;
 
         GameSession.PendingEnemyId = enemy.id;
+        GameSession.SetPendingLoot(enemy.Loot != null ? enemy.Loot.GetAllLoot() : null);
 
         GameSession.SetTeams(
             team != null ? team.members : null,

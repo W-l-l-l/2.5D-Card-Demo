@@ -7,16 +7,13 @@ public class Character_CardBag : MonoBehaviour
 
     public CardDeckRuntime cardDeck;
 
+    //游戏运行时卡组存放地
+    public List<CardEntrySave> cards = new List<CardEntrySave>();
+
     private void Awake()
     {
         owner = GetComponent<Character_Battle>();
     }
-
-    /// <summary>
-    /// 战斗开始时由 Character_Battle.Init 调用。
-    /// 数据源＝DeckRepository 里该角色的[出战卡组]，不再直接读种子 SO。
-    /// 必须在 DeckRepository.Initialize 之后调用（GameManager.Awake 已完成）。
-    /// </summary>
     public void Setup(int characterId)
     {
         if (characterId == 0)

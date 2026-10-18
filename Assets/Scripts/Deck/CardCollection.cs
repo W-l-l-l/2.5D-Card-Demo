@@ -46,6 +46,14 @@ public class CharacterDeckData
     /// <summary>该角色的全部卡牌。出战与否看每张自己的 inBattle。</summary>
     public List<CardEntry> cards = new List<CardEntry>();
 
+    /// <summary>卡组内容变了（加卡 / 删卡 / 改出战）。显示层订阅它自动重取。</summary>
+    public event System.Action Changed;
+
+    private void Notify()
+    {
+        if (Changed != null) Changed();
+    }
+
     public int Count => cards.Count;
 
     /// <summary>出战张数（现算，不缓存）。</summary>
@@ -116,11 +124,13 @@ public class CharacterDeckData
         if (entry.inBattle)
         {
             entry.inBattle = false;
+            Notify();
             return true;
         }
 
         if (IsBattleFull) return false;
         entry.inBattle = true;
+        Notify();
         return true;
     }
 
@@ -131,14 +141,78 @@ public class CharacterDeckData
         if (entry.inBattle == inBattle) return false;
         if (inBattle && IsBattleFull) return false;
         entry.inBattle = inBattle;
+        Notify();
         return true;
     }
 
     /// <summary>全部撤出出战。</summary>
     public void ClearBattle()
     {
+        bool had = false;
         for (int i = 0; i < cards.Count; i++)
-            if (cards[i] != null) cards[i].inBattle = false;
+        {
+            if (cards[i] == null || !cards[i].inBattle) continue;
+            cards[i].inBattle = false;
+            had = true;
+        }
+        if (had) Notify();
+    }
+
+    /// <summary>
+    /// 加一张卡。同名**不合并** —— 每张是独立的 CardEntry，各自带 inBattle。
+    /// 出战已满时不给出战身份，退化成非出战（防调用方越界）。
+    /// 返回新建的条目，so 为空时返回 null。
+    /// </summary>
+    public CardEntry AddCard(CardItemSO so, bool inBattle = false)
+    {
+        if (so == null)
+        {
+            Debug.LogError($"[Deck] 角色 {characterId} 要加的卡为空，已忽略");
+            return null;
+        }
+
+        bool wantBattle = inBattle;
+        if (wantBattle && IsBattleFull)
+        {
+            Debug.LogWarning($"[Deck] 角色 {characterId} 出战已满 {MaxBattle} 张，新卡 {so.cardName} 以非出战加入");
+            wantBattle = false;
+        }
+
+        CardEntry entry = new CardEntry(so, wantBattle);
+        cards.Add(entry);
+        Notify();
+        return entry;
+    }
+
+    /// <summary>
+    /// 按卡号删卡：优先删非出战（保住出战卡组），非出战不够才动出战并打警告。
+    /// 返回实际删除张数；数量不足时只删能删的，调用方自行核对。
+    /// </summary>
+    public int RemoveCard(int cardId, int count)
+    {
+        if (count <= 0) return 0;
+
+        int removed = 0;
+
+        for (int i = cards.Count - 1; i >= 0 && removed < count; i--)
+        {
+            CardEntry e = cards[i];
+            if (e == null || e.so == null || e.so.id != cardId || e.inBattle) continue;
+            cards.RemoveAt(i);
+            removed++;
+        }
+
+        for (int i = cards.Count - 1; i >= 0 && removed < count; i--)
+        {
+            CardEntry e = cards[i];
+            if (e == null || e.so == null || e.so.id != cardId) continue;
+            Debug.LogWarning($"[Deck] 角色 {characterId} 的出战卡 {e.so.cardName} 被消耗");
+            cards.RemoveAt(i);
+            removed++;
+        }
+
+        if (removed > 0) Notify();
+        return removed;
     }
 
     // ------------------------------------------------------------------

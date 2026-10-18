@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 4538296071842395124}
   - component: {fileID: 6940510046101009456}
   - component: {fileID: 4538296071842395020}
+  - component: {fileID: -3309003149084396191}
   m_Layer: 5
   m_Name: enemyPrefab_Demo
   m_TagString: Untagged
@@ -95,6 +96,7 @@ MonoBehaviour:
   scaleSpeed: 15
   alphaSpeed: 5
   arriveThreshold: 0.1
+  worldMoveTimeout: 2
   scaledThreshold: 0.01
   alphaThreshold: 0.01
   elasticOvershoot: 20
@@ -280,6 +282,24 @@ MonoBehaviour:
   stackInterval: 0.25
   stackOffsetY: 34
   maxStackIndex: 4
+--- !u!114 &-3309003149084396191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3701969931228238617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41f03ee181b2e0341a9549835924905d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Character_Qi
+  basicElementCards:
+  - {fileID: 11400000, guid: bd0ddfd8eca94c0ea2e7d6525993fc8c, type: 2}
+  - {fileID: 11400000, guid: 4d4b4574b2e749f0abdf6800f21dc553, type: 2}
+  - {fileID: 11400000, guid: 678b5217c25a49b38b95c81cdf921fe6, type: 2}
+  - {fileID: 11400000, guid: 00f362905fe247cea013d618fac49050, type: 2}
+  - {fileID: 11400000, guid: dab34e9c84874eb6b009efb19c25c3fd, type: 2}
 --- !u!1 &7197335670171556979
 GameObject:
   m_ObjectHideFlags: 0

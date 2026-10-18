@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de40289187249c5429f802748c0bc3f6, type: 3}
+  m_Name: "Item_\u7EFF\u843C"
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  Id: 2
+  itemName: "\u7EFF\u843C"
+  icon: {fileID: -2708143004510985293, guid: 9777f1f320f3696439db1e1cad6e90aa, type: 3}
+  description: "\u82B1\u843C\u9752\u7EFF\u3001\u751F\u673A\u76CE\u7136\uFF0C\u6728\u6C14\u6240\u949F\u3002"
+  itemType: 1
+  element_Metal: 0
+  element_Wood: 1
+  element_Water: 0
+  element_Fire: 0
+  element_Earth: 0

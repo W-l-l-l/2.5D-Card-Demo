@@ -4,6 +4,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Item_", menuName = "²×À½½ç/ÎïÆ·", order = 0)]
 public class ItemSO : ScriptableObject
 {
+    public int Id;
     public string itemName;
     public Sprite icon;
     [TextArea]

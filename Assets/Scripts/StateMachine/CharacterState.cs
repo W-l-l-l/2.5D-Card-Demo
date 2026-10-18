@@ -1,8 +1,7 @@
 using UnityEngine;
 
-public abstract class CharacterState
+public abstract class CharacterState : IState
 {
-    protected StateMachine stateMachine;
     protected string animBoolName;
 
     protected Animator anim;
@@ -11,22 +10,22 @@ public abstract class CharacterState
     protected float stateTimer;
     protected bool triggerCalled;
 
-    public CharacterState(StateMachine stateMachine, string animBoolName)
+    protected CharacterState(StateMachine stateMachine ,string animBoolName) : base(stateMachine)
     {
-        this.stateMachine = stateMachine;
         this.animBoolName = animBoolName;
     }
-    public virtual void Enter()
+
+    public override void Enter()
     {
         anim.SetBool(animBoolName, true);
         triggerCalled = false;
     }
-    public virtual void Update()
+    public override void Update()
     {
         stateTimer -= Time.deltaTime;
         UpdateAnimationParameters();
     }
-    public virtual void Exit()
+    public override void Exit()
     {
         anim.SetBool(animBoolName, false);
     }

@@ -38,4 +38,8 @@ public class Character : MonoBehaviour
     {
         stateMachine.UpdateActiveState();
     }
+    public virtual void Init()
+    {
+        team.Init();
+    }
 }

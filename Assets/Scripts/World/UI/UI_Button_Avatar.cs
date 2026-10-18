@@ -41,8 +41,10 @@ public class UI_Button_Avatar : MonoBehaviour
     private void OnClicked()
     {
         if (canvas == null || owner_Battle == null) return;
-        BeChoosen();
-        EventCenter.CallChangeCharacterEvent(owner_Battle);
+        // Route through the canvas gate: it confirms unsaved edit-mode changes
+        // (and ignores re-clicks on the current character) before broadcasting.
+        // Highlight is applied by the gate only after the user confirms.
+        canvas.TryChangeOwner(owner_Battle, this);
     }
     public void BeChoosen()
     {
