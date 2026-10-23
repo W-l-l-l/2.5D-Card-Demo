@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: de40289187249c5429f802748c0bc3f6, type: 3}
-  m_Name: "Item_\u8D64\u53F6"
+  m_Name: "Item_0021_\u7EA2\u85E4"
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
-  Id: 4
-  itemName: "\u8D64\u53F6"
-  icon: {fileID: 4257599632985890307, guid: 9777f1f320f3696439db1e1cad6e90aa, type: 3}
-  description: "\u53F6\u8D64\u5982\u4E39\u7802\u3001\u6027\u6E29\uFF0C\u706B\u6C14\u6240\u805A\uFF0C\u591A\u5165\u9633\u521A\u7206\u70C8\u4E4B\u65B9\u3002"
+  Id: 21
+  itemName: "\u7EA2\u85E4"
+  icon: {fileID: 2387200977345673578, guid: 250e0b773b354934d94f74cea74871ef, type: 3}
+  description: "\u85E4\u830E\u7EA2\u8910\u3001\u76D8\u7ED3\u5C71\u77F3\uFF0C\u706B\u571F\u76F8\u517B\uFF0C\u4E3A\u6E29\u4E2D\u6B62\u75DB\u4E4B\u54C1\u3002"
   itemType: 1
   element_Metal: 0
   element_Wood: 0
   element_Water: 0
-  element_Fire: 1
-  element_Earth: 0
+  element_Fire: 0.8
+  element_Earth: 0.2
