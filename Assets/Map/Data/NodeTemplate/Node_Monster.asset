@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eef36ee08a88d8148b50450d928742e3, type: 3}
+  m_Name: Node_Monster
+  m_EditorClassIdentifier: Assembly-CSharp::MapNodeTemplateSO
+  nodeType: 0
+  variantName: "\u53cc\u9ab7\u9ac5"
+  label: "\u6218"
+  baseColor: {r: 0.72156864, g: 0.28235295, b: 0.29019609, a: 1}
+  weight: 40
+  minLayer: 2
+  maxLayer: 99
+  enemyCharacterIds: 0500000005000000
+  loot: []

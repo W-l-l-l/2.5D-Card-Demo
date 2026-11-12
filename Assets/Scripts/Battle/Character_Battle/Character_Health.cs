@@ -36,9 +36,13 @@ public class Character_Health : MonoBehaviour
     }
     private void Start()
     {
-        currentHealth = stats.statGroup.maxHp.GetValue();
+        // 血量跨战斗保留: 库里存过就带伤开局(秘境推进), 没见过这一行就是满血
+        float maxHp = stats.statGroup.maxHp.GetValue();
+        float stored = owner != null ? StatRepository.GetHealth(owner.characterId) : 0f;
 
-        healthBar.Init_Max(stats.statGroup.maxHp.GetValue(),currentHealth);
+        currentHealth = stored <= 0f ? maxHp : Mathf.Clamp(stored, 1f, maxHp);
+
+        healthBar.Init_Max(maxHp, currentHealth);
     }
     public void TakeDamageByCard(Character_Battle applier, CardEffectData effectData)
     {
@@ -57,6 +61,7 @@ public class Character_Health : MonoBehaviour
             if (isDeaded) break;
             float oneHit = finalDamage;
             if (owner.shield != null) oneHit = owner.shield.TakeDamage(oneHit);
+            if (owner.buff != null) oneHit = owner.buff.ApplyBeAttackMultiplier(oneHit);   // 破盾：每段受击消耗 1 层
             ReduceHealth(oneHit, isCrit ? DamageNumberKind.Crit : DamageNumberKind.Normal);
         }
     }

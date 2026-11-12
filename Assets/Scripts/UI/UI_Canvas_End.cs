@@ -55,11 +55,58 @@ public class UI_Canvas_End : UI_Canvas
         }
     }
 
+    /// <summary>把本场玩家的剩余血量写回属性库。CurrentPlayers 存的是 prefab, 只能现场找实例。</summary>
+    private void FlushPlayerHealth()
+    {
+        Character_Battle[] all = FindObjectsByType<Character_Battle>(FindObjectsSortMode.None);
+
+        for (int i = 0; i < all.Length; i++)
+        {
+            Character_Battle c = all[i];
+            if (c == null || !c.isPlayer || c.health == null) continue;
+
+            StatRepository.SetHealth(c.characterId, c.health.currentHealth);
+        }
+    }
+
     public void OnReturnWorldClicked()
     {
         GrantLoot();
-        GameSession.MarkDefeated(GameSession.PendingEnemyId);
+
+        // 秘境里打赢才写回血量: 世界战斗不扣血, 失败交给秘境的进门快照回滚
+        if (lastResult == BattleResult.PlayerWin && GameSession.InSecretBattle)
+        {
+            FlushPlayerHealth();
+        }
+
+        // 只有打赢才记击败: 输了回世界, 敌人还在
+        if (lastResult == BattleResult.PlayerWin && GameSession.PendingEnemyId > 0)
+        {
+            WorldCharacterRepository.MarkDefeated(GameSession.PendingEnemyId);
+        }
+
+        // 秘境战斗失败 = 退出秘境: 回入口场景并清掉地图进度
+        bool quitSecret = lastResult != BattleResult.PlayerWin && GameSession.InSecretBattle;
+
+        GameSession.InSecretBattle = false;
         Hide();
+
+        if (quitSecret)
+        {
+            MapSession.Clear();
+
+            // 失败 = 失去秘境内收益: 必须先回滚再切场景, 新场景才会读到旧值
+            GameSaveManager.RestoreSecretSnapshot();
+            GameSaveManager.DeleteSecretSnapshot();
+
+            string target = string.IsNullOrEmpty(GameSession.SecretEntryScene)
+                ? "SampleScene"
+                : GameSession.SecretEntryScene;
+
+            GameManager.Scene.ChangeScene(target);
+            return;
+        }
+
         GameManager.Scene.ChangeToPreviousScene();
     }
     public void OnRetryClicked()

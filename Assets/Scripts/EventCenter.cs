@@ -39,4 +39,11 @@ public class EventCenter : MonoBehaviour
     public static event Action<BattleResult> BattleEndedEvent;
     public static void CallBattleEndedEvent(BattleResult result)
         => BattleEndedEvent?.Invoke(result);
+
+    /// <summary>某角色血量变化（修炼进位回血等）；订阅方只刷新显示，禁止在此再次广播。</summary>
+    public static event Action<Character_Battle> CharacterHealthChangedEvent;
+    public static void CallCharacterHealthChangedEvent(Character_Battle character)
+    {
+        CharacterHealthChangedEvent?.Invoke(character);
+    }
 }

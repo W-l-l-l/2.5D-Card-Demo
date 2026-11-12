@@ -75,7 +75,6 @@ MonoBehaviour:
   AvatarSprite: {fileID: 0}
   AllSprite: {fileID: 0}
   characterId: 3
-  statSetupSO: {fileID: 11400000, guid: 714e1f65907c8eb45bc2efa24d0bef62, type: 2}
   isPlayer: 0
 --- !u!114 &5430016384580778994
 MonoBehaviour:

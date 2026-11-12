@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5ee68cfa20771a48c1fcdc7b3e7443d, type: 3}
+  m_EditorClassIdentifier: 
+  m_Name: "CardRecipe_0014_\u71CE\u539F\u706B"
+  resultCardId: 14
+  resultCount: 1
+  cardCosts:
+  - cardId: 9
+    count: 2
+  metal:
+    min: 0
+    max: 0.4
+  wood:
+    min: 0
+    max: 0.4
+  water:
+    min: 0
+    max: 0.4
+  fire:
+    min: 2
+    max: 3
+  earth:
+    min: 0
+    max: 0.4
+  note: "03-\u6570\u503C\u8BBE\u5B9A/\u5361\u6C60/0014_\u71CE\u539F\u706B.md \u00A7\u4E94"

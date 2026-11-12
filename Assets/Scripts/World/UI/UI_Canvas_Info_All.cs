@@ -110,33 +110,24 @@ public class UI_Canvas_Info_All : UI_Canvas
     public override void Canvas_SetActive(bool active)
     {
         base.Canvas_SetActive(active);
-        if (active)
-        {
-            if (panel_Deck != null) panel_Deck.ExitEditMode();
-            GameManager.Pause();
-        }
-        else
-        {
-            if (panel_Deck != null) panel_Deck.ExitEditMode();
-            GameManager.Resume();
-        }
+        if (panel_Deck != null) panel_Deck.ExitEditMode();
     }
     private void OnInfoPerformed(CallbackContext ctx)
     {
-        if (popup != null && popup.isActive) return;
+        if (UI_Stack.IsBlocked(this)) return;
         SwitchActive_Owner();
     }
 
     private void OnEscPerformed(CallbackContext ctx)
     {
-        if (popup != null && popup.isActive) return;   // popup on top: let it handle ESC
+        if (!UI_Stack.IsTop(this)) return;   // popup on top: let it handle ESC
         SwitchActive_Owner();                          // only hooked while info panel is open
     }
 
     /// <summary>右键：在加材料模式里退出该模式（设置界面的右键由 UI_Canvas_Setting 自己处理）。</summary>
     private void OnRightClickPerformed(CallbackContext ctx)
     {
-        if (popup != null && popup.isActive) return;
+        if (!UI_Stack.IsTop(this)) return;
 
         if (panel_Cultivate != null && panel_Cultivate.AddMaterialMode)
             panel_Cultivate.ExitAddMaterialMode();
@@ -167,12 +158,24 @@ public class UI_Canvas_Info_All : UI_Canvas
 
         OnCharacterChanged(cb);
     }
+    /// <summary>取弹窗；Map 场景未复制 Canvas_Popup 时返回 null，调用方需降级。</summary>
+    private UI_Popup ResolvePopup()
+    {
+        if (popup != null) return popup;
+
+        // 跨场景复制会丢引用，这里兜底找一次并缓存；找不到交给调用方降级
+        popup = FindFirstObjectByType<UI_Popup>(FindObjectsInactive.Include);
+        return popup;
+    }
+
     public void SwitchActive_Owner()
     {
+        UI_Popup tip = ResolvePopup();
+
         // 正在关闭，且编辑中有未保存改动：先弹确认，不立即关闭
-        if (isActive && panel_Deck != null && panel_Deck.HasUnsavedChanges)
+        if (tip != null && isActive && panel_Deck != null && panel_Deck.HasUnsavedChanges)
         {
-            popup.Show("退出编辑", "有未保存的改动，退出将丢失。",
+            tip.Show("退出编辑", "有未保存的改动，退出将丢失。",
                 new UI_Popup_Button("取消", null),
                 new UI_Popup_Button("退出", () =>
                 {
@@ -186,6 +189,8 @@ public class UI_Canvas_Info_All : UI_Canvas
 
     public void TryChangeOwner(Character_Battle c, UI_Button_Avatar source = null)
     {
+        UI_Popup tip = ResolvePopup();
+
         if (c == null) return;
 
         if (c == owner_Battle)
@@ -196,9 +201,9 @@ public class UI_Canvas_Info_All : UI_Canvas
             return;
         }
 
-        if (isActive && panel_Deck != null && panel_Deck.HasUnsavedChanges)
+        if (tip != null && isActive && panel_Deck != null && panel_Deck.HasUnsavedChanges)
         {
-            popup.Show("退出编辑", "有未保存的改动，退出将丢失。",
+            tip.Show("退出编辑", "有未保存的改动，退出将丢失。",
                 new UI_Popup_Button("取消", null),
                 new UI_Popup_Button("退出", () =>
                 {
@@ -248,11 +253,13 @@ public class UI_Canvas_Info_All : UI_Canvas
     /// <summary>切页入口：闸门必须先于 ChangeState，确认后重入。</summary>
     private void SwitchTo(PanelState target)
     {
+        UI_Popup tip = ResolvePopup();
+
         if (target is null || ReferenceEquals(target, stateMachine.currentState)) return;
 
-        if (stateMachine.currentState is PanelState cur && !cur.CanExit())
+        if (tip != null && stateMachine.currentState is PanelState cur && !cur.CanExit())
         {
-            popup.Show("退出编辑", "有未保存的改动，退出将丢失。",
+            tip.Show("退出编辑", "有未保存的改动，退出将丢失。",
                 new UI_Popup_Button("取消", null),
                 new UI_Popup_Button("退出", () =>
                 {

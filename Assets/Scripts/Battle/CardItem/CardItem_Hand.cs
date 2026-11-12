@@ -164,6 +164,7 @@ public class CardItem_Hand : CardItem, IPointerEnterHandler, IPointerExitHandler
         handContainer.isDragging = false;
         tween.SetTargetScale(1f);
         tween.SetTargetPosition(originalPos);
+        handContainer.ResetAllCard();   // 恢复拖动前被 SomeItemBeChoosen 压小的其余卡牌
     }
     /// <summary>外部强制取消拖拽（如切换自动模式时）：仅对正在拖动的卡生效，避免高亮残留。</summary>
     public void CancelDrag()
@@ -223,6 +224,14 @@ public class CardItem_Hand : CardItem, IPointerEnterHandler, IPointerExitHandler
 
         Character_Battle applier = handContainer.owner;
         if (applier == null) return false;
+
+        // 眩晕（0028）：抽卡与回灵照常，任何出牌尝试都被拦截，且不扣灵力
+        if (applier.buff != null && applier.buff.HasStatus(StatusId.Stun))
+        {
+            BackToHand();
+            Debug.Log($"[Card] {applier.CharacterName} 眩晕中，{cardItemSO.cardName} 无法打出");
+            return false;
+        }
 
         if (applier.mana.currentMana < cardRuntime.RuntimeCost)
         {

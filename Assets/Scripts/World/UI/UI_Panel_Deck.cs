@@ -180,6 +180,16 @@ public class UI_Panel_Deck : UI_Canvas
     }
 
     /// <summary>点“退出编辑”按钮：有改动先弹确认，无改动直接退出。</summary>
+    /// <summary>取弹窗；Map 场景未复制 Canvas_Popup 时返回 null，调用方需降级。</summary>
+    private UI_Popup ResolvePopup()
+    {
+        if (popup != null) return popup;
+
+        // 跨场景复制会丢引用，这里兜底找一次并缓存；找不到交给调用方降级
+        popup = FindFirstObjectByType<UI_Popup>(FindObjectsInactive.Include);
+        return popup;
+    }
+
     public void OnExitEditButtonClick()
     {
         if (!editMode) return;
@@ -188,14 +198,30 @@ public class UI_Panel_Deck : UI_Canvas
             ExitEditMode();
             return;
         }
-        popup.Show("退出编辑", "有未保存的改动，退出将丢失。",
+        UI_Popup tip = ResolvePopup();
+        if (tip == null)
+        {
+            // 场景里没有弹窗：直接退出，不阻断流程
+            ExitEditMode();
+            return;
+        }
+
+        tip.Show("退出编辑", "有未保存的改动，退出将丢失。",
             new UI_Popup_Button("取消", null),
             new UI_Popup_Button("退出", () => ExitEditMode()));
     }
 
     public void TryToSaveBattleDeck()
     {
-        popup.Show("保存", "是否保存卡组？",
+        UI_Popup tip = ResolvePopup();
+        if (tip == null)
+        {
+            // 场景里没有弹窗：跳过确认直接保存，保住主功能
+            OnSaveConfirmed();
+            return;
+        }
+
+        tip.Show("保存", "是否保存卡组？",
             new UI_Popup_Button("取消", null),
             new UI_Popup_Button("确定", OnSaveConfirmed));
     }

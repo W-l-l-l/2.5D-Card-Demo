@@ -33,7 +33,7 @@ public class Log : MonoBehaviour
     }
     private void Update()
     {
-        timer += Time.deltaTime;
+        timer += Time.unscaledDeltaTime;   // 暂停(timeScale=0)下也要能到期回收
         if (timer > stayTime)
         {
             Expire();

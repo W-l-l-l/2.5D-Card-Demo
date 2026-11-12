@@ -19,7 +19,11 @@ public class Player : Character
         idleState = new Player_IdleState(this, stateMachine, "Idle");
         moveState = new Player_MoveState(this, stateMachine, "Move");
 
-        if (trigger != null) trigger.OnTargetEnter += OnTargetEnter;
+        if (trigger != null)
+        {
+            trigger.OnTargetEnter += OnTargetEnter;
+            trigger.OnTargetEnterOne += OnTargetEnterOne;
+        }
     }
     protected override void OnEnable()
     {
@@ -45,6 +49,15 @@ public class Player : Character
 
         base.Update();
     }
+    /// <summary>单个目标进入范围: 传送门走这里, 敌人仍走上方的 OnTargetEnter.</summary>
+    private void OnTargetEnterOne(GameObject go)
+    {
+        Portal portal = go.GetComponentInParent<Portal>();
+        if (portal == null) return;
+
+        portal.Enter();
+    }
+
     private void OnTargetEnter(GameObject go)
     {
         Enemy enemy = go.GetComponent<Enemy>();
@@ -57,6 +70,7 @@ public class Player : Character
             team != null ? team.members : null,
             enemy.team != null ? enemy.team.members : null);
 
+        WorldCharacterRepository.CaptureAll();   // 进战斗前记住位置，回来才在原地
         GameManager.Scene.ChangeToBattleScene();
     }
 

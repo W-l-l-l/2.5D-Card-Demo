@@ -29,6 +29,7 @@ public class Enemy_IdleState : EnemyState
     public override void Update()
     {
         base.Update();
+        if (!patrol.startPatrol) return;   // 没有巡逻路线就停在原地
         if(stateTimer < 0)
         {
             stateMachine.ChangeState(enemy.patrolState);

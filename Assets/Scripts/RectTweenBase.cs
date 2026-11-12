@@ -2,7 +2,7 @@
 using UnityEngine;
 public class RectTweenBase : MonoBehaviour
 {
-    protected RectTransform rect;
+    public RectTransform rect;
     [SerializeField] protected Vector2 targetPos;
     [SerializeField] protected float targetScale = 1f;
     [SerializeField] protected float targetAlpha = 1f;
@@ -33,7 +33,7 @@ public class RectTweenBase : MonoBehaviour
     protected IEnumerator alphaPingPongCo;
     protected IEnumerator scalePingPongCo;
 
-    [SerializeField] protected CanvasGroup canvasGroup;
+    [SerializeField] public CanvasGroup canvasGroup;
     protected virtual void Awake()
     {
         rect = GetComponent<RectTransform>();

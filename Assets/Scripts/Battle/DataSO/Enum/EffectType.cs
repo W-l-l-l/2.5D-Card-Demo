@@ -58,4 +58,8 @@
     AddManaRegen,
     DecreaseManaRegen,
 
+    // ===== 五行状态与出牌控制（45-47）：只能尾部追加 =====
+    DeathCheck,     // 45 按生命百分比处决（溺水）
+    TriggerStatus,  // 46 层数达标时施加另一状态（掩埋）
+    BlockPlay,      // 47 仅身份标识，拦截点在 CardItem_Hand.TryToUseCard
 }

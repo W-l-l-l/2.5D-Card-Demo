@@ -31,8 +31,6 @@ public class Character_Battle : MonoBehaviour
     // 卡组种子已挪到独立资产 DeckSeedSO（Assets/Data/DeckSeed.asset），
     // 不再放在本组件上 —— 放在这里曾被 Unity 序列化覆盖成空列表（10-11 事故）。
 
-    public Stat_SetupSO statSetupSO;
-
     public bool isDeaded => health != null && health.isDeaded;
     public bool hasShield => shield != null && shield.currentShield > 0f;
 
@@ -75,7 +73,7 @@ public class Character_Battle : MonoBehaviour
     }
     public void SetupStats()
     {
-        stats.Setup_Stats(statSetupSO);
+        stats.Setup_Stats(characterId);
     }
     public void AddBuff(Character_Battle applier, BuffSO buffSO, int stackCount)
     {

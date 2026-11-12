@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4be57b97dd94f569a3e8c6fd8bec7a1, type: 3}
+  m_Name: WorldCharacterLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::WorldCharacterLibrarySO
+  kinds:
+  - kindId: 1
+    prefab: {fileID: 2217341353850039674, guid: 578a199df4b5a9c43af15568b0ce20d9, type: 3}
+    isPlayer: 1
+  - kindId: 2
+    prefab: {fileID: 3810229274594459608, guid: 4a4898014a335c54abc658e2fe3847c9, type: 3}
+    isPlayer: 0
+  battlePrefabs:
+  - {fileID: 3701969931228238617, guid: 3401e9d35d5696a438ad1186e44ce36d, type: 3}
+  - {fileID: 3701969931228238617, guid: c81e48aeb08107640af7c4699d89421c, type: 3}
+  - {fileID: 3701969931228238617, guid: a1beff65d3a9c114bbfcb4755a0f5fb9, type: 3}
+  - {fileID: 3701969931228238617, guid: 28129309bec06ea498d2ddd98fccba2c, type: 3}
+  - {fileID: 3701969931228238617, guid: 33b379ffeae80f54ba8d122e582b53eb, type: 3}
+  - {fileID: 3701969931228238617, guid: bd0a4e2304d2417bb8a3b49a0edfe578, type: 3}
+  - {fileID: 3701969931228238617, guid: 0f34cfa9544a4782820124d21cf06750, type: 3}

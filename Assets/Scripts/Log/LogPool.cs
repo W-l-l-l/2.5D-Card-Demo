@@ -35,6 +35,16 @@ public class LogPool : MonoSingleton<LogPool>
     }
 
 
+    private static LogPool cached;
+
+    /// <summary>安全播报：场景里没有 LogPool 时静默跳过，不走 instance 属性（那会自动建空对象）。</summary>
+    public static void Show(string desc)
+    {
+        if (cached == null) cached = FindFirstObjectByType<LogPool>();
+        if (cached == null) return;
+        cached.AddLog(desc);
+    }
+
     public void AddLog(string desc)
     {
         if (pool == null) return;

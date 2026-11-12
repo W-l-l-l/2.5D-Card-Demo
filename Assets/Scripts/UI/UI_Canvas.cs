@@ -6,6 +6,15 @@ public class UI_Canvas : MonoBehaviour
 
     public bool isActive = false;
 
+    // 层级只表达上下关系，渲染顺序仍由 Canvas.sortingOrder 决定
+    [SerializeField] private UILayer layer = UILayer.Info;
+
+    // 打开时是否让游戏时间暂停；关闭后由栈里剩下的界面决定
+    [SerializeField] private bool blocksGameTime = true;
+
+    public UILayer Layer => layer;
+    public bool BlocksGameTime => blocksGameTime;
+
     protected virtual void Awake()
     {
         canvasGroup = GetComponent<CanvasGroup>();
@@ -20,13 +29,15 @@ public class UI_Canvas : MonoBehaviour
     }
     public virtual void Canvas_SetActive(bool active)
     {
-        if (active == true)
+        if (active)
         {
             EnterCanvas();
+            UI_Stack.Push(this);
         }
         else
         {
             ExitCanvas();
+            UI_Stack.Pop(this);
         }
     }
 

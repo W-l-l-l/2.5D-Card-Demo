@@ -492,9 +492,9 @@ public class UI_Panel_Refine : UI_Canvas
     // 炼制
     // ------------------------------------------------------------------
     /// <summary>
-    /// 点「炼制」：按卡槽里的卡查配方，再按材料五行判定。
-    /// 成功：扣卡 + 扣材料 + 发产物；失败：卡退回卡库，材料照常消耗。
-    /// 卡槽为空视作「还没开始炼」，不消耗任何东西。
+    /// 点「炼制」：卡牌组合与五行区间**同时命中**才算配方命中，卡牌对上但五行不符会继续找下一条
+    /// （同一卡牌组合可按材料量分流到不同产物）。成功：扣卡 + 扣材料 + 发产物；
+    /// 失败：卡退回卡库，材料照常消耗。卡槽为空视作「还没开始炼」，不消耗任何东西。
     /// </summary>
     public void Craft()
     {
@@ -512,13 +512,14 @@ public class UI_Panel_Refine : UI_Canvas
         Dictionary<int, int> cardCounts = CollectCardCounts();
         if (cardCounts.Count == 0)
         {
-            Report("请先放入卡牌", false);
+            Report("请先放入卡牌", false, "请先放入卡牌");
             return;
         }
 
         CollectElements(out float metal, out float wood, out float water, out float fire, out float earth);
 
         CardRecipeSO recipe = null;
+        bool cardsMatched = false;
         IReadOnlyList<CardRecipeSO> all = recipeLibrary.All;
         for (int i = 0; all != null && i < all.Count; i++)
         {
@@ -526,14 +527,15 @@ public class UI_Panel_Refine : UI_Canvas
             if (candidate == null) continue;
             if (!candidate.MatchesCards(cardCounts)) continue;
 
+            cardsMatched = true;                    // 卡牌对上，五行未必：同一组合可挂多条配方
+            if (!candidate.MatchesElements(metal, wood, water, fire, earth)) continue;
+
             recipe = candidate;
             break;
         }
 
-        bool ok = recipe != null && recipe.MatchesElements(metal, wood, water, fire, earth);
-
-        if (ok) ApplyCraftSuccess(recipe);
-        else ApplyCraftFailure(recipe);
+        if (recipe != null) ApplyCraftSuccess(recipe);
+        else ApplyCraftFailure(cardsMatched);
 
         curCardSlot = -1;
         FlushDeckReload();              // 顺带清掉 pending：炼制途中删卡 / 发卡各抛过一次事件
@@ -581,13 +583,13 @@ public class UI_Panel_Refine : UI_Canvas
         Report($"炼制成功：{result.cardName}", true);
     }
 
-    /// <summary>失败：卡退回卡库，材料消耗掉（不回背包）。</summary>
-    private void ApplyCraftFailure(CardRecipeSO recipe)
+    /// <summary>失败：卡退回卡库，材料消耗掉（不回背包）。cardsMatched = 卡牌组合命中过至少一条配方。</summary>
+    private void ApplyCraftFailure(bool cardsMatched)
     {
         for (int i = 0; i < cardSlotItems.Count; i++) ReturnCardSlotToBag(i);
         ClearMaterialSlots(false);
 
-        Report(recipe == null ? "没有匹配的配方，材料已消耗" : "材料五行不符，材料已消耗", false);
+        Report(cardsMatched ? "材料五行不符，材料已消耗" : "没有匹配的配方，材料已消耗", false);
     }
 
     /// <summary>卡槽里的卡按卡号计数。</summary>
@@ -645,9 +647,10 @@ public class UI_Panel_Refine : UI_Canvas
         }
     }
 
-    private void Report(string message, bool success)
+    private void Report(string message, bool success, string toast = null)
     {
-        Debug.Log($"[Refine] {message}");
+        if (toast == null) toast = success ? message : "炼制失败";
+        LogPool.Show(toast);
         CraftResult?.Invoke(message, success);
     }
 }

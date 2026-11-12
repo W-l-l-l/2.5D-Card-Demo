@@ -15,42 +15,56 @@ MonoBehaviour:
   rows:
   - characterId: 1
     cards:
-    - id: 901
+    - id: 1
       inBattle: 1
-    - id: 902
+    - id: 1
       inBattle: 1
-    - id: 903
+    - id: 1
       inBattle: 1
-    - id: 904
+    - id: 1
       inBattle: 1
-    - id: 905
+    - id: 1
+      inBattle: 0
+    - id: 2
       inBattle: 1
-    - id: 906
+    - id: 2
       inBattle: 1
-    - id: 907
+    - id: 2
       inBattle: 1
-    - id: 908
+    - id: 2
       inBattle: 1
-    - id: 909
+    - id: 2
+      inBattle: 0
+    - id: 3
       inBattle: 1
-    - id: 910
+    - id: 3
       inBattle: 1
-    - id: 911
+    - id: 3
       inBattle: 1
-    - id: 912
+    - id: 3
       inBattle: 1
-    - id: 913
+    - id: 3
+      inBattle: 0
+    - id: 4
       inBattle: 1
-    - id: 914
+    - id: 4
       inBattle: 1
-    - id: 915
+    - id: 4
       inBattle: 1
-    - id: 916
+    - id: 4
       inBattle: 1
-    - id: 918
+    - id: 4
+      inBattle: 0
+    - id: 5
       inBattle: 1
-    - id: 917
+    - id: 5
       inBattle: 1
+    - id: 5
+      inBattle: 1
+    - id: 5
+      inBattle: 1
+    - id: 5
+      inBattle: 0
   - characterId: 2
     cards:
     - id: 1
@@ -61,6 +75,8 @@ MonoBehaviour:
       inBattle: 1
     - id: 1
       inBattle: 1
+    - id: 1
+      inBattle: 0
     - id: 2
       inBattle: 1
     - id: 2
@@ -69,6 +85,8 @@ MonoBehaviour:
       inBattle: 1
     - id: 2
       inBattle: 1
+    - id: 2
+      inBattle: 0
     - id: 3
       inBattle: 1
     - id: 3
@@ -77,6 +95,8 @@ MonoBehaviour:
       inBattle: 1
     - id: 3
       inBattle: 1
+    - id: 3
+      inBattle: 0
     - id: 4
       inBattle: 1
     - id: 4
@@ -85,6 +105,8 @@ MonoBehaviour:
       inBattle: 1
     - id: 4
       inBattle: 1
+    - id: 4
+      inBattle: 0
     - id: 5
       inBattle: 1
     - id: 5
@@ -93,6 +115,8 @@ MonoBehaviour:
       inBattle: 1
     - id: 5
       inBattle: 1
+    - id: 5
+      inBattle: 0
   - characterId: 3
     cards:
     - id: 901
@@ -172,4 +196,130 @@ MonoBehaviour:
     - id: 5
       inBattle: 1
     - id: 5
+      inBattle: 1
+  - characterId: 5
+    cards:
+    - id: 1
+      inBattle: 1
+    - id: 1
+      inBattle: 1
+    - id: 1
+      inBattle: 1
+    - id: 1
+      inBattle: 1
+    - id: 2
+      inBattle: 1
+    - id: 2
+      inBattle: 1
+    - id: 2
+      inBattle: 1
+    - id: 2
+      inBattle: 1
+    - id: 3
+      inBattle: 1
+    - id: 3
+      inBattle: 1
+    - id: 3
+      inBattle: 1
+    - id: 3
+      inBattle: 1
+    - id: 4
+      inBattle: 1
+    - id: 4
+      inBattle: 1
+    - id: 4
+      inBattle: 1
+    - id: 4
+      inBattle: 1
+    - id: 5
+      inBattle: 1
+    - id: 5
+      inBattle: 1
+    - id: 5
+      inBattle: 1
+    - id: 5
+      inBattle: 1
+  - characterId: 6
+    cards:
+    - id: 1
+      inBattle: 1
+    - id: 1
+      inBattle: 1
+    - id: 1
+      inBattle: 1
+    - id: 4
+      inBattle: 1
+    - id: 4
+      inBattle: 1
+    - id: 4
+      inBattle: 1
+    - id: 5
+      inBattle: 1
+    - id: 5
+      inBattle: 1
+    - id: 6
+      inBattle: 1
+    - id: 6
+      inBattle: 1
+    - id: 9
+      inBattle: 1
+    - id: 9
+      inBattle: 1
+    - id: 11
+      inBattle: 1
+    - id: 11
+      inBattle: 1
+    - id: 14
+      inBattle: 1
+    - id: 14
+      inBattle: 1
+    - id: 10
+      inBattle: 1
+    - id: 10
+      inBattle: 1
+    - id: 15
+      inBattle: 1
+    - id: 15
+      inBattle: 1
+  - characterId: 7
+    cards:
+    - id: 3
+      inBattle: 1
+    - id: 3
+      inBattle: 1
+    - id: 3
+      inBattle: 1
+    - id: 2
+      inBattle: 1
+    - id: 2
+      inBattle: 1
+    - id: 2
+      inBattle: 1
+    - id: 5
+      inBattle: 1
+    - id: 5
+      inBattle: 1
+    - id: 8
+      inBattle: 1
+    - id: 8
+      inBattle: 1
+    - id: 7
+      inBattle: 1
+    - id: 7
+      inBattle: 1
+    - id: 12
+      inBattle: 1
+    - id: 12
+      inBattle: 1
+    - id: 13
+      inBattle: 1
+    - id: 13
+      inBattle: 1
+    - id: 15
+      inBattle: 1
+    - id: 15
+      inBattle: 1
+    - id: 11
+      inBattle: 1
+    - id: 11
       inBattle: 1

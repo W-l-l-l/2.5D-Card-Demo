@@ -19,6 +19,6 @@ MonoBehaviour:
   itemType: 1
   element_Metal: 0
   element_Wood: 0
-  element_Water: 0.2
+  element_Water: 0.4
   element_Fire: 0
   element_Earth: 0.8

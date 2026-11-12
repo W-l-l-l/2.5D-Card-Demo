@@ -22,20 +22,20 @@ public class Stat_Group
     public Stat manaRegen;
     public Stat damageBoost;  //增伤
     public Stat damageResist; //减伤
-    public void Setup(Stat_SetupSO stat_SetupSO)
+    public void Setup(CharacterStatSave statData)
     {
-        if (stat_SetupSO == null) { Debug.LogError("[Stat_Group] stat_SetupSO 为 null"); return; }
+        if (statData == null) { Debug.LogError("[Stat_Group] statData 为 null"); return; }
         if (maxHp == null) { Debug.LogError("[Stat_Group] statGroup.maxHp 为 null（嵌套字段丢失）"); return; }
-        maxHp.SetBaseValue(stat_SetupSO.maxHp);
-        attack.SetBaseValue(stat_SetupSO.attack);
-        defence.SetBaseValue(stat_SetupSO.defense);
-        speed.SetBaseValue(stat_SetupSO.speed);
-        critChance.SetBaseValue(stat_SetupSO.critChance);
-        critDamage.SetBaseValue(stat_SetupSO.critDamage);
-        maxMana.SetBaseValue(stat_SetupSO.maxMana);
-        manaRegen.SetBaseValue(stat_SetupSO.manaRegen);
-        damageBoost.SetBaseValue(stat_SetupSO.damageBoost);
-        damageResist.SetBaseValue(stat_SetupSO.damageResist);
+        maxHp.SetBaseValue(statData.maxHp);
+        attack.SetBaseValue(statData.attack);
+        defence.SetBaseValue(statData.defence);
+        speed.SetBaseValue(statData.speed);
+        critChance.SetBaseValue(statData.critChance);
+        critDamage.SetBaseValue(statData.critDamage);
+        maxMana.SetBaseValue(statData.maxMana);
+        manaRegen.SetBaseValue(statData.manaRegen);
+        damageBoost.SetBaseValue(statData.damageBoost);
+        damageResist.SetBaseValue(statData.damageResist);
 
         // 上下限统一在此声明, 覆盖 prefab 里遗留的序列化值
         // (旧值为 100, 会把 speed / maxHp / critDamage 等全部夹到 100)

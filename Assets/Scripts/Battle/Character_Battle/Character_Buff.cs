@@ -8,6 +8,10 @@ public class Character_Buff : MonoBehaviour
 
     public List<StatusRuntime> effects = new List<StatusRuntime>();
 
+    // 掩埋：层数达标阈值与触发时施加的层数（0027 规格）
+    private const int TriggerThreshold = 5;
+    private const int TriggerGrantStacks = 1;
+
     private void Awake()
     {
         owner = GetComponent<Character_Battle>();
@@ -102,10 +106,17 @@ public class Character_Buff : MonoBehaviour
         switch (def.effectType)
         {
             case EffectType.DamageToSelf:
-                owner.TakeDamage(totalValue);
+                // 中毒/着火走直伤（不吃护盾与减伤）；旧 DoT 维持原路径，避免静默改平衡
+                if (!TryExecuteElementDot(status)) owner.TakeDamage(totalValue);
                 break;
             case EffectType.HealToSelf:
                 owner.HealHp(totalValue);
+                break;
+            case EffectType.DeathCheck:
+                ExecuteDeathCheck(status);
+                break;
+            case EffectType.TriggerStatus:
+                ExecuteTriggerStatus(status);
                 break;
 
                 // 其他效果在这里扩展
@@ -235,6 +246,86 @@ public class Character_Buff : MonoBehaviour
                 break;
         }
     }
+    /// <summary>中毒/着火走直伤通道（不吃护盾、不吃减伤）。返回 false 表示不是元素 DoT。</summary>
+    private bool TryExecuteElementDot(StatusRuntime status)
+    {
+        BuffSO def = status.buffSO;
+        if (def == null || owner.health == null) return false;
+
+        float damage;
+        switch (def.statusId)
+        {
+            case StatusId.Toxin:                 // 每层 1 点绝对伤害
+                damage = status.Stacks * def.baseEffectValue;
+                break;
+            case StatusId.Ignite:                // 当前生命 1% × 层数
+                damage = owner.health.currentHealth * def.baseEffectMultiplier * status.Stacks;
+                break;
+            default:
+                return false;
+        }
+
+        owner.health.TakeDamage_Dot(damage);
+        return true;
+    }
+
+    /// <summary>溺水：层数即处决线（百分数），达到即死，无视护盾与减伤。</summary>
+    private void ExecuteDeathCheck(StatusRuntime status)
+    {
+        if (owner.health == null || owner.health.isDeaded) return;
+
+        float maxHp = owner.stats.statGroup.maxHp.GetValue();
+        if (maxHp <= 0f) return;
+
+        float percent = owner.health.currentHealth / maxHp * 100f;
+        if (status.Stacks >= percent) owner.health.Die();
+    }
+
+    /// <summary>掩埋：每满 5 层触发一次，扣 5 层并给持有者挂 1 层触发状态。</summary>
+    private void ExecuteTriggerStatus(StatusRuntime status)
+    {
+        BuffSO def = status.buffSO;
+        if (def.triggerBuff == null)
+        {
+            Debug.LogWarning($"[Buff] {def.statusName} 未配置 triggerBuff，触发已跳过");
+            return;
+        }
+        if (status.Stacks < TriggerThreshold) return;
+
+        status.RemoveStack(TriggerThreshold);
+        owner.AddBuff(status.Applier, def.triggerBuff, TriggerGrantStacks);
+    }
+
+    /// <summary>是否持有某状态（层数 &gt; 0）。供眩晕等身份型状态判定。</summary>
+    public bool HasStatus(StatusId statusId)
+    {
+        for (int i = 0; i < effects.Count; i++)
+        {
+            StatusRuntime s = effects[i];
+            if (s.buffSO != null && s.buffSO.statusId == statusId && s.Stacks > 0) return true;
+        }
+        return false;
+    }
+
+    /// <summary>破盾：每段受击 ×(1+倍率) 并消耗 1 层。没有破盾时原样返回。</summary>
+    public float ApplyBeAttackMultiplier(float damage)
+    {
+        if (damage <= 0f) return damage;
+
+        for (int i = 0; i < effects.Count; i++)
+        {
+            StatusRuntime s = effects[i];
+            if (s.buffSO == null || s.buffSO.effectType != EffectType.ModifyMultiplier) continue;
+            if (!s.buffSO.tickOnBeAttack || s.Stacks <= 0) continue;
+
+            float result = damage * (1f + s.buffSO.baseEffectMultiplier);
+            s.RemoveStack(1);
+            if (s.Stacks <= 0) RemoveStatus(s.buffSO.statusId);   // 内部会改 effects，必须立刻返回
+            return result;
+        }
+        return damage;
+    }
+
     public IReadOnlyList<StatusRuntime> GetAllStatus()
     {
         return effects.AsReadOnly();

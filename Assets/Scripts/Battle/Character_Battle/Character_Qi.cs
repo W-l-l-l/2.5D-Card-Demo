@@ -66,6 +66,12 @@ public class Character_Qi : MonoBehaviour
 
     private Character_Battle owner;
 
+    /// <summary>修炼界面累计生成卡牌次数。运行时数据，不序列化（见类注释的资产污染事故）。</summary>
+    [System.NonSerialized] public int cultivateCardCount;
+
+    /// <summary>每张进位卡牌恢复的生命比例（占 maxHp）。</summary>
+    private const float CarryHealRatio = 0.1f;
+
     [Tooltip("五行各一张基础气卡（金/木/水/火/土气）。按卡自身的 elementType 索引，与数组顺序无关")]
     [SerializeField] private CardItemSO[] basicElementCards;
 
@@ -222,9 +228,35 @@ public class Character_Qi : MonoBehaviour
             return 0;
         }
 
-        for (int i = 0; i < count; i++) data.AddCard(card);
+        for (int i = 0; i < count; i++)
+        {
+            if (data.AddCard(card) == null) continue;
+
+            cultivateCardCount++;
+            HealByCarry();          // 每张牌各回一次 10%
+        }
 
         return count;
+    }
+
+    /// <summary>气满生成一张卡牌时恢复 10% 生命。血量真值在 StatRepository，面板读的是组件字段。</summary>
+    private void HealByCarry()
+    {
+        if (owner == null || owner.characterId == 0) return;
+
+        CharacterStatSave stat = StatRepository.GetOrCreate(owner.characterId);
+        if (stat == null || stat.maxHp <= 0f) return;
+
+        float maxHp = stat.maxHp;
+        float cur = stat.currentHealth <= 0f ? maxHp : stat.currentHealth;   // 0 = 旧档/未播种 = 满血
+
+        StatRepository.SetHealth(owner.characterId, cur + maxHp * CarryHealRatio);
+
+        // 面板 Refresh() 读的是组件字段: 先同步再广播, 否则血条不动
+        if (owner.health == null) return;
+
+        owner.health.currentHealth = stat.currentHealth;      // SetHealth 已夹到 [1, maxHp]
+        EventCenter.CallCharacterHealthChangedEvent(owner);
     }
 
     /// <summary>Awake / Character_Battle.Init 未必跑过（世界场景挂的是 prefab 资产），用前自补一次。

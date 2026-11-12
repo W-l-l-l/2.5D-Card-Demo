@@ -34,6 +34,10 @@ public class BuffSO : ScriptableObject
     public EffectType effectType;
 
     public bool debuff;
+
+    [Header("触发型")]
+    [Tooltip("TriggerStatus 专用：层数达标时施加的状态。留空则不触发")]
+    public BuffSO triggerBuff;
 }
 
 

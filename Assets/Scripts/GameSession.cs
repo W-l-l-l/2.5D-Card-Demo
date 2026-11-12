@@ -9,12 +9,11 @@ public static class GameSession
     public static List<GameObject> CurrentPlayers;   // 本场阵容快照，重试要用
     public static List<GameObject> CurrentEnemys;
     public static string WorldSceneName;             // 从哪个世界场景进来的
+    public static string SecretEntryScene;           // 秘境入口场景, 终点返回用
+    public static bool InSecretBattle;               // 是否在秘境战斗中(决定失败回哪)
     public static int PendingEnemyId;                // 碰到的那个敌人
     public static List<ItemEntrySave> PendingLoot;   // 本场战斗的战利品，进战斗前拷进来
     public static bool LootClaimed;                  // 本场战利品已发放，防连点与重试重复发
-    private static readonly HashSet<int> defeated = new();
-    public static void MarkDefeated(int id) => defeated.Add(id);
-    public static bool IsDefeated(int id) => defeated.Contains(id);
 
     public static void SetTeams(List<GameObject> players, List<GameObject> enemys)
     {

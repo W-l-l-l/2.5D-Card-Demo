@@ -1,10 +1,14 @@
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class UI_Button : MonoBehaviour
 {
-    private RectTweenBase tween;
+    protected Button button;
 
-    private RectTransform rect;
+    protected RectTweenBase tween;
+
+    protected RectTransform rect;
 
     [Header("Œª÷√")]
     [SerializeField] private Vector2 originalPos;
@@ -14,8 +18,9 @@ public class UI_Button : MonoBehaviour
     [SerializeField] private float offset_x;
     [SerializeField] private float offset_y;
 
-    private void Awake()
+    protected virtual void Awake()
     {
+        button = GetComponent<Button>();
         tween = GetComponent<RectTweenBase>();
         rect = GetComponent<RectTransform>();
 

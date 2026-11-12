@@ -9,6 +9,7 @@ public class GameSceneManager : Singleton<GameSceneManager>
     public bool isLoading { get; private set; }
 
     private Action onLoadedCallback;
+    private bool inited;
 
     private void Init()
     {
@@ -19,6 +20,8 @@ public class GameSceneManager : Singleton<GameSceneManager>
 
     public void ChangeScene(string sceneName, Action onLoaded = null)
     {
+        EnsureInit();
+
         if (isLoading) { Debug.LogWarning($"[Scene] 加载中，忽略：{sceneName}"); return; }
         if (string.IsNullOrEmpty(sceneName)) { Debug.LogError("[Scene] 场景名为空"); return; }
 
@@ -26,20 +29,19 @@ public class GameSceneManager : Singleton<GameSceneManager>
         previousSceneName = currentSceneName;
         onLoadedCallback = onLoaded;
 
-        AsyncOperation op = SceneManager.LoadSceneAsync(sceneName);
-        if (op == null)
-        {
-            Debug.LogError($"[Scene] 加载失败：{sceneName}（是否未加入 Build Settings？）");
-            isLoading = false;
-            onLoadedCallback = null;
-            return;
-        }
-        op.completed += OnLoadCompleted;
+        UI_SceneFade.LoadScene(sceneName, OnLoadDone);   // 渐黑 -> 异步加载 -> 快完成时激活 -> 渐亮
     }
 
-    private void OnLoadCompleted(AsyncOperation op)
+    /// <summary>首次切场景时补订阅 sceneLoaded，否则 OnSceneLoaded 从不执行。</summary>
+    private void EnsureInit()
     {
-        op.completed -= OnLoadCompleted;
+        if (inited) return;
+        inited = true;
+        Init();
+    }
+
+    private void OnLoadDone()
+    {
         isLoading = false;
         Action cb = onLoadedCallback;
         onLoadedCallback = null;
@@ -50,7 +52,8 @@ public class GameSceneManager : Singleton<GameSceneManager>
     {
         currentSceneName = scene.name;
         EventCenter.CallSceneChangedEvent(scene.name);
-        GameManager.Resume();   // safety net: clear leftover pause (no-op when not paused)
+        GameManager.ResetPause();   // force-clear pause: ref count may be left over
+        UI_Stack.Clear();           // clear the panel stack, old panels are destroyed with the scene
     }
 
     public void ChangeToBattleScene()
@@ -61,7 +64,11 @@ public class GameSceneManager : Singleton<GameSceneManager>
     }
     public void ChangeToPreviousScene()
     {
-        ChangeScene("SampleScene");
+        string target = string.IsNullOrEmpty(GameSession.WorldSceneName)
+            ? "SampleScene"
+            : GameSession.WorldSceneName;
+
+        ChangeScene(target);
     }
 
 }

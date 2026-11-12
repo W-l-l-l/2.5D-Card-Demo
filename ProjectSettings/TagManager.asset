@@ -38,17 +38,26 @@ TagManager:
   - 
   - 
   m_SortingLayers:
-  - name: Default
+  - name: Background
     uniqueID: 0
     locked: 0
-  - name: Layer 1
+  - name: Ground
     uniqueID: 2425651459
     locked: 0
-  - name: Layer 2
+  - name: GroundDecor
     uniqueID: 4250941897
     locked: 0
-  - name: Layer 3
+  - name: Shadow
     uniqueID: 4189426099
+    locked: 0
+  - name: Props
+    uniqueID: 2112922231
+    locked: 0
+  - name: Character
+    uniqueID: 3490923591
+    locked: 0
+  - name: Foreground
+    uniqueID: 755602621
     locked: 0
   m_RenderingLayers:
   - Default

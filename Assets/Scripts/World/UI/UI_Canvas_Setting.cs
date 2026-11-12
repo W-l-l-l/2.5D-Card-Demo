@@ -10,6 +10,9 @@ public class UI_Canvas_Setting : UI_Canvas
     // 名字必须保持 saveButton —— 场景里已按此名接线（Canvas_Setting 下 Button_Save）
     [SerializeField] private Button saveButton;
 
+    // 保存时用来选槽；本场景没有存档列表界面时留空，走「存回最近槽」的退化路径
+    [SerializeField] private UI_Canvas_ReadData readDataCanvas;
+
     private bool escHooked, rightHooked;
 
     protected override void Awake()
@@ -49,8 +52,12 @@ public class UI_Canvas_Setting : UI_Canvas
     private void SyncHooks()
     {
         if (input == null) { input = GameManager.Input.input; if (input == null) return; }
-        HookEsc(!GameManager.IsPaused || isActive);   // 世界界面，或我自己开着
-        HookRight(isActive);                          // 只有设置界面开着才听右键
+
+        // 上面还有别的界面时让位，空栈时允许自己打开
+        bool blocked = UI_Stack.IsBlocked(this);
+
+        HookEsc(!blocked && (!GameManager.IsPaused || isActive));   // 世界界面，或我自己开着
+        HookRight(!blocked && isActive);                            // 只有设置界面开着才听右键
     }
     private void HookEsc(bool on)
     {
@@ -83,7 +90,6 @@ public class UI_Canvas_Setting : UI_Canvas
         if (isActive) return;
         if (GameManager.IsPaused) return;   // 别的界面占着，让位；也是「暂停不叠加」的唯一保证
         Canvas_SetActive(true);
-        GameManager.Pause();
     }
 
     /// <summary>关闭并恢复时间流动。</summary>
@@ -91,13 +97,47 @@ public class UI_Canvas_Setting : UI_Canvas
     {
         if (!isActive) return;
         Canvas_SetActive(false);
-        GameManager.Resume();
     }
 
-    /// <summary>保存按钮：把本局数据提交为长期档（全项目唯一写长期档的口）。</summary>
+    /// <summary>保存按钮：打开存档列表选槽；没有列表界面时存回最近槽（没有就找第一个空槽）。</summary>
     public void OnSaveButtonClick()
     {
-        if (GameSaveManager.CommitToLongTerm()) Debug.Log("[Setting] 已提交为长期档");
-        else Debug.LogError("[Setting] 长期档提交失败");
+        if (readDataCanvas != null)
+        {
+            readDataCanvas.OpenForSave();
+            return;
+        }
+
+        int slot = GameSaveManager.LastSavedSlot;
+        if (slot <= 0) slot = FirstEmptySlot();
+        if (slot <= 0)
+        {
+            Debug.LogError("[Setting] 十个存档槽已满，请先删除一个");
+            return;
+        }
+
+        if (!GameSaveManager.CommitToSlot(slot))
+        {
+            Debug.LogError("[Setting] 保存失败");
+            return;
+        }
+
+        Debug.Log($"[Setting] 已保存到 Save{slot}");
+        LogPool.Show($"已保存到存档{slot}");
+    }
+
+    private static int FirstEmptySlot()
+    {
+        for (int i = 1; i <= GameSaveManager.MaxSlots; i++)
+            if (!GameSaveManager.HasSlotSave(i)) return i;
+        return 0;
+    }
+
+    /// <summary>退出游戏按钮：删临时档、关掉设置并回到开始界面，正式档不动。</summary>
+    public void OnQuitButtonClick()
+    {
+        GameSaveManager.DeleteTemp();
+        Close();
+        GameManager.Scene.ChangeScene("StartScene");
     }
 }

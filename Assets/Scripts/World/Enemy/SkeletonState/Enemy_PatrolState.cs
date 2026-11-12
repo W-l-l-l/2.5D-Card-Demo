@@ -11,12 +11,14 @@ public class Enemy_PatrolState : EnemyState
     public override void Enter()
     {
         base.Enter();
-        if (patrol.patrolPoint.Count != 0)
-        {
-            patrol.patrolIndex = (patrol.patrolIndex + 1) % patrol.patrolPoint.Count;
-        }
+        if (!HasRoute()) return;
 
-        enemy.movement.MoveToTarget(patrol.patrolPoint[patrol.patrolIndex].position, enemy.moveSpeed);
+        patrol.patrolIndex = (patrol.patrolIndex + 1) % patrol.patrolPoint.Count;
+
+        Transform target = CurrentPoint();
+        if (target == null) return;
+
+        enemy.movement.MoveToTarget(target.position, enemy.moveSpeed);
     }
 
     public override void Exit()
@@ -28,11 +30,29 @@ public class Enemy_PatrolState : EnemyState
     {
         base.Update();
 
-        movement.CheckForArrived(patrol.patrolPoint[patrol.patrolIndex].position);
+        Transform target = CurrentPoint();
+        if (target == null) return;
+
+        movement.CheckForArrived(target.position);
 
         if (movement.isArrived)
         {
             stateMachine.ChangeState(enemy.idleState);
         }
+    }
+
+    /// <summary>路线为空时返回 false。</summary>
+    private bool HasRoute()
+    {
+        return patrol != null && patrol.patrolPoint != null && patrol.patrolPoint.Count > 0;
+    }
+
+    /// <summary>当前巡逻点；越界或未配置返回 null。</summary>
+    private Transform CurrentPoint()
+    {
+        if (!HasRoute()) return null;
+
+        int index = Mathf.Clamp(patrol.patrolIndex, 0, patrol.patrolPoint.Count - 1);
+        return patrol.patrolPoint[index];
     }
 }

@@ -18,7 +18,7 @@ MonoBehaviour:
   description: "\u6839\u987B\u7EC6\u767D\u3001\u5473\u82E6\u54B8\uFF0C\u91D1\u6C14\u4E3A\u4E3B\u800C\u517C\u6728\u6027\uFF0C\u591A\u7528\u4E8E\u6E05\u865A\u70ED\u3001\u901A\u7EDC\u4E4B\u65B9\u3002"
   itemType: 1
   element_Metal: 0.8
-  element_Wood: 0.2
+  element_Wood: 0.4
   element_Water: 0
   element_Fire: 0
   element_Earth: 0

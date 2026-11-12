@@ -17,7 +17,7 @@ MonoBehaviour:
   icon: {fileID: -5683369354432417385, guid: 250e0b773b354934d94f74cea74871ef, type: 3}
   description: "\u6728\u8D28\u8D64\u575A\u3001\u7EB9\u7406\u81F4\u5BC6\uFF0C\u706B\u6C14\u4E3A\u4E3B\u800C\u517C\u91D1\u6027\uFF0C\u591A\u7528\u4E8E\u6563\u5BD2\u901A\u7EDC\u4E4B\u65B9\u3002"
   itemType: 1
-  element_Metal: 0.2
+  element_Metal: 0.4
   element_Wood: 0
   element_Water: 0
   element_Fire: 0.8
