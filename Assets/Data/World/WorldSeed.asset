@@ -29,7 +29,7 @@ MonoBehaviour:
     defeated: 0
     teamMembers: 04000000
   - id: 4
-    kindId: 3
+    kindId: 2
     position: {x: 2, y: 0, z: 0}
     defeated: 0
     teamMembers: 01000000

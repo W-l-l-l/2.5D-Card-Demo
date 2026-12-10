@@ -70,6 +70,13 @@ public class CharacterGenerator : MonoBehaviour
                 continue;
             }
 
+            // 玩家唯一: 场景已有一个 Player, 指向玩家外观的 prefab 不能再生成
+            if (prefab.GetComponent<Player>() != null)
+            {
+                Debug.LogWarning($"[Generator] id={row.id} 的 kindId={row.kindId} 指向玩家 prefab {prefab.name}，已跳过");
+                continue;
+            }
+
             GameObject go = Instantiate(prefab, transform);
             go.name = "Character_" + row.id;
 
